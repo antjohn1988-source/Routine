@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>html body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,"Noto Color Emoji",sans-serif}</style>
 <style>
-:root{--bg:#fff8ef;--ink:#2b2340;--muted:#8a7f99;--done:#2bb673;--kc:#ff8a3d}
+:root{--bg:#fff8ef;--ink:#2b2340;--muted:#8a7f99;--done:#2bb673;--kc:#ff8a3d;--sh:88px;--sf:23px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%}
 body{margin:0;overflow:hidden;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background-color .4s}
@@ -38,6 +38,7 @@ body{margin:0;overflow:hidden;font-family:ui-rounded,"SF Pro Rounded","Nunito","
 .tab{flex:1 1 0;min-width:28%;border:none;border-radius:16px;padding:12px 6px;font:inherit;font-weight:800;font-size:17px;background:rgba(0,0,0,.06);color:var(--muted)}
 .tab.on{background:var(--ink);color:#fff}
 .noroutine{background:#fff;border-radius:22px;padding:22px;text-align:center;font-weight:800;font-size:20px;margin:12px 0;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.noroutine .next{margin-top:8px;font-size:17px;color:var(--kc)}
 .reward{border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:14px;background:#fff;border:3px dashed #e2d6c6;margin-bottom:8px}
 .reward .big{font-size:46px;filter:grayscale(1);opacity:.45}
 .reward.plain{border-style:solid;border-color:#eee2d2}
@@ -48,11 +49,11 @@ body{margin:0;overflow:hidden;font-family:ui-rounded,"SF Pro Rounded","Nunito","
 .reward.open .big{filter:none;opacity:1;animation:wiggle 1.4s ease-in-out infinite}
 .bar{height:12px;background:#f1e7da;border-radius:99px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--kc);border-radius:99px;transition:width .4s}
-.slider{position:relative;height:68px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 3px #eee2d2;margin:10px 0;overflow:hidden}
-.slider .fill{position:absolute;top:0;bottom:0;left:0;width:68px;background:var(--kc);opacity:.25;border-radius:99px}
-.slider .label{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:800;padding:0 72px;text-align:center;pointer-events:none;line-height:1.15}
-.slider .sub{font-size:13px;font-weight:800;opacity:.75}
-.slider .knob{position:absolute;top:4px;left:4px;width:60px;height:60px;border-radius:50%;background:var(--kc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;touch-action:none;cursor:grab;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:nudge 2.4s ease-in-out infinite}
+.slider{position:relative;height:var(--sh);border-radius:99px;background:#fff;box-shadow:inset 0 0 0 3px #eee2d2;margin:12px 0;overflow:hidden}
+.slider .fill{position:absolute;top:0;bottom:0;left:0;width:var(--sh);background:var(--kc);opacity:.25;border-radius:99px}
+.slider .label{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--sf);font-weight:800;padding:0 calc(var(--sh) + 4px);text-align:center;pointer-events:none;line-height:1.15}
+.slider .sub{font-size:14px;font-weight:800;opacity:.75}
+.slider .knob{position:absolute;top:4px;left:4px;width:calc(var(--sh) - 8px);height:calc(var(--sh) - 8px);border-radius:50%;background:var(--kc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--sh) * .42);touch-action:none;cursor:grab;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:nudge 2.4s ease-in-out infinite}
 .slider.done{background:var(--done);box-shadow:none}
 .slider.done .fill{display:none}
 .slider.done .label{color:#fff}
@@ -108,6 +109,28 @@ h2{font-size:21px;margin:28px 0 8px}
 .mini .nm{font-weight:800;font-size:14px;margin-top:4px;line-height:1.15}
 .tag{display:inline-block;font-size:12px;font-weight:800;background:#f1e7da;padding:2px 8px;border-radius:99px;margin-top:4px}
 .jarempty{margin:40px 20px;color:var(--muted);font-weight:800;font-size:18px}
+.statlink{display:inline-block;margin:34px auto 0;border:none;background:rgba(255,255,255,.7);border-radius:99px;padding:8px 16px;font:inherit;font-weight:800;font-size:14px;color:var(--muted)}
+/* star record popup */
+.stats{position:fixed;top:0;left:0;right:0;height:var(--apph,100vh);background:rgba(43,35,64,.55);z-index:35;display:flex;align-items:center;justify-content:center;padding:16px}
+.sbox{background:#fff;border-radius:28px;max-width:560px;width:100%;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;text-align:left;animation:boing .4s cubic-bezier(.3,1.6,.5,1)}
+.sbox h3{margin:0;font-size:24px}
+.sbox h4{margin:18px 0 6px;font-size:16px}
+.sbig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.sbig div{background:#f8f2ea;border-radius:16px;padding:10px 4px;text-align:center;font-weight:800;font-size:13px;color:var(--muted)}
+.sbig b{display:block;font-size:26px;color:var(--kc)}
+.chart{display:flex;align-items:flex-end;gap:4px;height:110px;margin:8px 0 2px;border-bottom:2px solid #f1e7da}
+.chart div{flex:1;background:var(--kc);border-radius:6px 6px 0 0;min-height:2px;opacity:.85}
+.chart div.z{opacity:.15}
+.chartl{display:flex;gap:4px}
+.chartl span{flex:1;text-align:center;font-size:11px;color:var(--muted);font-weight:800}
+.rsn{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:800}
+.rsn .rn{flex:0 0 46%;font-size:15px;line-height:1.15}
+.rsn .bar{flex:1;margin:0}
+.rsn .rc{flex:0 0 auto;min-width:44px;text-align:right}
+.speriod{display:flex;gap:6px;margin-top:6px}
+.speriod button{flex:1;border:2px solid #eee2d2;background:#fff;font:inherit;font-weight:800;font-size:14px;padding:8px 4px;border-radius:12px;color:var(--muted)}
+.speriod button.on{border-color:var(--kc);color:var(--ink);background:#fff8ef}
+.sclose{display:block;width:100%;margin-top:18px;border:none;background:var(--kc);color:#fff;font:inherit;font-weight:800;font-size:18px;padding:12px;border-radius:99px}
 /* popups */
 .pop{position:fixed;top:0;left:0;right:0;height:var(--apph,100vh);background:rgba(43,35,64,.55);display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}
 .pop .box{background:#fff;border-radius:32px;padding:28px 36px;text-align:center;animation:boing .55s cubic-bezier(.3,1.6,.5,1);max-width:90vw}
@@ -131,15 +154,14 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .rhead{display:flex;align-items:center;gap:6px;margin:26px 0 8px}
 .rhead h3{flex:1;margin:0}
 .mv{border:none;background:#f1e7da;width:40px;height:44px;border-radius:12px;font-size:15px;color:var(--ink);flex:0 0 40px;font-family:inherit;font-weight:800}
-.mv.wide{width:auto;flex:0 0 auto;padding:0 14px}
+.mv.wide{width:auto;flex:0 0 auto;padding:0 12px}
 .hint{color:var(--muted);font-size:14px;font-weight:700;margin:2px 0 6px}
 .warn{background:#fff4d6;border-radius:12px;padding:10px 12px;font-weight:800;font-size:14px;margin:8px 0}
 .row{display:flex;gap:6px;align-items:center;margin:6px 0}
 .row label{flex:0 0 74px;font-weight:700;color:var(--muted);font-size:14px;line-height:1.1}
 .row .of,.row .to{color:var(--muted);font-weight:700;font-size:14px;flex:0 0 auto}
 .edinner input[type=text]{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
-.edinner input[type=time],.edinner input[type=date]{font:inherit;font-size:16px;padding:8px 8px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;min-width:0}
-.edinner input[type=date]{flex:1}
+.edinner input[type=time],.edinner input[type=date]{flex:1;font:inherit;font-size:16px;padding:8px 8px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;min-width:0}
 .edinner input[type=color]{flex:0 0 46px;width:46px;height:44px;border:none;background:none;padding:0}
 .emo{flex:0 0 54px;height:46px;font-size:26px;border:2px solid #eee2d2;border-radius:12px;background:#fff;padding:0}
 .st{font-size:16px}
@@ -170,6 +192,7 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .card{background:#fff;border-radius:16px;padding:6px 10px;margin:8px 0}
 .link{display:block;margin:36px auto 0;background:none;border:none;color:#d33;font:inherit;font-weight:700;text-decoration:underline}
 .link.soft{color:var(--ink);margin-top:14px}
+.link.red{margin-top:10px}
 /* emoji picker */
 .picker{position:fixed;top:0;left:0;right:0;height:var(--apph,100vh);background:rgba(43,35,64,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .pbox{background:#fff;width:100%;max-width:720px;max-height:82%;border-radius:24px 24px 0 0;display:flex;flex-direction:column;animation:slideup .25s ease-out}
@@ -287,6 +310,15 @@ function tint(hex, a = .85){
   const n = parseInt(m[1], 16);
   return "#" + [n>>16&255, n>>8&255, n&255].map(c => Math.round(c + (255-c)*a).toString(16).padStart(2,"0")).join("");
 }
+/* time helpers: "06:30" -> minutes after midnight */
+const tm = s => { if(!s || !/^\d{1,2}:\d{2}/.test(s)) return null; const p = s.split(":").map(Number); return p[0]*60 + p[1]; };
+const nowMins = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+function fmtTime(s){
+  const m = tm(s); if(m == null) return "";
+  const h = Math.floor(m/60), mm = m % 60;
+  return `${((h + 11) % 12) + 1}:${String(mm).padStart(2,"0")} ${h < 12 ? "am" : "pm"}`;
+}
+const SLIDER_SIZES = { normal: { h: 68, f: 20 }, big: { h: 88, f: 23 }, huge: { h: 112, f: 27 } };
 
 /* ---------- NZ school terms (Ministry of Education) ----------
    Term 1 start and Term 4 end vary by school: these use the latest allowed dates. */
@@ -316,6 +348,7 @@ const DAYS = [[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"],[0,"Su
 const ALL_DAYS = [0,1,2,3,4,5,6];
 const PASTELS = ["#fff8ef","#ffe8d6","#ffe0ef","#ffd1e3","#f3e3ff","#e4e6ff","#dcefff","#d9f5ea","#fff3c4"];
 const DEFAULT_REASONS = ["🤝 Kind to sibling","🙋 Helped without asking","👂 Great listening","💪 Tried really hard","😊 Good manners","🧹 Tidied up","🦁 Being brave","🎉 Just because"];
+const CAT_ROUTINE = "📋 Following routine", CAT_CHORES = "💪 Bonus jobs", CAT_NOREASON = "⭐ Parent star (no reason)";
 
 /* ---------- star colours kids can pick ---------- */
 const STAR_COLOURS = [
@@ -395,11 +428,11 @@ function makeDefaults(){
       { id: uid(), name: "Kid 2", emoji: "🐼", color: "#4c8dff", starColor: "#ffc300", bg: "#dcefff" }
     ],
     routines: [
-      { id: uid(), name: "Morning", icon: "🌅", from: "05:00", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "📺", name: "TV time" }, need: 5,
+      { id: uid(), name: "Morning", icon: "🌅", from: "06:00", to: "08:30", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "📺", name: "TV time" }, need: 5,
         tasks: T([["👕","Get dressed"],["🥣","Eat breakfast"],["🪥","Brush teeth"],["👟","Shoes on"],["🎒","Pack bag"]]) },
-      { id: uid(), name: "Afternoon", icon: "☀️", from: "12:00", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "🧸", name: "Free play" }, need: 4,
+      { id: uid(), name: "Afternoon", icon: "☀️", from: "15:00", to: "17:00", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "🧸", name: "Free play" }, need: 4,
         tasks: T([["🎒","Bag away"],["🍱","Lunchbox on bench"],["🧼","Wash hands"],["📚","Reading",2]]) },
-      { id: uid(), name: "Evening", icon: "🌙", from: "17:00", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "📖", name: "Extra story" }, need: 5,
+      { id: uid(), name: "Evening", icon: "🌙", from: "17:00", to: "20:00", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "📖", name: "Extra story" }, need: 5,
         tasks: T([["🍽️","Plate to kitchen"],["🛁","Bath / shower"],["🧸","Tidy toys",2],["🪥","Brush teeth"],["🛏️","Into bed"]]) }
     ],
     chores: [
@@ -416,7 +449,9 @@ function makeDefaults(){
     ],
     terms: clone(NZ_TERMS),
     closed: clone(NZ_CLOSED),
-    fullscreen: true
+    fullscreen: true,
+    timeOnly: true,
+    sliderSize: "big"
   };
 }
 
@@ -441,6 +476,14 @@ function normalize(c){
     r.tasks.forEach(t => { if(!t.id) t.id = uid(); if(t.stars == null) t.stars = 1; });
     if(r.need == null) r.need = r.tasks.length;
   });
+  if(c.routines.some(r => r.to === undefined)){
+    const timed = c.routines.filter(r => tm(r.from) != null).sort((a,b) => tm(a.from) - tm(b.from));
+    c.routines.forEach(r => {
+      if(r.to !== undefined) return;
+      const i = timed.indexOf(r);
+      r.to = (i >= 0 && timed[i+1]) ? timed[i+1].from : "";
+    });
+  }
   c.chores = c.chores || [];
   if(!c.starRewards){
     const old = c.chores.filter(ch => ch.reward);
@@ -455,11 +498,13 @@ function normalize(c){
   c.terms.sort((a,b) => (a.start||"").localeCompare(b.start||""));
   c.closed.sort((a,b) => (a.date||"").localeCompare(b.date||""));
   if(c.fullscreen === undefined) c.fullscreen = true;
+  if(c.timeOnly === undefined) c.timeOnly = true;
+  if(!SLIDER_SIZES[c.sliderSize]) c.sliderSize = "big";
   return c;
 }
 
 /* ---------- storage ---------- */
-const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family";
+const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family", HIST_KEY = "kid-routines-history";
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 const newDay = () => ({ date: today(), done: {}, alloc: {}, giftSeen: {} });
 function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
@@ -472,6 +517,10 @@ if(!state.alloc) state.alloc = {};
 if(!state.giftSeen) state.giftSeen = {};
 const save = () => put(DAY_KEY, state);
 let fam = get(FAM_KEY) || { code: "", name: "" };
+/* running star record: { days: { "2026-12-20": { kidId: { total, cats: { reason: stars } } } } } */
+let hist = get(HIST_KEY) || { days: {} };
+if(!hist.days) hist.days = {};
+let lastHistStr = "";
 
 /* ---------- full screen (hides the browser address bar) ---------- */
 function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -486,7 +535,7 @@ document.addEventListener("click", goFull, true);
 document.addEventListener("fullscreenchange", function(){ setTimeout(fitHeight, 200); });
 document.addEventListener("webkitfullscreenchange", function(){ setTimeout(fitHeight, 200); });
 
-/* ---------- which routines show today ---------- */
+/* ---------- which routines show today / right now ---------- */
 function isSchoolDay(d = new Date()){
   const dow = d.getDay(); if(dow === 0 || dow === 6) return false;
   const s = ymd(d);
@@ -497,25 +546,49 @@ function activeToday(r){
   const d = new Date();
   return r.days.includes(d.getDay()) && (!r.schoolOnly || isSchoolDay(d));
 }
+const hasTimes = r => tm(r.from) != null || tm(r.to) != null;
+function inWindow(r, now = nowMins()){
+  const a = tm(r.from), b = tm(r.to);
+  if(a == null && b == null) return true;
+  const s = a == null ? 0 : a, e = b == null ? 1440 : b;
+  return s <= e ? (now >= s && now < e) : (now >= s || now < e);
+}
+const visibleNow = r => activeToday(r) && (!cfg.timeOnly || inWindow(r));
 function autoTab(){
-  const now = new Date(), mins = now.getHours()*60 + now.getMinutes();
-  let best = -1, bestT = -1, latest = -1, latestT = -1, first = -1;
+  const now = nowMins();
+  let best = -1, bestS = -Infinity;
   cfg.routines.forEach((r,i) => {
-    if(!activeToday(r)) return;
-    if(first < 0) first = i;
-    if(!r.from || !/^\d{1,2}:\d{2}/.test(r.from)) return;
-    const [h,m] = r.from.split(":").map(Number), t = h*60 + m;
-    if(t <= mins && t > bestT){ best = i; bestT = t; }
-    if(t > latestT){ latest = i; latestT = t; }
+    if(!activeToday(r) || !hasTimes(r) || !inWindow(r, now)) return;
+    let s = tm(r.from); if(s == null) s = 0; if(s > now) s -= 1440;
+    if(s > bestS){ best = i; bestS = s; }
   });
   if(best >= 0) return best;
-  if(latest >= 0) return latest;
-  return first;
+  if(!cfg.timeOnly){
+    let b2 = -1, s2 = -1, lat = -1, latS = -1;
+    cfg.routines.forEach((r,i) => {
+      if(!activeToday(r)) return;
+      const s = tm(r.from); if(s == null) return;
+      if(s <= now && s > s2){ b2 = i; s2 = s; }
+      if(s > latS){ lat = i; latS = s; }
+    });
+    if(b2 >= 0) return b2;
+    if(lat >= 0) return lat;
+  }
+  return cfg.routines.findIndex(r => visibleNow(r));
+}
+function nextRoutine(){
+  const now = nowMins(); let best = null, bestS = Infinity;
+  cfg.routines.forEach(r => {
+    if(!activeToday(r)) return;
+    const s = tm(r.from); if(s == null || s <= now) return;
+    if(s < bestS){ best = r; bestS = s; }
+  });
+  return best;
 }
 
-let kid = 0, pageIdx = 0, selJar = null;
+let kid = 0, pageIdx = 0, selJar = null, sliding = false;
 const seen = {};
-let tab = autoTab();
+let tab = autoTab(), lastAuto = tab;
 
 /* ---------- gifts from the star remote ---------- */
 let gifts = {};          // id -> { kidId, stars, reason, from, date, ts }
@@ -557,13 +630,83 @@ function reconcile(k){
   return true;
 }
 
+/* ---------- running star record ---------- */
+function snapshot(){
+  const day = ymd(new Date()), d = {};
+  cfg.kids.forEach(k => {
+    const cats = {}; let total = 0;
+    const add = (cat, n) => { if(n > 0){ cats[cat] = (cats[cat] || 0) + n; total += n; } };
+    cfg.routines.forEach(r => r.tasks.forEach(t => { if(isDone(k, t.id)) add(CAT_ROUTINE, +t.stars || 0); }));
+    cfg.chores.forEach(c => { if(isDone(k, c.id)) add(CAT_CHORES, +c.stars || 0); });
+    Object.values(gifts).forEach(g => { if(g.kidId === k.id && g.date === today()) add(g.reason || CAT_NOREASON, +g.stars || 0); });
+    if(total) d[k.id] = { total, cats };
+  });
+  const str = JSON.stringify(d);
+  if(str === lastHistStr) return;
+  lastHistStr = str;
+  if(Object.keys(d).length) hist.days[day] = d; else delete hist.days[day];
+  put(HIST_KEY, hist);
+}
+const histTotal = (kidId, from) => Object.keys(hist.days).reduce((a, key) => {
+  const e = hist.days[key][kidId]; return a + (e && key >= from ? (+e.total || 0) : 0);
+}, 0);
+
+function openStats(period){
+  const old = document.getElementById("stats"); if(old) old.remove();
+  const k = K(), d = new Date(), tdS = ymd(d);
+  const wk = new Date(d); wk.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  const wkS = ymd(wk), moS = ymd(new Date(d.getFullYear(), d.getMonth(), 1));
+  const from = period === "week" ? wkS : period === "month" ? moS : "";
+  const cats = {}; let best = 0, bestDay = "";
+  Object.keys(hist.days).forEach(key => {
+    const e = hist.days[key][k.id]; if(!e) return;
+    if(key >= from) Object.entries(e.cats || {}).forEach(([c, n]) => cats[c] = (cats[c] || 0) + (+n || 0));
+    if(e.total > best){ best = e.total; bestDay = key; }
+  });
+  const allTime = histTotal(k.id, ""), week = histTotal(k.id, wkS);
+  const todayN = hist.days[tdS] && hist.days[tdS][k.id] ? hist.days[tdS][k.id].total : 0;
+  const bars = [];
+  for(let i = 13; i >= 0; i--){
+    const x = new Date(d); x.setDate(d.getDate() - i);
+    const key = ymd(x), e = hist.days[key] && hist.days[key][k.id];
+    bars.push({ n: e ? e.total : 0, l: x.toLocaleDateString("en-NZ", { weekday: "narrow" }) });
+  }
+  const maxBar = Math.max(1, ...bars.map(b => b.n));
+  const reasons = Object.entries(cats).sort((a,b) => b[1] - a[1]);
+  const maxR = Math.max(1, ...reasons.map(r => r[1]));
+  const fmtDay = s => new Date(s + "T00:00").toLocaleDateString("en-NZ", { day: "numeric", month: "short" });
+  const ov = document.createElement("div"); ov.className = "stats"; ov.id = "stats";
+  ov.innerHTML = `<div class="sbox">
+    <h3>${esc(k.emoji)} ${esc(k.name)}'s star record</h3>
+    <div class="sbig"><div><b>${todayN}</b>today</div><div><b>${week}</b>this week</div><div><b>${allTime}</b>all time</div></div>
+    ${best ? `<div class="small">🏆 Best day: ${best} ⭐ on ${fmtDay(bestDay)}</div>` : ""}
+    <h4>Last 14 days</h4>
+    <div class="chart">${bars.map(b => `<div class="${b.n ? "" : "z"}" style="height:${Math.max(2, b.n / maxBar * 100)}%" title="${b.n}"></div>`).join("")}</div>
+    <div class="chartl">${bars.map(b => `<span>${esc(b.l)}</span>`).join("")}</div>
+    <h4>Stars by reason</h4>
+    <div class="speriod">${[["week","This week"],["month","This month"],["all","All time"]].map(([v,l]) => `<button data-period="${v}" class="${period===v?"on":""}">${l}</button>`).join("")}</div>
+    ${reasons.length ? reasons.map(([c, n]) => `<div class="rsn"><span class="rn">${esc(c)}</span><div class="bar"><i style="width:${n / maxR * 100}%"></i></div><span class="rc">${n} ⭐</span></div>`).join("")
+      : `<div class="small" style="margin-top:10px">No stars yet for this time.</div>`}
+    <button class="sclose" data-close>Close</button>
+  </div>`;
+  ov.addEventListener("click", e => {
+    if(e.target === ov || e.target.closest("[data-close]")){ ov.remove(); return; }
+    const p = e.target.closest("[data-period]"); if(p) openStats(p.dataset.period);
+  });
+  document.body.appendChild(ov);
+}
+
 /* ---------- rendering (kids' tablet) ---------- */
 function render(){
   if(REMOTE) return;
-  if(state.date !== today()){ state = newDay(); tab = autoTab(); }
+  if(state.date !== today()){ state = newDay(); tab = autoTab(); lastAuto = tab; }
   if(kid >= cfg.kids.length) kid = 0;
-  if(tab < 0 || tab >= cfg.routines.length || !activeToday(cfg.routines[tab])) tab = autoTab();
+  if(tab < 0 || tab >= cfg.routines.length || !visibleNow(cfg.routines[tab])) tab = autoTab();
   let changed = false; cfg.kids.forEach(x => { if(reconcile(x)) changed = true; }); if(changed) save();
+  snapshot();
+  const ss = SLIDER_SIZES[cfg.sliderSize] || SLIDER_SIZES.big;
+  document.body.style.setProperty("--sh", ss.h + "px");
+  document.body.style.setProperty("--sf", ss.f + "px");
   document.body.style.setProperty("--kc", K().color);
   document.body.style.setProperty("--bg", K().bg || "#fff8ef");
   renderKids(); renderRoutines(); renderJar();
@@ -607,13 +750,19 @@ function routineHeader(k, r){
 
 function renderRoutines(){
   const k = K(), avail = availOf(k), mine = unlocked(k);
-  const vis = cfg.routines.map((r,i) => i).filter(i => activeToday(cfg.routines[i]));
+  const vis = cfg.routines.map((r,i) => i).filter(i => visibleNow(cfg.routines[i]));
   const r = tab >= 0 ? cfg.routines[tab] : null;
   const dayName = new Date().toLocaleDateString("en-NZ", { weekday: "long", day: "numeric", month: "long" });
   const anySchool = cfg.routines.some(x => x.schoolOnly);
-  const block = !r
-    ? `<div class="noroutine">🎉 No routines today!<div class="small">Bonus jobs still earn stars.</div></div>`
-    : routineHeader(k, r) + r.tasks.map(slider).join("");
+  let block;
+  if(!r){
+    const nx = nextRoutine();
+    block = (cfg.timeOnly && cfg.routines.some(x => activeToday(x)))
+      ? `<div class="noroutine">🎈 No routine right now<div class="small">Bonus jobs still earn stars.</div>${nx ? `<div class="next">Next up: ${esc(nx.icon)} ${esc(nx.name)} at ${fmtTime(nx.from)}</div>` : ""}</div>`
+      : `<div class="noroutine">🎉 No routines today!<div class="small">Bonus jobs still earn stars.</div></div>`;
+  } else {
+    block = routineHeader(k, r) + r.tasks.map(slider).join("");
+  }
   const el = document.getElementById("routinesPage");
   el.innerHTML = `
     <div class="today">${esc(dayName)}${anySchool ? (isSchoolDay() ? " · 🏫 School day" : " · 🏖️ No school today") : ""}</div>
@@ -690,6 +839,7 @@ function renderJar(){
   const k = K(), el = document.getElementById("jarPage");
   const list = [...cfg.starRewards].sort((a,b) => sNeed(a) - sNeed(b));
   const earned = starsOf(k), spent = spentOf(k), avail = availOf(k), gs = giftStarsOf(k);
+  const statBtn = `<button class="statlink" data-stats>📊 ${esc(k.name)}'s star record · ${histTotal(k.id, "")} ⭐ all time</button>`;
   const wallet = `<div class="wallet">
     <div class="wl">${esc(k.emoji)} ${esc(k.name)}'s stars to put in jars</div>
     <div class="wstars">${avail > 0
@@ -699,8 +849,10 @@ function renderJar(){
   const picker = `<div class="starpick"><div class="lbl">${esc(k.emoji)} ${esc(k.name)}'s star colour</div>
     <div class="swatches">${STAR_COLOURS.map(c=>`<button class="sw ${k.starColor===c.v?"on":""}" data-sc="${c.v}" aria-label="${c.name}">${swatchSVG(c.v)}</button>`).join("")}</div></div>`;
   if(!list.length){
-    el.innerHTML = `${wallet}<div class="jarempty">No star jars yet.<br>Add some in ⚙️ Settings on the Routines page.</div>${picker}`;
-    bindSwatches(el); return;
+    el.innerHTML = `${wallet}<div class="jarempty">No star jars yet.<br>Add some in ⚙️ Settings on the Routines page.</div>${picker}${statBtn}`;
+    bindSwatches(el);
+    el.querySelector("[data-stats]").onclick = () => openStats("all");
+    return;
   }
   const target = list.find(s => s.id === selJar) || list.find(s => allocOf(k, s) < sNeed(s)) || list[list.length - 1];
   const together = isTogether(target), open = rewardOpen(target, k);
@@ -743,13 +895,15 @@ function renderJar(){
         <div class="em">${esc(s.icon)}</div>${jarSVG({ segs: p.segs, cap: p.cap })}
         <div class="nm">${esc(s.name)}</div>
         <div class="small">${o ? "✓ Unlocked" : `${got} / ${p.cap} ⭐`}</div>
-        ${isTogether(s) ? `<div class="tag">🤝 Together</div>` : ""}</button>`; }).join("")}</div>`;
+        ${isTogether(s) ? `<div class="tag">🤝 Together</div>` : ""}</button>`; }).join("")}</div>
+    ${statBtn}`;
 
   el.querySelectorAll("[data-jar]").forEach(b => b.onclick = () => { selJar = b.dataset.jar; renderJar(); });
   el.querySelector("[data-addjar]").onclick = () => addStars(target, 1);
   const one = el.querySelector("[data-addone]"); if(one) one.onclick = () => addStars(target, 1);
   const fill = el.querySelector("[data-fill]"); if(fill) fill.onclick = () => addStars(target, need - mineCount);
   const out = el.querySelector("[data-out]"); if(out) out.onclick = () => takeOut(target);
+  el.querySelector("[data-stats]").onclick = () => openStats("all");
   bindSwatches(el);
   if(showing){
     if(animate) plink(Math.min(newCount, 12));
@@ -811,9 +965,9 @@ function bind(el){
     return;
   }
   const knob = el.querySelector(".knob"), fill = el.querySelector(".fill");
-  let startX=0, x=0, max=0, drag=false;
+  let startX=0, x=0, max=0, kw=0, drag=false;
   knob.addEventListener("pointerdown", e=>{
-    drag=true; startX=e.clientX; max=el.clientWidth-68;
+    drag=true; sliding=true; startX=e.clientX; kw=knob.offsetWidth; max=el.clientWidth-kw-8;
     try{ knob.setPointerCapture(e.pointerId); }catch(err){}
     knob.style.animation="none"; knob.style.transition=fill.style.transition="none";
     unlockAudio();
@@ -821,11 +975,11 @@ function bind(el){
   knob.addEventListener("pointermove", e=>{
     if(!drag) return;
     x = clamp(e.clientX-startX, 0, max);
-    knob.style.transform=`translateX(${x}px)`; fill.style.width=(x+68)+"px";
+    knob.style.transform=`translateX(${x}px)`; fill.style.width=(x+kw+8)+"px";
   });
   const end = ()=>{
-    if(!drag) return; drag=false;
-    if(x > max*0.8){
+    if(!drag) return; drag=false; sliding=false;
+    if(x > max*0.7){
       knob.style.transition="transform .12s"; knob.style.transform=`translateX(${max}px)`;
       complete(key, knob);
     } else {
@@ -915,6 +1069,7 @@ function renderEditor(){
   const lastEnd = draft.terms.reduce((m,t) => (t.end||"") > m ? t.end : m, "");
   const termsWarn = (!lastEnd || lastEnd < ymd(new Date()))
     ? `<div class="warn">⚠️ No upcoming school terms. "School days only" routines won't show until you add the next terms.</div>` : "";
+  const histDays = Object.keys(hist.days).sort();
   let iconsHTML = "";
   try{
     iconsHTML = `<div class="icons">
@@ -937,7 +1092,9 @@ function renderEditor(){
       <button class="add" data-act="addkid">+ Add a kid</button>
 
       <h4 class="sect">📋 Routines</h4>
-      <div class="hint">Each routine is a tab. Use ▲ ▼ to change the order. "Opens at" makes the app show that routine automatically from that time. Days and "School days only" control which days it appears. Every task always earns stars; the routine reward is optional.</div>
+      <div class="hint">Each routine is a tab. The app switches routines automatically as the clock reaches each routine's start time. Use ▲ ▼ to change the tab order. Every task always earns stars; the routine reward is optional.</div>
+      <div class="row"><button class="sch ${draft.timeOnly?"on":""}" data-act="timeonly">${draft.timeOnly?"✓ ":""}⏰ Only show each routine during its times</button></div>
+      <div class="hint">${draft.timeOnly ? "Outside its times a routine's tab is hidden. Routines set to \"Any time\" always show." : "All of today's routines stay visible as tabs; the app still jumps to the right one when its time starts."}</div>
       ${draft.routines.map((r,ri)=>`
         <div class="rhead"><h3>${esc(r.icon)} ${esc(r.name)}</h3>
           ${ri>0?`<button class="mv" data-act="up" data-i="${ri}">▲</button>`:""}
@@ -945,6 +1102,8 @@ function renderEditor(){
           ${RL>1?del(`routines.${ri}`):""}</div>
         <div class="card">
           <div class="row"><label>Name</label>${emo(`routines.${ri}.icon`,r.icon)}${inp(`routines.${ri}.name`,r.name)}</div>
+          <div class="row"><label>Shows</label><input type="time" data-p="routines.${ri}.from" value="${esc(r.from||"")}"><span class="to">to</span><input type="time" data-p="routines.${ri}.to" value="${esc(r.to||"")}"><button class="mv wide" data-act="anytime" data-ri="${ri}">Any time</button></div>
+          ${hasTimes(r) ? "" : `<div class="hint" style="margin-left:80px">Any time: always shown, never switched to automatically.</div>`}
           <div class="row"><label>Days</label><div class="days">${DAYS.map(([d,l])=>`<button data-act="day" data-ri="${ri}" data-d="${d}" class="${r.days.includes(d)?"on":""}">${l}</button>`).join("")}</div></div>
           <div class="presets">
             <button data-act="dayset" data-ri="${ri}" data-set="all">Every day</button>
@@ -953,7 +1112,6 @@ function renderEditor(){
           </div>
           <div class="row"><label>School</label><button class="sch ${r.schoolOnly?"on":""}" data-act="school" data-ri="${ri}">${r.schoolOnly?"✓ ":""}🏫 School days only</button></div>
           ${r.days.length ? "" : `<div class="warn">No days picked, so this routine won't show.</div>`}
-          <div class="row"><label>Opens at</label><input type="time" data-p="routines.${ri}.from" value="${esc(r.from||"")}"><span class="of">optional</span></div>
           <div class="row"><label>Reward</label><button class="sch ${r.rewardOn?"on":""}" data-act="rewardon" data-ri="${ri}">${r.rewardOn?"✓ ":""}🎁 Reward for finishing this routine</button></div>
           ${r.rewardOn ? `
             <div class="row"><label>Prize</label>${emo(`routines.${ri}.reward.icon`,r.reward.icon)}${inp(`routines.${ri}.reward.name`,r.reward.name)}</div>
@@ -992,6 +1150,9 @@ function renderEditor(){
         <button class="add" data-act="copylink">📋 Copy link</button>`}
 
       <h4 class="sect">📺 Screen</h4>
+      <div class="row"><label>Slider size</label><div class="seg">
+        ${[["normal","Normal"],["big","Big"],["huge","Huge"]].map(([v,l])=>`<button data-act="slidersize" data-v="${v}" class="${draft.sliderSize===v?"on":""}">${l}</button>`).join("")}
+      </div></div>
       <div class="row"><button class="sch ${draft.fullscreen?"on":""}" data-act="fullscreen">${draft.fullscreen?"✓ ":""}Go full screen when tapped (hides the address bar)</button></div>
       <div class="hint">To leave full screen, swipe in from the top or bottom edge and use the back button.</div>
 
@@ -1013,6 +1174,10 @@ function renderEditor(){
       ${draft.closed.map((c,ci)=>`<div class="row"><input type="date" data-p="closed.${ci}.date" value="${esc(c.date||"")}">${inp(`closed.${ci}.name`,c.name)}${del(`closed.${ci}`)}</div>`).join("")}
       <button class="add" data-act="addclosed">+ Add a closed day</button>
       <button class="link soft" data-act="nzdates">↺ Restore NZ Ministry term dates &amp; holidays</button>
+
+      <h4 class="sect">📊 Star records</h4>
+      <div class="hint">Each kid's running star totals are kept on this tablet${histDays.length ? `, starting ${new Date(histDays[0] + "T00:00").toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric" })}` : ""}. Open them from the 📊 button at the bottom of each kid's Star jars page.</div>
+      <button class="link red" data-act="clearhist">Clear all star records</button>
 
       <button class="link" data-act="defaults">Reset everything to the example setup</button>
     </div></div>`;
@@ -1036,7 +1201,7 @@ function bindEditor(ed){
     if(a==="save"){
       draft.routines.forEach(r => r.need = needOf(r));
       cfg = normalize(draft); put(CFG_KEY, cfg); ed.remove(); selJar = null;
-      tab = autoTab();
+      tab = autoTab(); lastAuto = tab;
       const code = normCode(famDraftCode);
       if(code !== (fam.code || "")){ fam.code = code; put(FAM_KEY, fam); connect(); }
       else publishKids();
@@ -1045,11 +1210,18 @@ function bindEditor(ed){
     if(a==="pick"){ openPicker(p); return; }
     if(a==="dlicon"){ try{ downloadIcon(b.dataset.kind); }catch(err){ alert("Couldn't make the icon on this device. Try on a computer."); } return; }
     if(a==="copylink"){ try{ navigator.clipboard.writeText(remoteURL()); b.textContent = "✓ Copied"; }catch(err){} return; }
+    if(a==="clearhist"){
+      if(!confirm("Clear every kid's star record? This can't be undone. (Today's stars will start a new record.)")) return;
+      hist = { days: {} }; lastHistStr = ""; put(HIST_KEY, hist); snapshot();
+    }
     if(a==="gencode"){
       if(famDraftCode && !confirm("Make a new code? Phones using the old code will need the new one.")) return;
       famDraftCode = genCode();
     }
     if(a==="fullscreen") draft.fullscreen = !draft.fullscreen;
+    if(a==="timeonly") draft.timeOnly = !draft.timeOnly;
+    if(a==="slidersize") draft.sliderSize = b.dataset.v;
+    if(a==="anytime"){ const r = draft.routines[+b.dataset.ri]; r.from = ""; r.to = ""; }
     if(a==="rewardon"){ const r = draft.routines[+b.dataset.ri]; r.rewardOn = !r.rewardOn; }
     if(a==="bg") draft.kids[+b.dataset.i].bg = b.dataset.v;
     if(a==="mode") setPath(draft, p, b.dataset.v);
@@ -1072,7 +1244,7 @@ function bindEditor(ed){
     }
     if(a==="del") removeAt(draft, p);
     if(a==="addkid") draft.kids.push({ id:uid(), name:"New kid", emoji:"🐯", color:"#2bb673", starColor:"#9b5de5", bg:"#d9f5ea" });
-    if(a==="addroutine") draft.routines.push({ id:uid(), name:"New routine", icon:"⭐", from:"", days:[...ALL_DAYS], schoolOnly:false, rewardOn:true,
+    if(a==="addroutine") draft.routines.push({ id:uid(), name:"New routine", icon:"⭐", from:"", to:"", days:[...ALL_DAYS], schoolOnly:false, rewardOn:true,
       reward:{ icon:"🎁", name:"Reward" }, need:1, tasks:[{ id:uid(), icon:"⭐", name:"New task", stars:1 }] });
     if(a==="addtask"){
       const r = draft.routines[+b.dataset.ri];
@@ -1084,7 +1256,7 @@ function bindEditor(ed){
     if(a==="addterm") draft.terms.push({ name:"New term", start:"", end:"" });
     if(a==="addclosed") draft.closed.push({ date:"", name:"Teacher-only day" });
     if(a==="nzdates"){ if(!confirm("Replace the term dates and closed days with the NZ Ministry dates?")) return; draft.terms = clone(NZ_TERMS); draft.closed = clone(NZ_CLOSED); }
-    if(a==="defaults"){ if(!confirm("Replace everything with the example setup?")) return; draft = makeDefaults(); }
+    if(a==="defaults"){ if(!confirm("Replace everything with the example setup? (Star records are kept.)")) return; draft = makeDefaults(); }
     renderEditor();
   });
 }
@@ -1320,8 +1492,15 @@ if(REMOTE){
   initRemote();
 } else {
   document.addEventListener("visibilitychange", ()=>{
-    if(!document.hidden && !document.getElementById("ed")){ tab = autoTab(); render(); }
+    if(!document.hidden && !document.getElementById("ed")){ tab = autoTab(); lastAuto = tab; render(); }
   });
+  setInterval(()=>{
+    if(sliding) return;
+    if(state.date !== today()){ render(); return; }
+    const a = autoTab();
+    if(a !== lastAuto){ lastAuto = a; tab = a; render(); }
+    else if(tab >= 0 && !visibleNow(cfg.routines[tab])) render();
+  }, 30000);
   render();
   connect();
 }
