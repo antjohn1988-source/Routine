@@ -88,6 +88,8 @@ h2{font-size:21px;margin:28px 0 8px}
 .jarcount{font-size:20px;font-weight:800;color:var(--kc)}
 .togo{font-size:17px;font-weight:800;color:var(--muted);margin-top:4px}
 .togo.yay{color:var(--done);font-size:22px}
+.keepnote{font-size:14px;font-weight:800;color:var(--muted);margin-top:6px}
+.redeem{display:inline-block;margin-top:14px;border:3px solid var(--done);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:17px;padding:12px 20px;border-radius:99px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
 .jarbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .jarbtns button{border:none;font:inherit;font-weight:800;font-size:16px;padding:12px 16px;border-radius:99px;background:#fff;color:var(--ink)}
 .jarbtns .addbtn{background:var(--kc);color:#fff;font-size:19px;padding:14px 24px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
@@ -169,7 +171,7 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .step button{width:34px;height:40px;border:none;border-radius:10px;background:#f1e7da;font-size:20px;font-weight:800;color:var(--ink);padding:0}
 .step input{width:46px;text-align:center;font:inherit;font-size:17px;font-weight:800;padding:8px 2px;border:2px solid #eee2d2;border-radius:10px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;-moz-appearance:textfield}
 .step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.seg{display:flex;gap:6px;flex:1}
+.seg{display:flex;gap:6px;flex:1;flex-wrap:wrap}
 .seg button{flex:1;border:2px solid #eee2d2;background:#fff;font:inherit;font-weight:800;font-size:15px;padding:9px 6px;border-radius:12px;color:var(--muted)}
 .seg button.on{border-color:var(--done);background:#eafff3;color:var(--ink)}
 .days{display:flex;gap:4px;flex-wrap:wrap;flex:1}
@@ -345,10 +347,12 @@ const NZ_CLOSED = [
   { date: "2028-10-23", name: "Labour Day" }
 ];
 const DAYS = [[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"],[0,"Sun"]];
+const DAY_FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const ALL_DAYS = [0,1,2,3,4,5,6];
 const PASTELS = ["#fff8ef","#ffe8d6","#ffe0ef","#ffd1e3","#f3e3ff","#e4e6ff","#dcefff","#d9f5ea","#fff3c4"];
 const DEFAULT_REASONS = ["🤝 Kind to sibling","🙋 Helped without asking","👂 Great listening","💪 Tried really hard","😊 Good manners","🧹 Tidied up","🦁 Being brave","🎉 Just because"];
 const CAT_ROUTINE = "📋 Following routine", CAT_CHORES = "💪 Bonus jobs", CAT_NOREASON = "⭐ Parent star (no reason)";
+const KEEPS = ["day","week","redeem"];
 
 /* ---------- star colours kids can pick ---------- */
 const STAR_COLOURS = [
@@ -442,10 +446,10 @@ function makeDefaults(){
       { id: uid(), icon: "🌱", name: "Water the plants", stars: 1 }
     ],
     starRewards: [
-      { id: uid(), icon: "🍦", name: "Pick dessert",       need: 8,  mode: "solo" },
-      { id: uid(), icon: "🎮", name: "15 min games",       need: 12, mode: "solo" },
-      { id: uid(), icon: "🍿", name: "Family movie night", need: 14, mode: "together" },
-      { id: uid(), icon: "🌙", name: "Stay up 15 min",     need: 20, mode: "solo" }
+      { id: uid(), icon: "🍦", name: "Pick dessert",       need: 8,  mode: "solo",     keep: "day",    resetDay: 1 },
+      { id: uid(), icon: "🎮", name: "Weekend gaming",     need: 30, mode: "solo",     keep: "week",   resetDay: 1 },
+      { id: uid(), icon: "🍿", name: "Choose the movie",   need: 25, mode: "together", keep: "week",   resetDay: 1 },
+      { id: uid(), icon: "🎡", name: "Big day out",        need: 100, mode: "solo",    keep: "redeem", resetDay: 1 }
     ],
     terms: clone(NZ_TERMS),
     closed: clone(NZ_CLOSED),
@@ -491,7 +495,12 @@ function normalize(c){
       ? old.map((ch,i) => ({ id: uid(), icon: ch.reward.icon, name: ch.reward.name, need: 5*(i+1) }))
       : makeDefaults().starRewards;
   }
-  c.starRewards.forEach(s => { if(!s.id) s.id = uid(); if(s.mode !== "together") s.mode = "solo"; });
+  c.starRewards.forEach(s => {
+    if(!s.id) s.id = uid();
+    if(s.mode !== "together") s.mode = "solo";
+    if(KEEPS.indexOf(s.keep) < 0) s.keep = "day";
+    if(typeof s.resetDay !== "number") s.resetDay = 1;
+  });
   c.chores.forEach(ch => { if(!ch.id) ch.id = uid(); if(ch.stars == null) ch.stars = 2; delete ch.reward; });
   if(!Array.isArray(c.terms)) c.terms = clone(NZ_TERMS);
   if(!Array.isArray(c.closed)) c.closed = clone(NZ_CLOSED);
@@ -504,9 +513,10 @@ function normalize(c){
 }
 
 /* ---------- storage ---------- */
-const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family", HIST_KEY = "kid-routines-history";
+const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family",
+      HIST_KEY = "kid-routines-history", JAR_KEY = "kid-routines-jars";
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
-const newDay = () => ({ date: today(), done: {}, alloc: {}, giftSeen: {} });
+const newDay = () => ({ date: today(), done: {}, alloc: {}, allocP: {}, giftSeen: {} });
 function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function put(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 let cfg = get(CFG_KEY);
@@ -514,6 +524,7 @@ cfg = cfg ? normalize(cfg) : makeDefaults();
 if(!REMOTE) put(CFG_KEY, cfg);
 let state = get(DAY_KEY); if(!state || state.date !== today()) state = newDay();
 if(!state.alloc) state.alloc = {};
+if(!state.allocP) state.allocP = {};
 if(!state.giftSeen) state.giftSeen = {};
 const save = () => put(DAY_KEY, state);
 let fam = get(FAM_KEY) || { code: "", name: "" };
@@ -521,6 +532,11 @@ let fam = get(FAM_KEY) || { code: "", name: "" };
 let hist = get(HIST_KEY) || { days: {} };
 if(!hist.days) hist.days = {};
 let lastHistStr = "";
+/* stars kept in jars across days: { alloc: { "kidId:jarId": n }, last: { jarId: "2026-12-20" } } */
+let bank = get(JAR_KEY) || { alloc: {}, last: {} };
+if(!bank.alloc) bank.alloc = {};
+if(!bank.last) bank.last = {};
+const putBank = () => put(JAR_KEY, bank);
 
 /* ---------- full screen (hides the browser address bar) ---------- */
 function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -603,14 +619,18 @@ const findTask = id => allTasks().find(t => t.id === id);
 const needOf = r => r.tasks.length ? clamp(+r.need || r.tasks.length, 1, r.tasks.length) : 0;
 const sNeed = s => Math.max(1, +s.need || 1);
 const isTogether = s => s.mode === "together";
+const isDaily = s => (s.keep || "day") === "day";
 const hasReward = r => r.rewardOn !== false;
 const doneIn = (k, r) => r.tasks.filter(t => isDone(k, t.id)).length;
 const allDone = (k, r) => r.tasks.length > 0 && doneIn(k, r) === r.tasks.length;
 const routineOpen = (k, r) => hasReward(r) && r.tasks.length > 0 && doneIn(k, r) >= needOf(r);
 const routineTick = (k, r) => hasReward(r) ? routineOpen(k, r) : allDone(k, r);
 const starsOf = k => allTasks().reduce((s,t) => s + (isDone(k, t.id) ? (+t.stars || 0) : 0), 0) + giftStarsOf(k);
-const allocOf = (k, s) => state.alloc[k.id + ":" + s.id] || 0;
-const spentOf = k => cfg.starRewards.reduce((a,s) => a + allocOf(k, s), 0);
+/* stars currently in a jar (daily jars: today; other jars: kept across days) */
+const allocOf = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (bank.alloc[k.id + ":" + s.id] || 0);
+/* stars this kid put into a jar today (only these can be taken back out) */
+const todayIn = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (state.allocP[k.id + ":" + s.id] || 0);
+const spentOf = k => cfg.starRewards.reduce((a,s) => a + todayIn(k, s), 0);
 const availOf = k => Math.max(0, starsOf(k) - spentOf(k));
 const rewardOpen = (s, k) => isTogether(s) ? cfg.kids.every(x => allocOf(x, s) >= sNeed(s)) : allocOf(k, s) >= sNeed(s);
 function unlocked(k){
@@ -619,15 +639,49 @@ function unlocked(k){
   cfg.starRewards.forEach(s => { if(rewardOpen(s, k)) out.push({ key: "s"+s.id, icon: s.icon, name: s.name, together: isTogether(s) }); });
   return out;
 }
+/* if a task gets undone, pull today's stars back out of jars (unfinished jars first) */
 function reconcile(k){
   let excess = spentOf(k) - starsOf(k); if(excess <= 0) return false;
   const order = [...cfg.starRewards].sort((a,b) => (rewardOpen(a,k)?1:0) - (rewardOpen(b,k)?1:0));
+  let bankChanged = false;
   for(const s of order){
     if(excess <= 0) break;
-    const key = k.id + ":" + s.id, have = state.alloc[key] || 0, take = Math.min(have, excess);
-    if(take){ state.alloc[key] = have - take; excess -= take; const sk = s.id + ":" + k.id; seen[sk] = Math.min(orZero(seen[sk]), have - take); }
+    const key = k.id + ":" + s.id, have = todayIn(k, s), take = Math.min(have, excess);
+    if(!take) continue;
+    if(isDaily(s)) state.alloc[key] = have - take;
+    else { state.allocP[key] = have - take; bank.alloc[key] = Math.max(0, (bank.alloc[key] || 0) - take); bankChanged = true; }
+    excess -= take;
+    const sk = s.id + ":" + k.id; seen[sk] = Math.min(orZero(seen[sk]), allocOf(k, s));
   }
+  if(bankChanged) putBank();
   return true;
+}
+/* empty "until a set day" jars on the chosen morning */
+function checkResets(){
+  const d = new Date(), td = ymd(d); let changed = false;
+  cfg.starRewards.forEach(s => {
+    if(s.keep !== "week") return;
+    const back = (d.getDay() - s.resetDay + 7) % 7;
+    const b = new Date(d); b.setDate(d.getDate() - back);
+    const boundary = ymd(b), last = bank.last[s.id];
+    if(!last){ bank.last[s.id] = td; changed = true; return; }
+    if(last < boundary){
+      Object.keys(bank.alloc).forEach(key => { if(key.endsWith(":" + s.id)) delete bank.alloc[key]; });
+      cfg.kids.forEach(k => { seen[s.id + ":" + k.id] = 0; });
+    }
+    if(last !== td){ bank.last[s.id] = td; changed = true; }
+  });
+  if(changed) putBank();
+}
+function keepNote(s){
+  if(isDaily(s)) return "🌙 Empties at midnight";
+  if(s.keep === "week") return `📅 Stars stay until ${DAY_FULL[s.resetDay]} morning`;
+  return "🔒 Stars stay until the reward is used";
+}
+function keepTag(s){
+  if(isDaily(s)) return "";
+  if(s.keep === "week") return `<div class="tag">📅 until ${DAY_FULL[s.resetDay].slice(0,3)}</div>`;
+  return `<div class="tag">🔒 until used</div>`;
 }
 
 /* ---------- running star record ---------- */
@@ -702,6 +756,7 @@ function render(){
   if(state.date !== today()){ state = newDay(); tab = autoTab(); lastAuto = tab; }
   if(kid >= cfg.kids.length) kid = 0;
   if(tab < 0 || tab >= cfg.routines.length || !visibleNow(cfg.routines[tab])) tab = autoTab();
+  checkResets();
   let changed = false; cfg.kids.forEach(x => { if(reconcile(x)) changed = true; }); if(changed) save();
   snapshot();
   const ss = SLIDER_SIZES[cfg.sliderSize] || SLIDER_SIZES.big;
@@ -771,11 +826,11 @@ function renderRoutines(){
     ${block}
     ${cfg.chores.length?`<h2>💪 Bonus jobs</h2>${cfg.chores.map(slider).join("")}`:""}
     <button class="jarlink ${avail?"has":""}" data-go="1">${avail?`🫙 You have ${avail} ⭐ to put in jars →`:`🫙 See your star jars →`}</button>
-    <h2>🎁 ${esc(k.name)}'s unlocks today</h2>
+    <h2>🎁 ${esc(k.name)}'s rewards ready</h2>
     <div class="shelf">${mine.length?mine.map(u=>`<span class="chip">${esc(u.icon)} ${esc(u.name)}${u.together?" 🤝":""}</span>`).join(""):`<span class="empty">Nothing yet. Start sliding!</span>`}</div>
     <div class="foot"><button id="edit">⚙️ Settings</button><button id="reset">Start a fresh day</button>${syncStatus==="on"?`<span class="small">📱 Remote connected</span>`:""}</div>`;
   el.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=+b.dataset.tab; renderRoutines(); });
-  el.querySelector("#reset").onclick=()=>{ if(confirm("Clear today's ticks and jars for everyone? (Stars sent from parents' phones stay.)")){ const gs = state.giftSeen; state=newDay(); state.giftSeen = gs; save(); render(); } };
+  el.querySelector("#reset").onclick=()=>{ if(confirm("Clear today's ticks and today's jars for everyone? (Stars sent from parents' phones and stars saved in longer-lasting jars stay.)")){ const gs = state.giftSeen; state=newDay(); state.giftSeen = gs; save(); render(); } };
   el.querySelector("#edit").onclick=openEditor;
   el.querySelectorAll(".slider").forEach(bind);
 }
@@ -792,7 +847,7 @@ function jarSVG({ segs, cap, big = false, animate = false }){
     liquid += `<rect x="0" y="${y.toFixed(1)}" width="200" height="${h.toFixed(1)}" style="fill:${liquidFill(s.kid)};opacity:.25"/>`;
   });
   let glyphs = "";
-  if(big && cap <= 80){
+  if(big && cap <= 120){
     const W = 140, SH = 170, cols = Math.max(1, Math.ceil(Math.sqrt(cap * W / SH))), rows = Math.ceil(cap / cols);
     const cw = W / cols, rh = SH / rows, r = Math.min(cw, rh) * .44;
     let g = 0, newN = 0;
@@ -845,7 +900,7 @@ function renderJar(){
     <div class="wstars">${avail > 0
       ? Array.from({ length: Math.min(avail, 30) }, (_, i) => starIcon(k, i)).join("") + (avail > 30 ? `<span class="more">+${avail - 30}</span>` : "")
       : `<span class="small">No stars to share right now. Do jobs to earn more!</span>`}</div>
-    <div class="small">${earned} earned today${gs ? ` (${gs} from parents)` : ""} · ${spent} in jars</div></div>`;
+    <div class="small">${earned} earned today${gs ? ` (${gs} from parents)` : ""} · ${spent} put in jars today</div></div>`;
   const picker = `<div class="starpick"><div class="lbl">${esc(k.emoji)} ${esc(k.name)}'s star colour</div>
     <div class="swatches">${STAR_COLOURS.map(c=>`<button class="sw ${k.starColor===c.v?"on":""}" data-sc="${c.v}" aria-label="${c.name}">${swatchSVG(c.v)}</button>`).join("")}</div></div>`;
   if(!list.length){
@@ -862,6 +917,7 @@ function renderJar(){
   const animate = showing && newCount > 0;
   const mineCount = Math.min(allocOf(k, target), need), mineFull = mineCount >= need;
   const canAdd = avail > 0 && !mineFull;
+  const canTake = todayIn(k, target) > 0 && !mineFull;
 
   let status;
   if(open) status = together ? "🎉 Unlocked for everyone!" : "🎉 Unlocked!";
@@ -882,10 +938,12 @@ function renderJar(){
       ? `<div class="who">${segs.map(s => `<span><i style="background:${dotBg(s.kid)}"></i>${esc(s.kid.emoji)} ${s.count} / ${need}</span>`).join("")}</div>`
       : `<div class="jarcount">${mineCount} / ${need} ⭐</div>`}
     <div class="togo ${open ? "yay" : ""}">${status}</div>
+    <div class="keepnote">${keepNote(target)}</div>
+    ${open && !isDaily(target) ? `<button class="redeem" data-redeem>✅ Reward used? Empty the jar</button>` : ""}
     ${mineFull ? "" : `<div class="jarbtns">
       <button class="addbtn" data-addone ${canAdd ? "" : "disabled"}>⭐ Put a star in</button>
       <button data-fill ${canAdd ? "" : "disabled"}>Fill it up</button>
-      <button data-out ${mineCount > 0 ? "" : "disabled"}>Take one out</button>
+      <button data-out ${canTake ? "" : "disabled"}>Take one out</button>
     </div>`}
     ${picker}
     <h2>All star jars</h2>
@@ -895,7 +953,7 @@ function renderJar(){
         <div class="em">${esc(s.icon)}</div>${jarSVG({ segs: p.segs, cap: p.cap })}
         <div class="nm">${esc(s.name)}</div>
         <div class="small">${o ? "✓ Unlocked" : `${got} / ${p.cap} ⭐`}</div>
-        ${isTogether(s) ? `<div class="tag">🤝 Together</div>` : ""}</button>`; }).join("")}</div>
+        ${isTogether(s) ? `<div class="tag">🤝 Together</div>` : ""}${keepTag(s)}</button>`; }).join("")}</div>
     ${statBtn}`;
 
   el.querySelectorAll("[data-jar]").forEach(b => b.onclick = () => { selJar = b.dataset.jar; renderJar(); });
@@ -903,6 +961,7 @@ function renderJar(){
   const one = el.querySelector("[data-addone]"); if(one) one.onclick = () => addStars(target, 1);
   const fill = el.querySelector("[data-fill]"); if(fill) fill.onclick = () => addStars(target, need - mineCount);
   const out = el.querySelector("[data-out]"); if(out) out.onclick = () => takeOut(target);
+  const red = el.querySelector("[data-redeem]"); if(red) red.onclick = () => redeem(target);
   el.querySelector("[data-stats]").onclick = () => openStats("all");
   bindSwatches(el);
   if(showing){
@@ -912,7 +971,7 @@ function renderJar(){
 }
 
 function addStars(s, n){
-  const k = K(), need = sNeed(s), have = allocOf(k, s);
+  const k = K(), need = sNeed(s), have = allocOf(k, s), key = k.id + ":" + s.id;
   n = Math.min(n, availOf(k), need - have);
   unlockAudio();
   if(n <= 0){
@@ -922,17 +981,30 @@ function addStars(s, n){
     return;
   }
   const was = rewardOpen(s, k);
-  state.alloc[k.id + ":" + s.id] = have + n; save(); selJar = s.id;
+  if(isDaily(s)) state.alloc[key] = have + n;
+  else { bank.alloc[key] = have + n; state.allocP[key] = (state.allocP[key] || 0) + n; putBank(); }
+  save(); selJar = s.id;
   try{ navigator.vibrate && navigator.vibrate(20); }catch(e){}
   render();
   if(!was && rewardOpen(s, k)) setTimeout(() => celebrate([{ icon: s.icon, name: s.name, together: isTogether(s) }]), 700 + Math.min(n, 15) * 150);
 }
 
 function takeOut(s){
-  const k = K(), key = k.id + ":" + s.id, have = state.alloc[key] || 0;
-  if(have <= 0 || have >= sNeed(s)) return;
-  state.alloc[key] = have - 1; seen[s.id + ":" + k.id] = have - 1; save();
+  const k = K(), key = k.id + ":" + s.id, have = allocOf(k, s);
+  if(todayIn(k, s) <= 0 || have >= sNeed(s)) return;
+  if(isDaily(s)) state.alloc[key] = have - 1;
+  else { bank.alloc[key] = Math.max(0, have - 1); state.allocP[key] = (state.allocP[key] || 0) - 1; putBank(); }
+  seen[s.id + ":" + k.id] = Math.max(0, have - 1); save();
   tone([523], .1);
+  render();
+}
+
+function redeem(s){
+  const k = K(), together = isTogether(s);
+  if(!confirm(`Has "${s.name}" been used?\n\nThis empties ${together ? "the shared jar for everyone" : k.name + "'s jar"} so it can be filled again.`)) return;
+  (together ? cfg.kids : [k]).forEach(m => { delete bank.alloc[m.id + ":" + s.id]; seen[s.id + ":" + m.id] = 0; });
+  putBank();
+  unlockAudio(); tone([784, 659, 523], .1);
   render();
 }
 
@@ -1129,7 +1201,7 @@ function renderEditor(){
       <button class="add" data-act="addchore">+ Add a bonus job</button>
 
       <h4 class="sect">⭐ Star jars (rewards)</h4>
-      <div class="hint">Kids choose which jars to put their stars in. 🙋 Solo: each kid fills their own jar. 🤝 Together: one shared jar that unlocks for everyone only when every kid has put in their stars.</div>
+      <div class="hint">Kids choose which jars to put their stars in. 🙋 Solo: each kid fills their own jar. 🤝 Together: one shared jar that unlocks for everyone only when every kid has put in their stars. "Stars stay" decides when the jar empties. Jars that keep their stars show a "✅ Reward used" button once full.</div>
       ${draft.starRewards.map((s,si)=>`<div class="card">
         <div class="row">${emo(`starRewards.${si}.icon`,s.icon)}${inp(`starRewards.${si}.name`,s.name)}${del(`starRewards.${si}`)}</div>
         <div class="row"><label>Type</label><div class="seg">
@@ -1137,6 +1209,14 @@ function renderEditor(){
           <button data-act="mode" data-p="starRewards.${si}.mode" data-v="together" class="${s.mode==="together"?"on":""}">🤝 Together</button>
         </div></div>
         <div class="row"><label>Needs</label>${num(`starRewards.${si}.need`,sNeed(s),1,500)}<span class="of">${s.mode==="together"?"⭐ from each kid":"⭐"}</span></div>
+        <div class="row"><label>Stars stay</label><div class="seg">
+          <button data-act="mode" data-p="starRewards.${si}.keep" data-v="day" class="${s.keep==="day"?"on":""}">Today only</button>
+          <button data-act="mode" data-p="starRewards.${si}.keep" data-v="week" class="${s.keep==="week"?"on":""}">Until a set day</button>
+          <button data-act="mode" data-p="starRewards.${si}.keep" data-v="redeem" class="${s.keep==="redeem"?"on":""}">Until used</button>
+        </div></div>
+        ${s.keep==="week" ? `<div class="row"><label>Empties on</label><div class="days">${DAYS.map(([d,l])=>`<button data-act="resetday" data-si="${si}" data-d="${d}" class="${s.resetDay===d?"on":""}">${l}</button>`).join("")}</div></div>
+          <div class="hint" style="margin-left:80px">The jar empties first thing ${DAY_FULL[s.resetDay]} morning, ready for a new week.</div>` : ""}
+        ${s.keep==="redeem" ? `<div class="hint" style="margin-left:80px">Stars stay until you tap "✅ Reward used" on the full jar.</div>` : ""}
       </div>`).join("")}
       <button class="add" data-act="addstar">+ Add a star jar</button>
 
@@ -1184,6 +1264,28 @@ function renderEditor(){
   ed.querySelector(".edbody").scrollTop = scroll;
 }
 
+/* when a jar's "stars stay" setting changes, move any stars across so nothing is lost */
+function migrateJarKeeps(oldCfg, newCfg){
+  const oldKeep = {}; oldCfg.starRewards.forEach(s => oldKeep[s.id] = s.keep || "day");
+  newCfg.starRewards.forEach(s => {
+    const was = oldKeep[s.id]; if(!was || was === s.keep) return;
+    const wasDaily = was === "day", nowDaily = s.keep === "day";
+    newCfg.kids.forEach(k => {
+      const key = k.id + ":" + s.id;
+      if(wasDaily && !nowDaily){
+        const n = state.alloc[key] || 0;
+        if(n){ bank.alloc[key] = (bank.alloc[key] || 0) + n; state.allocP[key] = (state.allocP[key] || 0) + n; }
+        delete state.alloc[key];
+      } else if(!wasDaily && nowDaily){
+        state.alloc[key] = Math.min(state.allocP[key] || 0, bank.alloc[key] || 0);
+        delete state.allocP[key]; delete bank.alloc[key];
+      }
+    });
+    if(s.keep === "week") bank.last[s.id] = ymd(new Date());
+  });
+  save(); putBank();
+}
+
 function bindEditor(ed){
   ed.addEventListener("input", e=>{
     const el = e.target;
@@ -1200,7 +1302,10 @@ function bindEditor(ed){
     if(a==="cancel"){ ed.remove(); return; }
     if(a==="save"){
       draft.routines.forEach(r => r.need = needOf(r));
-      cfg = normalize(draft); put(CFG_KEY, cfg); ed.remove(); selJar = null;
+      const oldCfg = cfg;
+      cfg = normalize(draft); put(CFG_KEY, cfg);
+      migrateJarKeeps(oldCfg, cfg);
+      ed.remove(); selJar = null;
       tab = autoTab(); lastAuto = tab;
       const code = normCode(famDraftCode);
       if(code !== (fam.code || "")){ fam.code = code; put(FAM_KEY, fam); connect(); }
@@ -1221,6 +1326,7 @@ function bindEditor(ed){
     if(a==="fullscreen") draft.fullscreen = !draft.fullscreen;
     if(a==="timeonly") draft.timeOnly = !draft.timeOnly;
     if(a==="slidersize") draft.sliderSize = b.dataset.v;
+    if(a==="resetday") draft.starRewards[+b.dataset.si].resetDay = +b.dataset.d;
     if(a==="anytime"){ const r = draft.routines[+b.dataset.ri]; r.from = ""; r.to = ""; }
     if(a==="rewardon"){ const r = draft.routines[+b.dataset.ri]; r.rewardOn = !r.rewardOn; }
     if(a==="bg") draft.kids[+b.dataset.i].bg = b.dataset.v;
@@ -1252,7 +1358,7 @@ function bindEditor(ed){
       r.tasks.push({ id:uid(), icon:"⭐", name:"New task", stars:1 });
     }
     if(a==="addchore") draft.chores.push({ id:uid(), icon:"🧹", name:"New job", stars:2 });
-    if(a==="addstar") draft.starRewards.push({ id:uid(), icon:"🎁", name:"New reward", need:10, mode:"solo" });
+    if(a==="addstar") draft.starRewards.push({ id:uid(), icon:"🎁", name:"New reward", need:10, mode:"solo", keep:"day", resetDay:1 });
     if(a==="addterm") draft.terms.push({ name:"New term", start:"", end:"" });
     if(a==="addclosed") draft.closed.push({ date:"", name:"Teacher-only day" });
     if(a==="nzdates"){ if(!confirm("Replace the term dates and closed days with the NZ Ministry dates?")) return; draft.terms = clone(NZ_TERMS); draft.closed = clone(NZ_CLOSED); }
