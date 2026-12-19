@@ -8,20 +8,29 @@
 <style>
 :root{--bg:#fff8ef;--ink:#2b2340;--muted:#8a7f99;--done:#2bb673;--kc:#ff8a3d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-body{margin:0;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+html,body{height:100%}
+body{margin:0;overflow:hidden;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.top{flex:0 0 auto;width:100%;max-width:720px;margin:0 auto;padding:14px 16px 6px}
+.pager{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;-webkit-overflow-scrolling:touch}
+.wrap{max-width:720px;margin:0 auto;padding:6px 16px 40px}
 .kids{display:flex;gap:12px;flex-wrap:wrap}
-.kid{flex:1;min-width:140px;border:none;border-radius:22px;padding:14px 10px;font:inherit;font-size:22px;font-weight:800;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;gap:10px;opacity:.55;transition:.2s}
+.kid{flex:1;min-width:140px;border:none;border-radius:22px;padding:12px 10px;font:inherit;font-size:22px;font-weight:800;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;gap:10px;opacity:.55;transition:.2s}
 .kid.on{opacity:1;background:var(--c);color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.15)}
-.kid .em{font-size:34px}
-.kid .stars{font-size:15px;background:rgba(0,0,0,.08);padding:3px 9px;border-radius:99px}
-.tabs{display:flex;gap:8px;margin:16px 0}
+.kid .em{font-size:32px}
+.kid .stars{font-size:16px;background:rgba(0,0,0,.08);padding:3px 10px;border-radius:99px}
+.nav{display:flex;gap:4px;background:#f1e7da;border-radius:99px;padding:4px;margin-top:12px}
+.nav button{flex:1;border:none;background:none;font:inherit;font-weight:800;font-size:16px;padding:9px;border-radius:99px;color:var(--muted);transition:.2s}
+.nav button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.tabs{display:flex;gap:8px;margin:10px 0 16px}
 .tab{flex:1;border:none;border-radius:16px;padding:12px 6px;font:inherit;font-weight:800;font-size:17px;background:#f1e7da;color:var(--muted)}
 .tab.on{background:var(--ink);color:#fff}
 .reward{border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:14px;background:#fff;border:3px dashed #e2d6c6;margin-bottom:8px}
 .reward .big{font-size:46px;filter:grayscale(1);opacity:.45}
 .reward .txt{flex:1;font-weight:800;font-size:18px}
-.reward .small{font-size:14px;color:var(--muted);font-weight:700}
+.small{font-size:14px;color:var(--muted);font-weight:700}
 .reward.open{border:3px solid var(--done);background:#eafff3}
 .reward.open .big{filter:none;opacity:1;animation:wiggle 1.4s ease-in-out infinite}
 .bar{height:12px;background:#f1e7da;border-radius:99px;overflow:hidden;margin-top:8px}
@@ -29,24 +38,59 @@ body{margin:0;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system
 .slider{position:relative;height:68px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 3px #eee2d2;margin:10px 0;overflow:hidden}
 .slider .fill{position:absolute;top:0;bottom:0;left:0;width:68px;background:var(--kc);opacity:.25;border-radius:99px}
 .slider .label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:800;padding:0 72px;text-align:center;pointer-events:none;line-height:1.15}
-.slider .sub{font-size:13px;font-weight:700;opacity:.75}
+.slider .sub{font-size:13px;font-weight:800;opacity:.75}
 .slider .knob{position:absolute;top:4px;left:4px;width:60px;height:60px;border-radius:50%;background:var(--kc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;touch-action:none;cursor:grab;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:nudge 2.4s ease-in-out infinite}
 .slider.done{background:var(--done);box-shadow:none}
 .slider.done .fill{display:none}
 .slider.done .label{color:#fff}
 .slider.done .knob{left:auto;right:4px;background:#fff;color:var(--done);animation:none}
-h2{font-size:21px;margin:28px 0 4px}
+h2{font-size:21px;margin:28px 0 8px}
+.jarlink{display:block;width:100%;margin-top:22px;border:none;border-radius:18px;padding:14px;font:inherit;font-weight:800;font-size:18px;background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.07)}
 .shelf{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:#fff;border-radius:99px;padding:9px 15px;font-weight:800;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.07);animation:boing .5s}
 .empty{color:var(--muted);font-weight:700}
 .foot{display:flex;justify-content:center;gap:22px;margin-top:34px;flex-wrap:wrap}
 .foot button{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;font-size:15px;text-decoration:underline}
+/* jar page */
+.jarpage{text-align:center}
+.jartop{font-size:18px;font-weight:800;margin:8px 0 2px}
+.prize{font-size:72px;line-height:1;margin:8px 0 -8px;display:inline-block;animation:float 2.6s ease-in-out infinite;position:relative;z-index:1}
+.prize.open{animation:wiggle 1.2s ease-in-out infinite}
+.jar{display:block;margin:0 auto;overflow:visible}
+.jar.big{width:min(64vw,250px);height:auto}
+.jar.small{width:58px;height:auto;margin-top:4px}
+.jar.big.full{animation:glow 1.6s ease-in-out infinite}
+.jar .new{animation:drop .7s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+.jarname{font-size:26px;font-weight:900;margin-top:10px}
+.jarcount{font-size:20px;font-weight:800;color:var(--kc)}
+.togo{font-size:18px;font-weight:800;color:var(--muted);margin-top:4px}
+.togo.yay{color:var(--done);font-size:22px}
+.who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.who span{background:#fff;border-radius:99px;padding:6px 12px;font-weight:800;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.who i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.starpick{margin:18px auto 0;max-width:560px}
+.starpick .lbl{font-weight:800;color:var(--muted);font-size:14px;margin-bottom:8px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sw{width:48px;height:48px;border-radius:50%;border:3px solid transparent;background:#fff;padding:5px;box-shadow:0 2px 0 rgba(0,0,0,.08);transition:transform .15s}
+.sw.on{border-color:var(--ink);transform:scale(1.12)}
+.sw svg{width:100%;height:100%;display:block}
+.minijars{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;text-align:center}
+.mini{background:#fff;border:3px solid transparent;border-radius:18px;padding:10px 6px;font:inherit;color:inherit;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.mini.sel{border-color:var(--kc)}
+.mini.open{background:#eafff3}
+.mini .em{font-size:28px;line-height:1}
+.mini .nm{font-weight:800;font-size:14px;margin-top:4px;line-height:1.15}
+.tag{display:inline-block;font-size:12px;font-weight:800;background:#f1e7da;padding:2px 8px;border-radius:99px;margin-top:4px}
+.jarempty{margin:60px 20px;color:var(--muted);font-weight:800;font-size:18px}
+/* popups */
 .pop{position:fixed;inset:0;background:rgba(43,35,64,.55);display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}
-.pop .box{background:#fff;border-radius:32px;padding:28px 40px;text-align:center;animation:boing .55s cubic-bezier(.3,1.6,.5,1)}
-.pop .em{font-size:110px;line-height:1.1}
+.pop .box{background:#fff;border-radius:32px;padding:28px 36px;text-align:center;animation:boing .55s cubic-bezier(.3,1.6,.5,1);max-width:90vw}
+.pop .em{font-size:100px;line-height:1.1}
+.pop .em.many{font-size:70px}
 .pop h3{margin:6px 0 2px;font-size:30px}
 .pop p{margin:0 0 18px;font-size:22px;font-weight:800;color:var(--kc)}
 .pop button{border:none;background:var(--kc);color:#fff;font:inherit;font-weight:800;font-size:22px;padding:12px 34px;border-radius:99px}
+.float{position:fixed;z-index:25;font-size:28px;font-weight:900;color:var(--kc);pointer-events:none;animation:rise 1.1s ease-out forwards;text-shadow:0 2px 0 #fff}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:20}
 /* editor */
 .editor{position:fixed;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column}
@@ -55,115 +99,362 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:20}
 .edhead button{border:none;font:inherit;font-weight:800;font-size:17px;padding:10px 18px;border-radius:99px;background:#f1e7da;color:var(--ink)}
 .edhead .primary{background:var(--done);color:#fff}
 .edbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.edinner{max-width:720px;margin:0 auto;padding:8px 16px 80px}
-.edinner h3{margin:26px 0 8px;font-size:19px}
-.edinner .hint{color:var(--muted);font-size:14px;font-weight:700;margin:-4px 0 6px}
-.row{display:flex;gap:8px;align-items:center;margin:6px 0}
-.row label{flex:0 0 66px;font-weight:700;color:var(--muted);font-size:14px}
+.edinner{max-width:720px;margin:0 auto;padding:8px 14px 80px}
+.edinner h3{margin:28px 0 8px;font-size:19px}
+.hint{color:var(--muted);font-size:14px;font-weight:700;margin:2px 0 6px}
+.row{display:flex;gap:6px;align-items:center;margin:6px 0}
+.row label{flex:0 0 74px;font-weight:700;color:var(--muted);font-size:14px;line-height:1.1}
+.row .of{color:var(--muted);font-weight:700;font-size:14px}
 .edinner input[type=text]{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
-.edinner input.em{flex:0 0 58px;text-align:center;font-size:22px;padding:6px}
-.edinner input[type=color]{flex:0 0 48px;width:48px;height:44px;border:none;background:none;padding:0}
-.del{border:none;background:#ffe3e3;color:#d33;font-size:18px;width:44px;height:44px;border-radius:12px;flex:0 0 44px}
+.edinner input[type=color]{flex:0 0 46px;width:46px;height:44px;border:none;background:none;padding:0}
+.emo{flex:0 0 54px;height:46px;font-size:26px;border:2px solid #eee2d2;border-radius:12px;background:#fff;padding:0}
+.st{font-size:16px}
+.step{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+.step button{width:34px;height:40px;border:none;border-radius:10px;background:#f1e7da;font-size:20px;font-weight:800;color:var(--ink);padding:0}
+.step input{width:46px;text-align:center;font:inherit;font-size:17px;font-weight:800;padding:8px 2px;border:2px solid #eee2d2;border-radius:10px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.seg{display:flex;gap:6px;flex:1}
+.seg button{flex:1;border:2px solid #eee2d2;background:#fff;font:inherit;font-weight:800;font-size:15px;padding:9px 6px;border-radius:12px;color:var(--muted)}
+.seg button.on{border-color:var(--done);background:#eafff3;color:var(--ink)}
+.del{border:none;background:#ffe3e3;color:#d33;font-size:17px;width:40px;height:44px;border-radius:12px;flex:0 0 40px}
 .add{border:2px dashed #d9cbb8;background:none;font:inherit;font-weight:800;color:var(--muted);padding:11px;border-radius:12px;width:100%;margin-top:4px}
 .card{background:#fff;border-radius:16px;padding:6px 10px;margin:8px 0}
 .link{display:block;margin:36px auto 0;background:none;border:none;color:#d33;font:inherit;font-weight:700;text-decoration:underline}
+/* emoji picker */
+.picker{position:fixed;inset:0;background:rgba(43,35,64,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.pbox{background:#fff;width:100%;max-width:720px;max-height:82vh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;animation:slideup .25s ease-out}
+.phead{display:flex;gap:8px;padding:12px;border-bottom:2px solid #f1e7da;align-items:center}
+.phead input{flex:1;min-width:0;font:inherit;font-size:18px;padding:10px 12px;border:2px solid #eee2d2;border-radius:12px;user-select:text;-webkit-user-select:text}
+.phead button{border:none;font:inherit;font-weight:800;font-size:16px;padding:10px 14px;border-radius:12px;background:#f1e7da;color:var(--ink)}
+.pbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 30px}
+.pbody h4{margin:14px 0 6px;color:var(--muted);font-size:14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px}
+.pgrid button{font-size:30px;height:52px;border:none;background:#f8f2ea;border-radius:12px;padding:0}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(10deg) scale(1.08)}}
 @keyframes boing{0%{transform:scale(.4)}100%{transform:scale(1)}}
 @keyframes nudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(10px)}90%{transform:translateX(0)}}
+@keyframes rise{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}20%{transform:translate(-50%,-80%) scale(1.15);opacity:1}100%{transform:translate(-50%,-180%) scale(1);opacity:0}}
+@keyframes slideup{from{transform:translateY(40px);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes drop{0%{transform:translateY(-220px) scale(.6);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 8px #ffd23f)}50%{filter:drop-shadow(0 0 24px #ffd23f)}}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div id="app">
+  <div class="top">
+    <div class="kids" id="kids"></div>
+    <div class="nav"><button data-go="0" class="on">📋 Routines</button><button data-go="1">🫙 Star jar</button></div>
+  </div>
+  <div class="pager" id="pager">
+    <div class="page"><div class="wrap" id="routinesPage"></div></div>
+    <div class="page"><div class="wrap jarpage" id="jarPage"></div></div>
+  </div>
+</div>
 <canvas id="fx"></canvas>
 <script>
 const uid = () => Math.random().toString(36).slice(2, 9);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-/* Starting example setup (everything is editable in the app) */
+/* ---------- star colours kids can pick ---------- */
+const STAR_COLOURS = [
+  { name: "Pink", v: "#ff5fa2" }, { name: "Light pink", v: "#ffa3cf" },
+  { name: "Purple", v: "#9b5de5" }, { name: "Lilac", v: "#c7a4ff" },
+  { name: "Red", v: "#ef3b4f" }, { name: "Orange", v: "#ff8a3d" },
+  { name: "Gold", v: "#ffc300" }, { name: "Green", v: "#2bb673" },
+  { name: "Teal", v: "#17bebb" }, { name: "Blue", v: "#4c8dff" },
+  { name: "Rainbow", v: "rainbow" }
+];
+const RAINBOW = ["#ef3b4f","#ff8a3d","#ffc300","#2bb673","#4c8dff","#9b5de5"];
+const starFill = (kid, i) => kid.starColor === "rainbow" ? RAINBOW[i % RAINBOW.length] : kid.starColor;
+const liquidFill = kid => kid.starColor === "rainbow" ? "#c7a4ff" : kid.starColor;
+const dotBg = kid => kid.starColor === "rainbow" ? `conic-gradient(${RAINBOW.join(",")},${RAINBOW[0]})` : kid.starColor;
+function starD(cx, cy, r){
+  let d = "";
+  for(let i = 0; i < 10; i++){
+    const a = -Math.PI/2 + i*Math.PI/5, rr = i % 2 ? r*.48 : r;
+    d += (i ? "L" : "M") + (cx + rr*Math.cos(a)).toFixed(1) + " " + (cy + rr*Math.sin(a)).toFixed(1);
+  }
+  return d + "Z";
+}
+
+/* ---------- emoji choices for the picker ---------- */
+const EMOJI = {
+  "Morning & hygiene": "🪥 🦷 🧼 🚿 🛁 🚽 🧻 💧 🪮 💇 🧴 🧽 🌅 ⏰ 😁",
+  "Clothes": "👕 👚 👖 🩳 👗 🧦 👟 👞 🥾 🩴 🧥 🧢 👒 🧤 🧣 🎽 🩱 🩲 👙 🥼",
+  "Food & kitchen": "🥣 🍳 🥞 🍞 🥪 🍎 🍌 🍓 🥕 🥦 🍱 🥛 💧 🍽️ 🍴 🥄 🧃 🫖 🥗 🍝",
+  "Chores & house": "🧹 🧺 🧽 🪣 🗑️ ♻️ 🛏️ 🧸 🪟 🚪 🪴 📦 🛒 🚗 🧷 🪑 🛋️ 🧯 🔧 🪛 👟",
+  "School & learning": "🎒 📚 📖 ✏️ 🖍️ 📝 🧮 🔤 🔢 📐 🖊️ 🎹 🎻 🎸 🥁 🎺 🧪 🌍 🗓️ 🧠",
+  "Pets & garden": "🐶 🐱 🐟 🐰 🐹 🐦 🐢 🐔 🐴 🦴 🌱 🌻 🌷 🍂 🪺 🥚 🌳 🐝 🪱",
+  "Bedtime": "🌙 🛌 😴 💤 🧸 📕 🕯️ 🌟 ✨ 🦉 🛏️ 🌜 🧦",
+  "Screens & games": "📺 🎮 🕹️ 📱 💻 🎬 🍿 🎧 🎤 📷 🤖 👾",
+  "Play & activities": "🧩 🎲 🃏 🎨 🖌️ ✂️ 🧱 🪀 🪁 ⚽ 🏀 🏈 🎾 🏐 🏓 🛝 🚲 🛴 🛹 🏊 🤸 🩰 🎣 🏕️",
+  "Treats": "🍦 🍨 🍭 🍬 🍫 🍪 🧁 🍰 🎂 🍩 🥤 🍕 🍔 🍟 🌭 🍉 🍇 🥨 🧇 🥯",
+  "Outings & special": "🏞️ 🏖️ 🎡 🎢 🎠 🎳 ⛳ 🏟️ 🛍️ 🏫 🚌 🚂 ✈️ 🏰 🎪 🦁 🎟️ 👫 📞",
+  "Stars & prizes": "⭐ 🌟 🏆 🥇 🏅 🎖️ 👑 💎 🎁 🎉 🎈 🎊 💰 🪙 🔓 ✅ 💯 🚀 🌈 ❤️ 💪 👍 🤝",
+  "Animals (for kids)": "🦊 🐼 🐯 🦁 🐻 🐨 🐸 🐵 🦄 🐲 🦖 🦕 🐙 🦋 🐞 🐬 🦈 🐧 🐥 🐺 🐮 🐷 🦉 🐳 🦒 🐘 🦓 🦔"
+};
+
+/* ---------- starting example setup ---------- */
 function makeDefaults(){
-  const T = list => list.map(([icon,name]) => ({ id: uid(), icon, name }));
+  const T = list => list.map(([icon,name,stars]) => ({ id: uid(), icon, name, stars: stars ?? 1 }));
   return {
     kids: [
-      { id: uid(), name: "Kid 1", emoji: "🦊", color: "#ff8a3d" },
-      { id: uid(), name: "Kid 2", emoji: "🐼", color: "#4c8dff" }
+      { id: uid(), name: "Kid 1", emoji: "🦊", color: "#ff8a3d", starColor: "#ff5fa2" },
+      { id: uid(), name: "Kid 2", emoji: "🐼", color: "#4c8dff", starColor: "#ffc300" }
     ],
     routines: [
-      { name: "Morning", icon: "🌅", reward: { icon: "📺", name: "TV time" },
+      { name: "Morning", icon: "🌅", reward: { icon: "📺", name: "TV time" }, need: 5,
         tasks: T([["👕","Get dressed"],["🥣","Eat breakfast"],["🪥","Brush teeth"],["👟","Shoes on"],["🎒","Pack bag"]]) },
-      { name: "Afternoon", icon: "☀️", reward: { icon: "🧸", name: "Free play" },
-        tasks: T([["🎒","Bag away"],["🍱","Lunchbox on bench"],["🧼","Wash hands"],["📚","Reading"]]) },
-      { name: "Evening", icon: "🌙", reward: { icon: "📖", name: "Extra story" },
-        tasks: T([["🍽️","Plate to kitchen"],["🛁","Bath / shower"],["🧸","Tidy toys"],["🪥","Brush teeth"],["🛏️","Into bed"]]) }
+      { name: "Afternoon", icon: "☀️", reward: { icon: "🧸", name: "Free play" }, need: 4,
+        tasks: T([["🎒","Bag away"],["🍱","Lunchbox on bench"],["🧼","Wash hands"],["📚","Reading",2]]) },
+      { name: "Evening", icon: "🌙", reward: { icon: "📖", name: "Extra story" }, need: 5,
+        tasks: T([["🍽️","Plate to kitchen"],["🛁","Bath / shower"],["🧸","Tidy toys",2],["🪥","Brush teeth"],["🛏️","Into bed"]]) }
     ],
     chores: [
-      { id: uid(), icon: "🍽️", name: "Set the table",    reward: { icon: "🍦", name: "Pick dessert" } },
-      { id: uid(), icon: "🧺", name: "Put washing away", reward: { icon: "🎮", name: "15 min games" } },
-      { id: uid(), icon: "🐶", name: "Feed the pet",     reward: { icon: "🎲", name: "Pick a family game" } },
-      { id: uid(), icon: "🌱", name: "Water the plants", reward: { icon: "⭐", name: "Stay up 10 min" } }
+      { id: uid(), icon: "🍽️", name: "Set the table",    stars: 2 },
+      { id: uid(), icon: "🧺", name: "Put washing away", stars: 3 },
+      { id: uid(), icon: "🐶", name: "Feed the pet",     stars: 2 },
+      { id: uid(), icon: "🌱", name: "Water the plants", stars: 1 }
+    ],
+    starRewards: [
+      { id: uid(), icon: "🍦", name: "Pick dessert",       need: 8,  mode: "solo" },
+      { id: uid(), icon: "🎮", name: "15 min games",       need: 12, mode: "solo" },
+      { id: uid(), icon: "🍿", name: "Family movie night", need: 14, mode: "together" },
+      { id: uid(), icon: "🌙", name: "Stay up 15 min",     need: 20, mode: "solo" }
     ]
   };
 }
 
-/* storage */
+function normalize(c){
+  c.kids = c.kids && c.kids.length ? c.kids : makeDefaults().kids;
+  const fallback = ["#ff5fa2","#ffc300","#9b5de5","#2bb673","#4c8dff","#17bebb"];
+  c.kids.forEach((k,i) => { if(!k.starColor) k.starColor = fallback[i % fallback.length]; });
+  c.routines.forEach(r => {
+    r.reward = r.reward || { icon: "🎁", name: "Reward" };
+    r.tasks.forEach(t => { if(!t.id) t.id = uid(); if(t.stars == null) t.stars = 1; });
+    if(r.need == null) r.need = r.tasks.length;
+  });
+  c.chores = c.chores || [];
+  if(!c.starRewards){
+    const old = c.chores.filter(ch => ch.reward);
+    c.starRewards = old.length
+      ? old.map((ch,i) => ({ id: uid(), icon: ch.reward.icon, name: ch.reward.name, need: 5*(i+1) }))
+      : makeDefaults().starRewards;
+  }
+  c.starRewards.forEach(s => { if(!s.id) s.id = uid(); if(s.mode !== "together") s.mode = "solo"; });
+  c.chores.forEach(ch => { if(!ch.id) ch.id = uid(); if(ch.stars == null) ch.stars = 2; delete ch.reward; });
+  return c;
+}
+
+/* ---------- storage ---------- */
 const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2";
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function put(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-let cfg = get(CFG_KEY); if(!cfg){ cfg = makeDefaults(); put(CFG_KEY, cfg); }
+let cfg = get(CFG_KEY);
+cfg = cfg ? normalize(cfg) : makeDefaults();
+put(CFG_KEY, cfg);
 let state = get(DAY_KEY); if(!state || state.date !== today()) state = { date: today(), done: {} };
 const save = () => put(DAY_KEY, state);
 
-let kid = 0;
+let kid = 0, pageIdx = 0, selJar = null;
+const seen = {};   // stars already shown dropping into each jar, per kid
 let tab = (()=>{ const h = new Date().getHours(); return h < 12 ? 0 : h < 17 ? 1 : 2; })();
 
+/* ---------- logic ---------- */
 const K = () => cfg.kids[kid];
 const isDone = (k, id) => !!state.done[k.id + ":" + id];
-const routineDone = (k, r) => r.tasks.length > 0 && r.tasks.every(t => isDone(k, t.id));
-function unlocks(k){
+const allTasks = () => [...cfg.routines.flatMap(r => r.tasks), ...cfg.chores];
+const findTask = id => allTasks().find(t => t.id === id);
+const needOf = r => r.tasks.length ? clamp(+r.need || r.tasks.length, 1, r.tasks.length) : 0;
+const sNeed = s => Math.max(1, +s.need || 1);
+const isTogether = s => s.mode === "together";
+const doneIn = (k, r) => r.tasks.filter(t => isDone(k, t.id)).length;
+const routineOpen = (k, r) => r.tasks.length > 0 && doneIn(k, r) >= needOf(r);
+const starsOf = k => allTasks().reduce((s,t) => s + (isDone(k, t.id) ? (+t.stars || 0) : 0), 0);
+const rewardOpen = (s, k) => isTogether(s) ? cfg.kids.every(x => starsOf(x) >= sNeed(s)) : starsOf(k) >= sNeed(s);
+function unlocked(k){
   const out = [];
-  cfg.routines.forEach(r => { if(routineDone(k, r)) out.push(r.reward); });
-  cfg.chores.forEach(c => { if(isDone(k, c.id)) out.push(c.reward); });
+  cfg.routines.forEach((r,i) => { if(routineOpen(k, r)) out.push({ key: "r"+i, icon: r.reward.icon, name: r.reward.name }); });
+  cfg.starRewards.forEach(s => { if(rewardOpen(s, k)) out.push({ key: "s"+s.id, icon: s.icon, name: s.name, together: isTogether(s) }); });
   return out;
 }
 
-function slider(id, icon, name, sub){
-  const d = isDone(K(), id);
-  return `<div class="slider ${d?"done":""}" data-key="${id}" data-name="${esc(name)}">
-    <div class="fill"></div>
-    <div class="label"><span>${esc(icon)} ${esc(name)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}</div>
-    <div class="knob">${d?"✓":"➜"}</div></div>`;
-}
-
+/* ---------- rendering ---------- */
 function render(){
   if(state.date !== today()) state = { date: today(), done: {} };
   if(kid >= cfg.kids.length) kid = 0;
-  const k = K(), r = cfg.routines[tab];
-  document.body.style.setProperty("--kc", k.color);
-  const n = r.tasks.filter(t => isDone(k, t.id)).length, total = r.tasks.length, open = routineDone(k, r);
-  const mine = unlocks(k);
-  document.getElementById("app").innerHTML = `
-    <div class="kids">${cfg.kids.map((x,i)=>`<button class="kid ${i===kid?"on":""}" style="--c:${esc(x.color)}" data-kid="${i}">
-      <span class="em">${esc(x.emoji)}</span>${esc(x.name)}<span class="stars">⭐ ${unlocks(x).length}</span></button>`).join("")}</div>
-    <div class="tabs">${cfg.routines.map((x,i)=>`<button class="tab ${i===tab?"on":""}" data-tab="${i}">${esc(x.icon)} ${esc(x.name)}${routineDone(k,x)?" ✓":""}</button>`).join("")}</div>
-    <div class="reward ${open?"open":""}">
-      <div class="big">${open?esc(r.reward.icon):"🔒"}</div>
-      <div class="txt">${open?`Unlocked: ${esc(r.reward.name)}!`:`Finish to unlock ${esc(r.reward.icon)} ${esc(r.reward.name)}`}
-        <div class="small">${n} of ${total} done</div>
-        <div class="bar"><i style="width:${total?n/total*100:0}%"></i></div></div>
-    </div>
-    ${r.tasks.map(t=>slider(t.id, t.icon, t.name)).join("")}
-    ${cfg.chores.length?`<h2>💪 Bonus jobs</h2>${cfg.chores.map(c=>slider(c.id, c.icon, c.name, "Unlocks "+c.reward.icon+" "+c.reward.name)).join("")}`:""}
-    <h2>🎁 ${esc(k.name)}'s unlocks today</h2>
-    <div class="shelf">${mine.length?mine.map(u=>`<span class="chip">${esc(u.icon)} ${esc(u.name)}</span>`).join(""):`<span class="empty">Nothing yet. Start sliding!</span>`}</div>
-    <div class="foot"><button id="edit">⚙️ Edit kids &amp; routines</button><button id="reset">Start a fresh day</button></div>`;
-
-  document.querySelectorAll("[data-kid]").forEach(b=>b.onclick=()=>{ kid=+b.dataset.kid; render(); });
-  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=+b.dataset.tab; render(); });
-  document.getElementById("reset").onclick=()=>{ if(confirm("Clear today's ticks for everyone?")){ state={date:today(),done:{}}; save(); render(); } };
-  document.getElementById("edit").onclick=openEditor;
-  document.querySelectorAll(".slider").forEach(bind);
+  document.body.style.setProperty("--kc", K().color);
+  renderKids(); renderRoutines(); renderJar();
 }
 
+function renderKids(){
+  const el = document.getElementById("kids");
+  el.innerHTML = cfg.kids.map((x,i)=>`<button class="kid ${i===kid?"on":""}" style="--c:${esc(x.color)}" data-kid="${i}">
+    <span class="em">${esc(x.emoji)}</span>${esc(x.name)}<span class="stars">⭐ ${starsOf(x)}</span></button>`).join("");
+  el.querySelectorAll("[data-kid]").forEach(b=>b.onclick=()=>{ kid=+b.dataset.kid; selJar=null; render(); });
+}
+
+function slider(t){
+  const d = isDone(K(), t.id), st = +t.stars || 0;
+  return `<div class="slider ${d?"done":""}" data-key="${t.id}" data-name="${esc(t.name)}">
+    <div class="fill"></div>
+    <div class="label"><span>${esc(t.icon)} ${esc(t.name)}</span>${st?`<span class="sub">+${st} ⭐</span>`:""}</div>
+    <div class="knob">${d?"✓":"➜"}</div></div>`;
+}
+
+function renderRoutines(){
+  const k = K(), r = cfg.routines[tab];
+  const n = doneIn(k, r), nd = needOf(r), open = routineOpen(k, r);
+  const stars = starsOf(k), mine = unlocked(k);
+  const el = document.getElementById("routinesPage");
+  el.innerHTML = `
+    <div class="tabs">${cfg.routines.map((x,i)=>`<button class="tab ${i===tab?"on":""}" data-tab="${i}">${esc(x.icon)} ${esc(x.name)}${routineOpen(k,x)?" ✓":""}</button>`).join("")}</div>
+    <div class="reward ${open?"open":""}">
+      <div class="big">${open?esc(r.reward.icon):"🔒"}</div>
+      <div class="txt">${open?`Unlocked: ${esc(r.reward.name)}!`:`Do ${nd} task${nd===1?"":"s"} to unlock ${esc(r.reward.icon)} ${esc(r.reward.name)}`}
+        <div class="small">${open?`${n} of ${r.tasks.length} tasks done`:`${n} of ${nd} done`}</div>
+        <div class="bar"><i style="width:${nd?Math.min(1,n/nd)*100:0}%"></i></div></div>
+    </div>
+    ${r.tasks.map(slider).join("")}
+    ${cfg.chores.length?`<h2>💪 Bonus jobs</h2>${cfg.chores.map(slider).join("")}`:""}
+    <button class="jarlink" data-go="1">🫙 ${stars} ⭐ today · see your star jar →</button>
+    <h2>🎁 ${esc(k.name)}'s unlocks today</h2>
+    <div class="shelf">${mine.length?mine.map(u=>`<span class="chip">${esc(u.icon)} ${esc(u.name)}${u.together?" 🤝":""}</span>`).join(""):`<span class="empty">Nothing yet. Start sliding!</span>`}</div>
+    <div class="foot"><button id="edit">⚙️ Settings</button><button id="reset">Start a fresh day</button></div>`;
+  el.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=+b.dataset.tab; renderRoutines(); });
+  el.querySelector("#reset").onclick=()=>{ if(confirm("Clear today's ticks for everyone?")){ state={date:today(),done:{}}; save(); render(); } };
+  el.querySelector("#edit").onclick=openEditor;
+  el.querySelectorAll(".slider").forEach(bind);
+}
+
+/* the jar picture: segs = [{kid, count, from}] stacked bottom-up, cap = stars to fill it */
+const JAR = "M62 52 L62 68 Q22 80 22 122 L22 226 Q22 250 46 250 L154 250 Q178 250 178 226 L178 122 Q178 80 138 68 L138 52 Z";
+function jarSVG({ segs, cap, big = false, animate = false }){
+  const id = "jc" + uid(), H = 198;
+  const total = segs.reduce((a,s) => a + s.count, 0);
+  let liquid = "", y = 250;
+  segs.forEach(s => {
+    if(!s.count) return;
+    const h = H * s.count / cap; y -= h;
+    liquid += `<rect x="0" y="${y.toFixed(1)}" width="200" height="${h.toFixed(1)}" style="fill:${liquidFill(s.kid)};opacity:.25"/>`;
+  });
+  let glyphs = "";
+  if(big && cap <= 80){
+    const W = 140, SH = 170, cols = Math.max(1, Math.ceil(Math.sqrt(cap * W / SH))), rows = Math.ceil(cap / cols);
+    const cw = W / cols, rh = SH / rows, r = Math.min(cw, rh) * .44;
+    let g = 0, newN = 0;
+    segs.forEach(s => {
+      for(let j = 0; j < s.count; j++, g++){
+        const row = Math.floor(g / cols), c = g % cols;
+        const x = 30 + (c + .5) * cw, yy = 245 - (row + .5) * rh;
+        const col = starFill(s.kid, j);
+        const isNew = animate && j >= s.from;
+        const delay = isNew ? `;animation-delay:${(Math.min(newN++, 15) * .15).toFixed(2)}s` : "";
+        glyphs += `<path${isNew ? ` class="new"` : ""} d="${starD(x, yy, r)}" style="fill:${col};stroke:${col};stroke-width:${(r*.25).toFixed(1)};stroke-linejoin:round${delay}"/>`;
+      }
+    });
+  }
+  return `<svg class="jar ${big ? "big" : "small"} ${total >= cap ? "full" : ""}" viewBox="0 0 200 262" aria-hidden="true">
+    <defs><clipPath id="${id}"><path d="${JAR}"/></clipPath></defs>
+    <path d="${JAR}" style="fill:rgba(255,255,255,.8)"/>
+    <g clip-path="url(#${id})">${liquid}${glyphs}</g>
+    <path d="${JAR}" style="fill:none;stroke:#d4dbe5;stroke-width:5"/>
+    <path d="M38 118 L38 214" style="stroke:#fff;stroke-width:9;stroke-linecap:round;opacity:.85"/>
+    <rect x="46" y="38" width="108" height="14" rx="7" style="fill:var(--kc);opacity:.7"/>
+    <rect x="54" y="14" width="92" height="28" rx="9" style="fill:var(--kc)"/>
+  </svg>`;
+}
+
+function jarParts(s, viewKid){
+  const need = sNeed(s), members = isTogether(s) ? cfg.kids : [viewKid];
+  const segs = members.map(m => {
+    const count = Math.min(starsOf(m), need), key = s.id + ":" + m.id;
+    return { kid: m, count, key, from: Math.min(seen[key] ?? 0, count) };
+  });
+  return { need, segs, cap: need * members.length };
+}
+
+function swatchSVG(c){
+  if(c === "rainbow"){
+    return `<svg viewBox="0 0 40 40"><defs><linearGradient id="rgSw" x1="0" y1="0" x2="1" y2="1">${RAINBOW.map((x,i)=>`<stop offset="${(i/(RAINBOW.length-1)).toFixed(2)}" stop-color="${x}"/>`).join("")}</linearGradient></defs>
+      <path d="${starD(20,21,17)}" style="fill:url(#rgSw);stroke:url(#rgSw);stroke-width:3;stroke-linejoin:round"/></svg>`;
+  }
+  return `<svg viewBox="0 0 40 40"><path d="${starD(20,21,17)}" style="fill:${c};stroke:${c};stroke-width:3;stroke-linejoin:round"/></svg>`;
+}
+
+function renderJar(){
+  const k = K(), el = document.getElementById("jarPage");
+  const list = [...cfg.starRewards].sort((a,b) => sNeed(a) - sNeed(b));
+  const picker = `<div class="starpick"><div class="lbl">${esc(k.emoji)} ${esc(k.name)}'s star colour</div>
+    <div class="swatches">${STAR_COLOURS.map(c=>`<button class="sw ${k.starColor===c.v?"on":""}" data-sc="${c.v}" aria-label="${c.name}">${swatchSVG(c.v)}</button>`).join("")}</div></div>`;
+  if(!list.length){
+    el.innerHTML = `<div class="jarempty">No star rewards yet.<br>Add some in ⚙️ Settings on the Routines page.</div>${picker}`;
+    bindSwatches(el); return;
+  }
+  const target = list.find(s => s.id === selJar) || list.find(s => !rewardOpen(s, k)) || list[list.length - 1];
+  const together = isTogether(target), open = rewardOpen(target, k);
+  const { need, segs, cap } = jarParts(target, k);
+  const showing = pageIdx === 1;
+  const newCount = segs.reduce((a,s) => a + s.count - s.from, 0);
+  const animate = showing && newCount > 0;
+  const mine = segs[together ? cfg.kids.indexOf(k) : 0];
+
+  let status;
+  if(open) status = together ? "🎉 Unlocked for everyone!" : "🎉 Unlocked!";
+  else if(together) status = segs.filter(s => s.count < need).map(s => `${esc(s.kid.name)} needs ${need - s.count} more`).join(" · ");
+  else { const left = need - mine.count; status = `${left} more star${left === 1 ? "" : "s"} to go!`; }
+
+  el.innerHTML = `
+    <div class="jartop">${together ? "🤝 Together jar: everyone fills it" : `${esc(k.emoji)} ${esc(k.name)} has ${starsOf(k)} ⭐ today`}</div>
+    <div class="prize ${open ? "open" : ""}">${esc(target.icon)}</div>
+    ${jarSVG({ segs, cap, big: true, animate })}
+    <div class="jarname">${esc(target.name)}</div>
+    ${together
+      ? `<div class="who">${segs.map(s => `<span><i style="background:${dotBg(s.kid)}"></i>${esc(s.kid.emoji)} ${s.count} / ${need}</span>`).join("")}</div>`
+      : `<div class="jarcount">${mine.count} / ${need} ⭐</div>`}
+    <div class="togo ${open ? "yay" : ""}">${status}</div>
+    ${picker}
+    <h2>All star rewards</h2>
+    <div class="minijars">${list.map(s => {
+      const p = jarParts(s, k), o = rewardOpen(s, k), got = p.segs.reduce((a,x) => a + x.count, 0);
+      return `<button class="mini ${s.id === target.id ? "sel" : ""} ${o ? "open" : ""}" data-jar="${s.id}">
+        <div class="em">${esc(s.icon)}</div>${jarSVG({ segs: p.segs, cap: p.cap })}
+        <div class="nm">${esc(s.name)}</div>
+        <div class="small">${o ? "✓ Unlocked" : `${got} / ${p.cap} ⭐`}</div>
+        ${isTogether(s) ? `<div class="tag">🤝 Together</div>` : ""}</button>`; }).join("")}</div>`;
+  el.querySelectorAll("[data-jar]").forEach(b => b.onclick = () => { selJar = b.dataset.jar; renderJar(); });
+  bindSwatches(el);
+  if(showing){
+    if(animate) plink(Math.min(newCount, 12));
+    segs.forEach(s => seen[s.key] = s.count);
+  }
+}
+
+function bindSwatches(el){
+  el.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => {
+    K().starColor = b.dataset.sc; put(CFG_KEY, cfg);
+    unlockAudio(); tone([988, 1319], .07);
+    renderJar();
+  });
+}
+
+/* ---------- swiping between pages ---------- */
+const pager = document.getElementById("pager");
+function setPage(i){
+  if(i === pageIdx) return;
+  pageIdx = i;
+  document.querySelectorAll(".nav [data-go]").forEach(b => b.classList.toggle("on", +b.dataset.go === i));
+  if(i === 1) renderJar();
+}
+function goTo(i){ pager.scrollTo({ left: i * pager.clientWidth, behavior: "smooth" }); }
+pager.addEventListener("scroll", () => { setPage(Math.round(pager.scrollLeft / pager.clientWidth)); }, { passive: true });
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g) goTo(+g.dataset.go); });
+addEventListener("resize", () => { pager.scrollLeft = pageIdx * pager.clientWidth; });
+
+/* ---------- sliders ---------- */
 function bind(el){
   const key = el.dataset.key;
   if(el.classList.contains("done")){
@@ -180,7 +471,7 @@ function bind(el){
   });
   knob.addEventListener("pointermove", e=>{
     if(!drag) return;
-    x = Math.max(0, Math.min(max, e.clientX-startX));
+    x = clamp(e.clientX-startX, 0, max);
     knob.style.transform=`translateX(${x}px)`; fill.style.width=(x+68)+"px";
   });
   const end = ()=>{
@@ -200,33 +491,42 @@ function bind(el){
 
 function complete(key, knob){
   const k = K();
-  let reward = null;
-  const chore = cfg.chores.find(c=>c.id===key);
-  if(chore) reward = chore.reward;
-  const r = cfg.routines.find(r=>r.tasks.some(t=>t.id===key));
-  const wasOpen = r ? routineDone(k, r) : false;
+  const before = new Set(unlocked(k).map(u => u.key));
   state.done[k.id+":"+key] = true; save();
-  if(r && !wasOpen && routineDone(k, r)) reward = r.reward;
-  const b = knob.getBoundingClientRect();
-  burst(b.left+b.width/2, b.top+b.height/2, 40);
+  const fresh = unlocked(k).filter(u => !before.has(u.key));
+  const t = findTask(key), st = t ? (+t.stars || 0) : 0;
+  const b = knob.getBoundingClientRect(), cx0 = b.left+b.width/2, cy0 = b.top+b.height/2;
+  burst(cx0, cy0, 40);
+  if(st) floatText(cx0 - 60, cy0, `+${st} ⭐`);
   tone([660,990], .08);
   try{ navigator.vibrate && navigator.vibrate(30); }catch(e){}
-  setTimeout(()=>{ render(); if(reward) celebrate(reward); }, 250);
+  setTimeout(()=>{ render(); if(fresh.length) celebrate(fresh); }, 250);
 }
 
-function celebrate(rw){
+function floatText(x, y, txt){
+  const f = document.createElement("div"); f.className = "float"; f.textContent = txt;
+  f.style.left = x+"px"; f.style.top = y+"px";
+  document.body.appendChild(f); setTimeout(()=>f.remove(), 1200);
+}
+
+function celebrate(list){
   tone([523,659,784,1047,1319], .11);
   for(let i=0;i<5;i++) setTimeout(()=>burst(Math.random()*innerWidth, innerHeight*.3, 60), i*180);
+  const tog = list.some(u => u.together);
   const p = document.createElement("div"); p.className="pop";
-  p.innerHTML = `<div class="box"><div class="em">${esc(rw.icon)}</div><h3>Unlocked!</h3><p>${esc(rw.name)}</p><button>Yay! 🎉</button></div>`;
+  p.innerHTML = `<div class="box"><div class="em ${list.length>1?"many":""}">${list.map(u=>esc(u.icon)).join(" ")}</div>
+    <h3>${tog ? "Unlocked together! 🤝" : "Unlocked!"}</h3><p>${list.map(u=>esc(u.name)).join(" + ")}</p><button>Yay! 🎉</button></div>`;
   p.onclick = ()=>p.remove();
   document.body.appendChild(p);
 }
 
-/* ---------- editor ---------- */
+/* ---------- settings ---------- */
 let draft = null;
-const inp = (p, v, cls="") => `<input type="text" class="${cls}" data-p="${p}" value="${esc(v)}">`;
+const inp = (p, v) => `<input type="text" data-p="${p}" value="${esc(v)}">`;
+const emo = (p, v) => `<button class="emo" data-act="pick" data-p="${p}">${esc(v) || "➕"}</button>`;
 const del = p => `<button class="del" data-act="del" data-p="${p}">✕</button>`;
+const num = (p, v, lo, hi) => `<div class="step"><button data-act="dec" data-p="${p}" data-min="${lo}" data-max="${hi}">−</button><input type="number" inputmode="numeric" class="num" data-p="${p}" data-min="${lo}" data-max="${hi}" value="${v}"><button data-act="inc" data-p="${p}" data-min="${lo}" data-max="${hi}">+</button></div>`;
+function getPath(o, p){ p.split(".").forEach(k => o = o[k]); return o; }
 function setPath(o, p, v){ const ks=p.split("."); const last=ks.pop(); ks.forEach(k=>o=o[k]); o[last]=v; }
 function removeAt(o, p){ const ks=p.split("."); const last=+ks.pop(); ks.forEach(k=>o=o[k]); o.splice(last,1); }
 
@@ -236,57 +536,110 @@ function renderEditor(){
   const scroll = ed ? ed.querySelector(".edbody").scrollTop : 0;
   if(!ed){ ed=document.createElement("div"); ed.id="ed"; ed.className="editor"; document.body.appendChild(ed); bindEditor(ed); }
   ed.innerHTML = `
-    <div class="edhead"><button data-act="cancel">Cancel</button><b>Edit</b><button class="primary" data-act="save">Save</button></div>
+    <div class="edhead"><button data-act="cancel">Cancel</button><b>Settings</b><button class="primary" data-act="save">Save</button></div>
     <div class="edbody"><div class="edinner">
       <h3>👧👦 Kids</h3>
-      <div class="hint">Emoji · name · colour</div>
-      ${draft.kids.map((k,i)=>`<div class="row">${inp(`kids.${i}.emoji`,k.emoji,"em")}${inp(`kids.${i}.name`,k.name)}<input type="color" data-p="kids.${i}.color" value="${esc(k.color)}">${draft.kids.length>1?del(`kids.${i}`):""}</div>`).join("")}
+      <div class="hint">Emoji · name · button colour. Star colours are picked by each kid on the 🫙 Star jar page.</div>
+      ${draft.kids.map((k,i)=>`<div class="row">${emo(`kids.${i}.emoji`,k.emoji)}${inp(`kids.${i}.name`,k.name)}<input type="color" data-p="kids.${i}.color" value="${esc(k.color)}">${draft.kids.length>1?del(`kids.${i}`):""}</div>`).join("")}
       <button class="add" data-act="addkid">+ Add a kid</button>
+
       ${draft.routines.map((r,ri)=>`
         <h3>${esc(r.icon)} ${esc(r.name)} routine</h3>
         <div class="card">
-          <div class="row"><label>Name</label>${inp(`routines.${ri}.icon`,r.icon,"em")}${inp(`routines.${ri}.name`,r.name)}</div>
-          <div class="row"><label>Unlocks</label>${inp(`routines.${ri}.reward.icon`,r.reward.icon,"em")}${inp(`routines.${ri}.reward.name`,r.reward.name)}</div>
+          <div class="row"><label>Name</label>${emo(`routines.${ri}.icon`,r.icon)}${inp(`routines.${ri}.name`,r.name)}</div>
+          <div class="row"><label>Reward</label>${emo(`routines.${ri}.reward.icon`,r.reward.icon)}${inp(`routines.${ri}.reward.name`,r.reward.name)}</div>
+          <div class="row"><label>Unlocks after</label>${num(`routines.${ri}.need`, needOf(r), r.tasks.length?1:0, r.tasks.length)}<span class="of">of ${r.tasks.length} tasks done</span></div>
         </div>
-        ${r.tasks.map((t,ti)=>`<div class="row">${inp(`routines.${ri}.tasks.${ti}.icon`,t.icon,"em")}${inp(`routines.${ri}.tasks.${ti}.name`,t.name)}${del(`routines.${ri}.tasks.${ti}`)}</div>`).join("")}
+        <div class="hint">Tasks · ⭐ each one earns</div>
+        ${r.tasks.map((t,ti)=>`<div class="row">${emo(`routines.${ri}.tasks.${ti}.icon`,t.icon)}${inp(`routines.${ri}.tasks.${ti}.name`,t.name)}<span class="st">⭐</span>${num(`routines.${ri}.tasks.${ti}.stars`,+t.stars||0,0,20)}${del(`routines.${ri}.tasks.${ti}`)}</div>`).join("")}
         <button class="add" data-act="addtask" data-ri="${ri}">+ Add a task</button>`).join("")}
+
       <h3>💪 Bonus jobs</h3>
-      ${draft.chores.map((c,ci)=>`<div class="card">
-        <div class="row">${inp(`chores.${ci}.icon`,c.icon,"em")}${inp(`chores.${ci}.name`,c.name)}${del(`chores.${ci}`)}</div>
-        <div class="row"><label>Unlocks</label>${inp(`chores.${ci}.reward.icon`,c.reward.icon,"em")}${inp(`chores.${ci}.reward.name`,c.reward.name)}</div>
-      </div>`).join("")}
+      <div class="hint">Bonus jobs earn stars. Bigger jobs can earn more.</div>
+      ${draft.chores.map((c,ci)=>`<div class="row">${emo(`chores.${ci}.icon`,c.icon)}${inp(`chores.${ci}.name`,c.name)}<span class="st">⭐</span>${num(`chores.${ci}.stars`,+c.stars||0,0,50)}${del(`chores.${ci}`)}</div>`).join("")}
       <button class="add" data-act="addchore">+ Add a bonus job</button>
+
+      <h3>⭐ Star rewards (jars)</h3>
+      <div class="hint">🙋 Solo: each kid fills their own jar. 🤝 Together: one shared jar. It unlocks for everyone only when every kid has earned the stars.</div>
+      ${draft.starRewards.map((s,si)=>`<div class="card">
+        <div class="row">${emo(`starRewards.${si}.icon`,s.icon)}${inp(`starRewards.${si}.name`,s.name)}${del(`starRewards.${si}`)}</div>
+        <div class="row"><label>Type</label><div class="seg">
+          <button data-act="mode" data-p="starRewards.${si}.mode" data-v="solo" class="${s.mode!=="together"?"on":""}">🙋 Solo</button>
+          <button data-act="mode" data-p="starRewards.${si}.mode" data-v="together" class="${s.mode==="together"?"on":""}">🤝 Together</button>
+        </div></div>
+        <div class="row"><label>Needs</label>${num(`starRewards.${si}.need`,sNeed(s),1,500)}<span class="of">${s.mode==="together"?"⭐ from each kid in a day":"⭐ in a day"}</span></div>
+      </div>`).join("")}
+      <button class="add" data-act="addstar">+ Add a star reward</button>
+
       <button class="link" data-act="defaults">Reset everything to the example setup</button>
     </div></div>`;
   ed.querySelector(".edbody").scrollTop = scroll;
 }
+
 function bindEditor(ed){
-  ed.addEventListener("input", e=>{ const p=e.target.dataset.p; if(p) setPath(draft, p, e.target.value); });
+  ed.addEventListener("input", e=>{
+    const el = e.target, p = el.dataset.p; if(!p) return;
+    if(el.classList.contains("num")){
+      const v = parseInt(el.value, 10); if(isNaN(v)) return;
+      setPath(draft, p, clamp(v, +el.dataset.min, +el.dataset.max));
+    } else setPath(draft, p, el.value);
+  });
   ed.addEventListener("click", e=>{
     const b = e.target.closest("[data-act]"); if(!b) return;
-    const a = b.dataset.act;
+    const a = b.dataset.act, p = b.dataset.p;
     if(a==="cancel"){ ed.remove(); return; }
-    if(a==="save"){ cfg=draft; put(CFG_KEY, cfg); ed.remove(); render(); return; }
-    if(a==="del") removeAt(draft, b.dataset.p);
-    if(a==="addkid") draft.kids.push({ id:uid(), name:"New kid", emoji:"🐯", color:"#2bb673" });
-    if(a==="addtask") draft.routines[+b.dataset.ri].tasks.push({ id:uid(), icon:"⭐", name:"New task" });
-    if(a==="addchore") draft.chores.push({ id:uid(), icon:"🧹", name:"New job", reward:{ icon:"🎁", name:"Surprise" } });
-    if(a==="defaults"){ if(!confirm("Replace everything with the example setup?")) return; draft=makeDefaults(); }
+    if(a==="save"){
+      draft.routines.forEach(r => r.need = needOf(r));
+      cfg = normalize(draft); put(CFG_KEY, cfg); ed.remove(); selJar = null; render(); return;
+    }
+    if(a==="pick"){ openPicker(p); return; }
+    if(a==="mode") setPath(draft, p, b.dataset.v);
+    if(a==="inc" || a==="dec"){
+      const v = (+getPath(draft, p) || 0) + (a==="inc" ? 1 : -1);
+      setPath(draft, p, clamp(v, +b.dataset.min, +b.dataset.max));
+    }
+    if(a==="del") removeAt(draft, p);
+    if(a==="addkid") draft.kids.push({ id:uid(), name:"New kid", emoji:"🐯", color:"#2bb673", starColor:"#9b5de5" });
+    if(a==="addtask"){
+      const r = draft.routines[+b.dataset.ri];
+      if(needOf(r) >= r.tasks.length) r.need = r.tasks.length + 1;
+      r.tasks.push({ id:uid(), icon:"⭐", name:"New task", stars:1 });
+    }
+    if(a==="addchore") draft.chores.push({ id:uid(), icon:"🧹", name:"New job", stars:2 });
+    if(a==="addstar") draft.starRewards.push({ id:uid(), icon:"🎁", name:"New reward", need:10, mode:"solo" });
+    if(a==="defaults"){ if(!confirm("Replace everything with the example setup?")) return; draft = makeDefaults(); }
     renderEditor();
   });
+}
+
+function openPicker(path){
+  const pk = document.createElement("div"); pk.className = "picker";
+  pk.innerHTML = `<div class="pbox">
+    <div class="phead"><input type="text" placeholder="Or type / paste your own emoji"><button data-use>Use</button><button data-close>✕</button></div>
+    <div class="pbody">${Object.entries(EMOJI).map(([cat, list])=>`<h4>${cat}</h4><div class="pgrid">${
+      list.split(" ").filter(Boolean).map(em=>`<button data-emo="${em}">${em}</button>`).join("")}</div>`).join("")}</div>
+  </div>`;
+  const choose = v => { if(v){ setPath(draft, path, v); } pk.remove(); renderEditor(); };
+  pk.addEventListener("click", e=>{
+    if(e.target === pk || e.target.closest("[data-close]")){ pk.remove(); return; }
+    const b = e.target.closest("[data-emo]"); if(b){ choose(b.dataset.emo); return; }
+    if(e.target.closest("[data-use]")) choose(pk.querySelector("input").value.trim());
+  });
+  document.body.appendChild(pk);
 }
 
 /* ---------- sound ---------- */
 let ac = null;
 function unlockAudio(){ try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); }catch(e){} }
-function tone(freqs, step){
+function tone(freqs, step, start = 0){
   try{ unlockAudio(); freqs.forEach((f,i)=>{
-    const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*step;
+    const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+start+i*step;
     o.type="triangle"; o.frequency.value=f;
-    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.25,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.45);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.35);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.4);
   }); }catch(e){}
 }
+function plink(n){ tone(Array.from({ length: n }, (_, i) => 880 + i * 70), .15, .45); }
 
 /* ---------- confetti ---------- */
 const cv=document.getElementById("fx"), cx=cv.getContext("2d"); let parts=[], running=false;
