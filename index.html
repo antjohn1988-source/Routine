@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Our Routines</title>
+<style>
+:root{--bg:#fff8ef;--ink:#2b2340;--muted:#8a7f99;--done:#2bb673;--kc:#ff8a3d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+.kids{display:flex;gap:12px;flex-wrap:wrap}
+.kid{flex:1;min-width:140px;border:none;border-radius:22px;padding:14px 10px;font:inherit;font-size:22px;font-weight:800;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;gap:10px;opacity:.55;transition:.2s}
+.kid.on{opacity:1;background:var(--c);color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.kid .em{font-size:34px}
+.kid .stars{font-size:15px;background:rgba(0,0,0,.08);padding:3px 9px;border-radius:99px}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tab{flex:1;border:none;border-radius:16px;padding:12px 6px;font:inherit;font-weight:800;font-size:17px;background:#f1e7da;color:var(--muted)}
+.tab.on{background:var(--ink);color:#fff}
+.reward{border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:14px;background:#fff;border:3px dashed #e2d6c6;margin-bottom:8px}
+.reward .big{font-size:46px;filter:grayscale(1);opacity:.45}
+.reward .txt{flex:1;font-weight:800;font-size:18px}
+.reward .small{font-size:14px;color:var(--muted);font-weight:700}
+.reward.open{border:3px solid var(--done);background:#eafff3}
+.reward.open .big{filter:none;opacity:1;animation:wiggle 1.4s ease-in-out infinite}
+.bar{height:12px;background:#f1e7da;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--kc);border-radius:99px;transition:width .4s}
+.slider{position:relative;height:68px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 3px #eee2d2;margin:10px 0;overflow:hidden}
+.slider .fill{position:absolute;top:0;bottom:0;left:0;width:68px;background:var(--kc);opacity:.25;border-radius:99px}
+.slider .label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:800;padding:0 72px;text-align:center;pointer-events:none;line-height:1.15}
+.slider .sub{font-size:13px;font-weight:700;opacity:.75}
+.slider .knob{position:absolute;top:4px;left:4px;width:60px;height:60px;border-radius:50%;background:var(--kc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;touch-action:none;cursor:grab;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:nudge 2.4s ease-in-out infinite}
+.slider.done{background:var(--done);box-shadow:none}
+.slider.done .fill{display:none}
+.slider.done .label{color:#fff}
+.slider.done .knob{left:auto;right:4px;background:#fff;color:var(--done);animation:none}
+h2{font-size:21px;margin:28px 0 4px}
+.shelf{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border-radius:99px;padding:9px 15px;font-weight:800;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.07);animation:boing .5s}
+.empty{color:var(--muted);font-weight:700}
+.foot{display:flex;justify-content:center;gap:22px;margin-top:34px;flex-wrap:wrap}
+.foot button{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;font-size:15px;text-decoration:underline}
+.pop{position:fixed;inset:0;background:rgba(43,35,64,.55);display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}
+.pop .box{background:#fff;border-radius:32px;padding:28px 40px;text-align:center;animation:boing .55s cubic-bezier(.3,1.6,.5,1)}
+.pop .em{font-size:110px;line-height:1.1}
+.pop h3{margin:6px 0 2px;font-size:30px}
+.pop p{margin:0 0 18px;font-size:22px;font-weight:800;color:var(--kc)}
+.pop button{border:none;background:var(--kc);color:#fff;font:inherit;font-weight:800;font-size:22px;padding:12px 34px;border-radius:99px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:20}
+/* editor */
+.editor{position:fixed;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column}
+.edhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.edhead b{font-size:19px}
+.edhead button{border:none;font:inherit;font-weight:800;font-size:17px;padding:10px 18px;border-radius:99px;background:#f1e7da;color:var(--ink)}
+.edhead .primary{background:var(--done);color:#fff}
+.edbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.edinner{max-width:720px;margin:0 auto;padding:8px 16px 80px}
+.edinner h3{margin:26px 0 8px;font-size:19px}
+.edinner .hint{color:var(--muted);font-size:14px;font-weight:700;margin:-4px 0 6px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row label{flex:0 0 66px;font-weight:700;color:var(--muted);font-size:14px}
+.edinner input[type=text]{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.edinner input.em{flex:0 0 58px;text-align:center;font-size:22px;padding:6px}
+.edinner input[type=color]{flex:0 0 48px;width:48px;height:44px;border:none;background:none;padding:0}
+.del{border:none;background:#ffe3e3;color:#d33;font-size:18px;width:44px;height:44px;border-radius:12px;flex:0 0 44px}
+.add{border:2px dashed #d9cbb8;background:none;font:inherit;font-weight:800;color:var(--muted);padding:11px;border-radius:12px;width:100%;margin-top:4px}
+.card{background:#fff;border-radius:16px;padding:6px 10px;margin:8px 0}
+.link{display:block;margin:36px auto 0;background:none;border:none;color:#d33;font:inherit;font-weight:700;text-decoration:underline}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(10deg) scale(1.08)}}
+@keyframes boing{0%{transform:scale(.4)}100%{transform:scale(1)}}
+@keyframes nudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(10px)}90%{transform:translateX(0)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<canvas id="fx"></canvas>
+<script>
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+/* Starting example setup (everything is editable in the app) */
+function makeDefaults(){
+  const T = list => list.map(([icon,name]) => ({ id: uid(), icon, name }));
+  return {
+    kids: [
+      { id: uid(), name: "Kid 1", emoji: "🦊", color: "#ff8a3d" },
+      { id: uid(), name: "Kid 2", emoji: "🐼", color: "#4c8dff" }
+    ],
+    routines: [
+      { name: "Morning", icon: "🌅", reward: { icon: "📺", name: "TV time" },
+        tasks: T([["👕","Get dressed"],["🥣","Eat breakfast"],["🪥","Brush teeth"],["👟","Shoes on"],["🎒","Pack bag"]]) },
+      { name: "Afternoon", icon: "☀️", reward: { icon: "🧸", name: "Free play" },
+        tasks: T([["🎒","Bag away"],["🍱","Lunchbox on bench"],["🧼","Wash hands"],["📚","Reading"]]) },
+      { name: "Evening", icon: "🌙", reward: { icon: "📖", name: "Extra story" },
+        tasks: T([["🍽️","Plate to kitchen"],["🛁","Bath / shower"],["🧸","Tidy toys"],["🪥","Brush teeth"],["🛏️","Into bed"]]) }
+    ],
+    chores: [
+      { id: uid(), icon: "🍽️", name: "Set the table",    reward: { icon: "🍦", name: "Pick dessert" } },
+      { id: uid(), icon: "🧺", name: "Put washing away", reward: { icon: "🎮", name: "15 min games" } },
+      { id: uid(), icon: "🐶", name: "Feed the pet",     reward: { icon: "🎲", name: "Pick a family game" } },
+      { id: uid(), icon: "🌱", name: "Water the plants", reward: { icon: "⭐", name: "Stay up 10 min" } }
+    ]
+  };
+}
+
+/* storage */
+const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2";
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function put(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+let cfg = get(CFG_KEY); if(!cfg){ cfg = makeDefaults(); put(CFG_KEY, cfg); }
+let state = get(DAY_KEY); if(!state || state.date !== today()) state = { date: today(), done: {} };
+const save = () => put(DAY_KEY, state);
+
+let kid = 0;
+let tab = (()=>{ const h = new Date().getHours(); return h < 12 ? 0 : h < 17 ? 1 : 2; })();
+
+const K = () => cfg.kids[kid];
+const isDone = (k, id) => !!state.done[k.id + ":" + id];
+const routineDone = (k, r) => r.tasks.length > 0 && r.tasks.every(t => isDone(k, t.id));
+function unlocks(k){
+  const out = [];
+  cfg.routines.forEach(r => { if(routineDone(k, r)) out.push(r.reward); });
+  cfg.chores.forEach(c => { if(isDone(k, c.id)) out.push(c.reward); });
+  return out;
+}
+
+function slider(id, icon, name, sub){
+  const d = isDone(K(), id);
+  return `<div class="slider ${d?"done":""}" data-key="${id}" data-name="${esc(name)}">
+    <div class="fill"></div>
+    <div class="label"><span>${esc(icon)} ${esc(name)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}</div>
+    <div class="knob">${d?"✓":"➜"}</div></div>`;
+}
+
+function render(){
+  if(state.date !== today()) state = { date: today(), done: {} };
+  if(kid >= cfg.kids.length) kid = 0;
+  const k = K(), r = cfg.routines[tab];
+  document.body.style.setProperty("--kc", k.color);
+  const n = r.tasks.filter(t => isDone(k, t.id)).length, total = r.tasks.length, open = routineDone(k, r);
+  const mine = unlocks(k);
+  document.getElementById("app").innerHTML = `
+    <div class="kids">${cfg.kids.map((x,i)=>`<button class="kid ${i===kid?"on":""}" style="--c:${esc(x.color)}" data-kid="${i}">
+      <span class="em">${esc(x.emoji)}</span>${esc(x.name)}<span class="stars">⭐ ${unlocks(x).length}</span></button>`).join("")}</div>
+    <div class="tabs">${cfg.routines.map((x,i)=>`<button class="tab ${i===tab?"on":""}" data-tab="${i}">${esc(x.icon)} ${esc(x.name)}${routineDone(k,x)?" ✓":""}</button>`).join("")}</div>
+    <div class="reward ${open?"open":""}">
+      <div class="big">${open?esc(r.reward.icon):"🔒"}</div>
+      <div class="txt">${open?`Unlocked: ${esc(r.reward.name)}!`:`Finish to unlock ${esc(r.reward.icon)} ${esc(r.reward.name)}`}
+        <div class="small">${n} of ${total} done</div>
+        <div class="bar"><i style="width:${total?n/total*100:0}%"></i></div></div>
+    </div>
+    ${r.tasks.map(t=>slider(t.id, t.icon, t.name)).join("")}
+    ${cfg.chores.length?`<h2>💪 Bonus jobs</h2>${cfg.chores.map(c=>slider(c.id, c.icon, c.name, "Unlocks "+c.reward.icon+" "+c.reward.name)).join("")}`:""}
+    <h2>🎁 ${esc(k.name)}'s unlocks today</h2>
+    <div class="shelf">${mine.length?mine.map(u=>`<span class="chip">${esc(u.icon)} ${esc(u.name)}</span>`).join(""):`<span class="empty">Nothing yet. Start sliding!</span>`}</div>
+    <div class="foot"><button id="edit">⚙️ Edit kids &amp; routines</button><button id="reset">Start a fresh day</button></div>`;
+
+  document.querySelectorAll("[data-kid]").forEach(b=>b.onclick=()=>{ kid=+b.dataset.kid; render(); });
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=+b.dataset.tab; render(); });
+  document.getElementById("reset").onclick=()=>{ if(confirm("Clear today's ticks for everyone?")){ state={date:today(),done:{}}; save(); render(); } };
+  document.getElementById("edit").onclick=openEditor;
+  document.querySelectorAll(".slider").forEach(bind);
+}
+
+function bind(el){
+  const key = el.dataset.key;
+  if(el.classList.contains("done")){
+    el.onclick = ()=>{ if(confirm(`Undo "${el.dataset.name}"?`)){ delete state.done[K().id+":"+key]; save(); render(); } };
+    return;
+  }
+  const knob = el.querySelector(".knob"), fill = el.querySelector(".fill");
+  let startX=0, x=0, max=0, drag=false;
+  knob.addEventListener("pointerdown", e=>{
+    drag=true; startX=e.clientX; max=el.clientWidth-68;
+    knob.setPointerCapture(e.pointerId);
+    knob.style.animation="none"; knob.style.transition=fill.style.transition="none";
+    unlockAudio();
+  });
+  knob.addEventListener("pointermove", e=>{
+    if(!drag) return;
+    x = Math.max(0, Math.min(max, e.clientX-startX));
+    knob.style.transform=`translateX(${x}px)`; fill.style.width=(x+68)+"px";
+  });
+  const end = ()=>{
+    if(!drag) return; drag=false;
+    if(x > max*0.8){
+      knob.style.transition="transform .12s"; knob.style.transform=`translateX(${max}px)`;
+      complete(key, knob);
+    } else {
+      knob.style.transition="transform .35s cubic-bezier(.3,1.5,.5,1)"; fill.style.transition="width .35s";
+      knob.style.transform=""; fill.style.width="";
+    }
+    x=0;
+  };
+  knob.addEventListener("pointerup", end);
+  knob.addEventListener("pointercancel", end);
+}
+
+function complete(key, knob){
+  const k = K();
+  let reward = null;
+  const chore = cfg.chores.find(c=>c.id===key);
+  if(chore) reward = chore.reward;
+  const r = cfg.routines.find(r=>r.tasks.some(t=>t.id===key));
+  const wasOpen = r ? routineDone(k, r) : false;
+  state.done[k.id+":"+key] = true; save();
+  if(r && !wasOpen && routineDone(k, r)) reward = r.reward;
+  const b = knob.getBoundingClientRect();
+  burst(b.left+b.width/2, b.top+b.height/2, 40);
+  tone([660,990], .08);
+  try{ navigator.vibrate && navigator.vibrate(30); }catch(e){}
+  setTimeout(()=>{ render(); if(reward) celebrate(reward); }, 250);
+}
+
+function celebrate(rw){
+  tone([523,659,784,1047,1319], .11);
+  for(let i=0;i<5;i++) setTimeout(()=>burst(Math.random()*innerWidth, innerHeight*.3, 60), i*180);
+  const p = document.createElement("div"); p.className="pop";
+  p.innerHTML = `<div class="box"><div class="em">${esc(rw.icon)}</div><h3>Unlocked!</h3><p>${esc(rw.name)}</p><button>Yay! 🎉</button></div>`;
+  p.onclick = ()=>p.remove();
+  document.body.appendChild(p);
+}
+
+/* ---------- editor ---------- */
+let draft = null;
+const inp = (p, v, cls="") => `<input type="text" class="${cls}" data-p="${p}" value="${esc(v)}">`;
+const del = p => `<button class="del" data-act="del" data-p="${p}">✕</button>`;
+function setPath(o, p, v){ const ks=p.split("."); const last=ks.pop(); ks.forEach(k=>o=o[k]); o[last]=v; }
+function removeAt(o, p){ const ks=p.split("."); const last=+ks.pop(); ks.forEach(k=>o=o[k]); o.splice(last,1); }
+
+function openEditor(){ draft = JSON.parse(JSON.stringify(cfg)); renderEditor(); }
+function renderEditor(){
+  let ed = document.getElementById("ed");
+  const scroll = ed ? ed.querySelector(".edbody").scrollTop : 0;
+  if(!ed){ ed=document.createElement("div"); ed.id="ed"; ed.className="editor"; document.body.appendChild(ed); bindEditor(ed); }
+  ed.innerHTML = `
+    <div class="edhead"><button data-act="cancel">Cancel</button><b>Edit</b><button class="primary" data-act="save">Save</button></div>
+    <div class="edbody"><div class="edinner">
+      <h3>👧👦 Kids</h3>
+      <div class="hint">Emoji · name · colour</div>
+      ${draft.kids.map((k,i)=>`<div class="row">${inp(`kids.${i}.emoji`,k.emoji,"em")}${inp(`kids.${i}.name`,k.name)}<input type="color" data-p="kids.${i}.color" value="${esc(k.color)}">${draft.kids.length>1?del(`kids.${i}`):""}</div>`).join("")}
+      <button class="add" data-act="addkid">+ Add a kid</button>
+      ${draft.routines.map((r,ri)=>`
+        <h3>${esc(r.icon)} ${esc(r.name)} routine</h3>
+        <div class="card">
+          <div class="row"><label>Name</label>${inp(`routines.${ri}.icon`,r.icon,"em")}${inp(`routines.${ri}.name`,r.name)}</div>
+          <div class="row"><label>Unlocks</label>${inp(`routines.${ri}.reward.icon`,r.reward.icon,"em")}${inp(`routines.${ri}.reward.name`,r.reward.name)}</div>
+        </div>
+        ${r.tasks.map((t,ti)=>`<div class="row">${inp(`routines.${ri}.tasks.${ti}.icon`,t.icon,"em")}${inp(`routines.${ri}.tasks.${ti}.name`,t.name)}${del(`routines.${ri}.tasks.${ti}`)}</div>`).join("")}
+        <button class="add" data-act="addtask" data-ri="${ri}">+ Add a task</button>`).join("")}
+      <h3>💪 Bonus jobs</h3>
+      ${draft.chores.map((c,ci)=>`<div class="card">
+        <div class="row">${inp(`chores.${ci}.icon`,c.icon,"em")}${inp(`chores.${ci}.name`,c.name)}${del(`chores.${ci}`)}</div>
+        <div class="row"><label>Unlocks</label>${inp(`chores.${ci}.reward.icon`,c.reward.icon,"em")}${inp(`chores.${ci}.reward.name`,c.reward.name)}</div>
+      </div>`).join("")}
+      <button class="add" data-act="addchore">+ Add a bonus job</button>
+      <button class="link" data-act="defaults">Reset everything to the example setup</button>
+    </div></div>`;
+  ed.querySelector(".edbody").scrollTop = scroll;
+}
+function bindEditor(ed){
+  ed.addEventListener("input", e=>{ const p=e.target.dataset.p; if(p) setPath(draft, p, e.target.value); });
+  ed.addEventListener("click", e=>{
+    const b = e.target.closest("[data-act]"); if(!b) return;
+    const a = b.dataset.act;
+    if(a==="cancel"){ ed.remove(); return; }
+    if(a==="save"){ cfg=draft; put(CFG_KEY, cfg); ed.remove(); render(); return; }
+    if(a==="del") removeAt(draft, b.dataset.p);
+    if(a==="addkid") draft.kids.push({ id:uid(), name:"New kid", emoji:"🐯", color:"#2bb673" });
+    if(a==="addtask") draft.routines[+b.dataset.ri].tasks.push({ id:uid(), icon:"⭐", name:"New task" });
+    if(a==="addchore") draft.chores.push({ id:uid(), icon:"🧹", name:"New job", reward:{ icon:"🎁", name:"Surprise" } });
+    if(a==="defaults"){ if(!confirm("Replace everything with the example setup?")) return; draft=makeDefaults(); }
+    renderEditor();
+  });
+}
+
+/* ---------- sound ---------- */
+let ac = null;
+function unlockAudio(){ try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); }catch(e){} }
+function tone(freqs, step){
+  try{ unlockAudio(); freqs.forEach((f,i)=>{
+    const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*step;
+    o.type="triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.25,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.45);
+  }); }catch(e){}
+}
+
+/* ---------- confetti ---------- */
+const cv=document.getElementById("fx"), cx=cv.getContext("2d"); let parts=[], running=false;
+function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+addEventListener("resize", size); size();
+const COLS=["#ff8a3d","#4c8dff","#2bb673","#ffd23f","#ff5d8f","#9b5de5"];
+function burst(x,y,n){
+  for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, s=4+Math.random()*7;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6,spin:Math.random()-.5,w:6+Math.random()*6,c:COLS[i%COLS.length],life:70+Math.random()*30}); }
+  if(!running){ running=true; requestAnimationFrame(loop); }
+}
+function loop(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts = parts.filter(p=>p.life-->0);
+  parts.forEach(p=>{ p.vy+=.25; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.spin*.3;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha=Math.min(1,p.life/30);
+    cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2); cx.restore(); });
+  if(parts.length) requestAnimationFrame(loop); else { running=false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !document.getElementById("ed")) render(); });
+render();
+</script>
+</body>
+</html>
