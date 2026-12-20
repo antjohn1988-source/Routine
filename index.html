@@ -31,7 +31,7 @@ body{margin:0;overflow:hidden;font-family:ui-rounded,"SF Pro Rounded","Nunito","
 .kid .em{font-size:32px}
 .kid .stars{font-size:16px;background:rgba(0,0,0,.08);padding:3px 10px;border-radius:99px}
 .nav{display:flex;gap:4px;background:rgba(0,0,0,.06);border-radius:99px;padding:4px;margin-top:12px}
-.nav button{flex:1;border:none;background:none;font:inherit;font-weight:800;font-size:16px;padding:9px;border-radius:99px;color:var(--muted);transition:.2s}
+.nav button{flex:1;border:none;background:none;font:inherit;font-weight:800;font-size:16px;padding:9px 4px;border-radius:99px;color:var(--muted);transition:.2s;font-variant-numeric:tabular-nums}
 .nav button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .today{font-size:14px;font-weight:800;color:var(--muted);margin:8px 2px 0}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
@@ -70,6 +70,34 @@ h2{font-size:21px;margin:28px 0 8px}
 .empty{color:var(--muted);font-weight:700}
 .foot{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
 .foot button{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;font-size:15px;text-decoration:underline}
+/* timed chore page */
+.tcard{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.06);margin-top:8px}
+.tinput{flex:1;min-width:0;font:inherit;font-size:18px;padding:10px 12px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.tlbl{font-weight:800;margin:16px 0 6px}
+.tpre{display:flex;flex-wrap:wrap;gap:6px}
+.tpre button{flex:1 1 20%;border:2px solid #eee2d2;background:#fff;font:inherit;font-weight:800;font-size:16px;padding:10px 4px;border-radius:12px;color:var(--muted)}
+.tpre button.on{border-color:var(--kc);background:#fff8ef;color:var(--ink)}
+.tcenter{justify-content:center;margin-top:10px}
+.step span{display:inline-block;min-width:46px;text-align:center;font-weight:900;font-size:20px}
+.tstart{display:block;width:100%;margin-top:16px;border:none;border-radius:22px;padding:20px;font:inherit;font-weight:900;font-size:24px;background:var(--kc);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.tbox{text-align:center;margin-top:8px}
+.tbox .tname{font-size:26px;font-weight:900;margin-bottom:8px}
+.ring{position:relative;width:min(70vw,300px);margin:0 auto}
+.ring svg{display:block;width:100%;height:auto;transform:rotate(-90deg)}
+.ring .rbg{fill:#fff;stroke:rgba(0,0,0,.07);stroke-width:14}
+.ring .rfg{fill:none;stroke:var(--kc);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.tclock{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:min(16vw,68px);font-weight:900;font-variant-numeric:tabular-nums}
+.tbox.hurry .tclock{color:#ef3b4f;animation:pulse 1s ease-in-out infinite}
+.tworth{font-size:22px;font-weight:900;color:var(--kc);margin-top:10px}
+.tdone{display:block;width:100%;margin-top:16px;border:none;border-radius:22px;padding:22px;font:inherit;font-weight:900;font-size:28px;background:var(--done);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.tbtns{display:flex;gap:10px;margin-top:12px}
+.tbtns button{flex:1;border:none;border-radius:16px;padding:14px;font:inherit;font-weight:800;font-size:18px;background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.07)}
+.aearn{font-weight:800;font-size:18px;margin-top:8px}
+.aearn b{color:var(--kc)}
+.aopts{display:flex;flex-direction:column;gap:8px}
+.aopt{border:3px solid #eee2d2;background:#fff;border-radius:16px;padding:14px;font:inherit;font-weight:800;font-size:18px;color:var(--ink);text-align:left}
+.aopt.main{background:var(--done);border-color:var(--done);color:#fff}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;font-weight:800;font-size:18px}
 /* jar page */
 .jarpage{text-align:center}
 .wallet{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.06);margin-top:6px}
@@ -233,7 +261,7 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .reasons.bigr .reason{font-size:18px;padding:18px 12px}
 .reason.editing{background:#ffe3e3}
 .sendplain{display:block;width:100%;margin-top:12px;border:none;border-radius:18px;padding:16px;font:inherit;font-weight:900;font-size:18px;background:var(--kc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-.gi{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin:6px 0;font-weight:800}
+.gi{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin:6px 0;font-weight:800;text-align:left}
 .gi .txt{flex:1}
 .gi button{border:none;background:#ffe3e3;color:#d33;border-radius:10px;width:38px;height:38px;font-size:16px}
 #remote input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid #e2d6c6;border-radius:14px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;margin:6px 0 12px}
@@ -309,10 +337,11 @@ if(location.search.indexOf("remote") !== -1){
 <div id="app">
   <div class="top">
     <div class="kids" id="kids"></div>
-    <div class="nav"><button data-go="0" class="on">📋 Routines</button><button data-go="1">🫙 Star jars</button></div>
+    <div class="nav"><button data-go="0" class="on">📋 Routines</button><button data-go="1">⏱️ Timer</button><button data-go="2">🫙 Star jars</button></div>
   </div>
   <div class="pager" id="pager">
     <div class="page"><div class="wrap" id="routinesPage"></div></div>
+    <div class="page"><div class="wrap" id="timerPage"></div></div>
     <div class="page"><div class="wrap jarpage" id="jarPage"></div></div>
   </div>
 </div>
@@ -365,14 +394,14 @@ function fmtTime(s){
 const SLIDER_SIZES = { normal: { h: 68, f: 20 }, big: { h: 88, f: 23 }, huge: { h: 112, f: 27 } };
 
 /* ---------- read aloud (uses the device's built-in voice) ---------- */
-function speak(text){
+function speak(text, rate){
   try{
     if(!("speechSynthesis" in window)){ return; }
     const u = new SpeechSynthesisUtterance(text);
     const vs = speechSynthesis.getVoices() || [];
     const v = vs.find(x => /en[-_]NZ/i.test(x.lang)) || vs.find(x => /en[-_](AU|GB)/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang));
     if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-NZ";
-    u.rate = .9; u.pitch = 1.05;
+    u.rate = rate || .9; u.pitch = 1.05;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -407,7 +436,7 @@ const DAY_FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","S
 const ALL_DAYS = [0,1,2,3,4,5,6];
 const PASTELS = ["#fff8ef","#ffe8d6","#ffe0ef","#ffd1e3","#f3e3ff","#e4e6ff","#dcefff","#d9f5ea","#fff3c4"];
 const DEFAULT_REASONS = ["🤝 Kind to sibling","🙋 Helped without asking","👂 Great listening","💪 Tried really hard","😊 Good manners","🧹 Tidied up","🦁 Being brave","🎉 Just because"];
-const CAT_ROUTINE = "📋 Following routine", CAT_CHORES = "💪 Bonus jobs", CAT_NOREASON = "⭐ Parent star (no reason)";
+const CAT_ROUTINE = "📋 Following routine", CAT_CHORES = "💪 Bonus jobs", CAT_NOREASON = "⭐ Parent star (no reason)", CAT_TIMED = "⏱️ Timed chores";
 const KEEPS = ["day","week","redeem"];
 
 /* ---------- star colours kids can pick ---------- */
@@ -466,11 +495,11 @@ const EMOJI = {
   "Morning & hygiene": "🪥 🦷 🧼 🚿 🛁 🚽 🧻 💧 🪮 💇 🧴 🧽 🌅 ⏰ 😁",
   "Clothes": "👕 👚 👖 🩳 👗 🧦 👟 👞 🥾 🩴 🧥 🧢 👒 🧤 🧣 🎽 🩱 🩲 👙 🥼",
   "Food & kitchen": "🥣 🍳 🥞 🍞 🥪 🍎 🍌 🍓 🥕 🥦 🍱 🥛 💧 🍽️ 🍴 🥄 🧃 🫖 🥗 🍝",
-  "Chores & house": "🧹 🧺 🧽 🪣 🗑️ ♻️ 🛏️ 🧸 🪟 🚪 🪴 📦 🛒 🚗 🧷 🪑 🛋️ 🧯 🔧 🪛 👟",
+  "Chores & house": "🧹 🧺 🧽 🪣 🗑️ ♻️ 🛏️ 🧸 🪟 🚪 🪴 📦 🛒 🚗 🧷 🪑 🛋️ 🧯 🔧 🪛 👟 ⏱️",
   "School & learning": "🎒 📚 📖 ✏️ 🖍️ 📝 🧮 🔤 🔢 📐 🖊️ 🎹 🎻 🎸 🥁 🎺 🧪 🌍 🗓️ 🧠 🏫",
   "Pets & garden": "🐶 🐱 🐟 🐰 🐹 🐦 🐢 🐔 🐴 🦴 🌱 🌻 🌷 🍂 🪺 🥚 🌳 🐝 🪱",
   "Bedtime": "🌙 🛌 😴 💤 🧸 📕 🕯️ 🌟 ✨ 🦉 🛏️ 🌜 🧦",
-  "Routines & times": "🌅 ☀️ 🌤️ 🌇 🌙 ⏰ 🗓️ 🏫 🏊 ⚽ 🎒 🏠 🚗 🎉 🛒 🧳 🏖️",
+  "Routines & times": "🌅 ☀️ 🌤️ 🌇 🌙 ⏰ ⏱️ ⏳ 🗓️ 🏫 🏊 ⚽ 🎒 🏠 🚗 🎉 🛒 🧳 🏖️",
   "Screens & games": "📺 🎮 🕹️ 📱 💻 🎬 🍿 🎧 🎤 📷 🤖 👾",
   "Play & activities": "🧩 🎲 🃏 🎨 🖌️ ✂️ 🧱 🪀 🪁 ⚽ 🏀 🏈 🎾 🏐 🏓 🛝 🚲 🛴 🛹 🏊 🤸 🩰 🎣 🏕️",
   "Treats": "🍦 🍨 🍭 🍬 🍫 🍪 🧁 🍰 🎂 🍩 🥤 🍕 🍔 🍟 🌭 🍉 🍇 🥨 🧇 🥯",
@@ -484,8 +513,8 @@ function makeDefaults(){
   const T = list => list.map(([icon,name,stars]) => ({ id: uid(), icon, name, stars: stars == null ? 1 : stars, forKids: null }));
   return {
     kids: [
-      { id: uid(), name: "Kid 1", emoji: "🦊", color: "#ff8a3d", starColor: "#ff5fa2", bg: "#ffe8d6" },
-      { id: uid(), name: "Kid 2", emoji: "🐼", color: "#4c8dff", starColor: "#ffc300", bg: "#dcefff" }
+      { id: uid(), name: "Kid 1", emoji: "🦊", color: "#ff8a3d", starColor: "#ff5fa2", bg: "#ffe8d6", say: true },
+      { id: uid(), name: "Kid 2", emoji: "🐼", color: "#4c8dff", starColor: "#ffc300", bg: "#dcefff", say: true }
     ],
     routines: [
       { id: uid(), name: "Morning", icon: "🌅", from: "06:00", to: "08:30", days: [...ALL_DAYS], schoolOnly: false, forKids: null, rewardOn: true, reward: { icon: "📺", name: "TV time" }, need: 5,
@@ -511,8 +540,7 @@ function makeDefaults(){
     closed: clone(NZ_CLOSED),
     fullscreen: true,
     timeOnly: true,
-    sliderSize: "big",
-    sayButtons: true
+    sliderSize: "big"
   };
 }
 
@@ -523,7 +551,10 @@ function normalize(c){
     if(!k.id) k.id = uid();
     if(!k.starColor) k.starColor = fallback[i % fallback.length];
     if(!k.bg) k.bg = tint(k.color);
+    if(k.say === undefined) k.say = c.sayButtons !== false;
+    k.say = !!k.say;
   });
+  delete c.sayButtons;
   const ids = c.kids.map(k => k.id);
   c.routines = c.routines && c.routines.length ? c.routines : makeDefaults().routines;
   const oldTimes = ["05:00","12:00","17:00"];
@@ -580,7 +611,6 @@ function normalize(c){
   c.closed.sort((a,b) => (a.date||"").localeCompare(b.date||""));
   if(c.fullscreen === undefined) c.fullscreen = true;
   if(c.timeOnly === undefined) c.timeOnly = true;
-  if(c.sayButtons === undefined) c.sayButtons = true;
   if(!SLIDER_SIZES[c.sliderSize]) c.sliderSize = "big";
   return c;
 }
@@ -588,9 +618,10 @@ function normalize(c){
 /* ---------- storage ---------- */
 const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family",
       HIST_KEY = "kid-routines-history", JAR_KEY = "kid-routines-jars", LASTBK_KEY = "kid-routines-last-backup",
+      TIMER_KEY = "kid-routines-timer",
       RKIDS_KEY = "kid-routines-remote-kids", RREASONS_KEY = "kid-routines-remote-reasons", QTIP_KEY = "kid-routines-remote-tip";
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
-const newDay = () => ({ date: today(), done: {}, alloc: {}, allocP: {}, giftSeen: {} });
+const newDay = () => ({ date: today(), done: {}, alloc: {}, allocP: {}, giftSeen: {}, timed: [] });
 function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function put(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 let cfg = get(CFG_KEY);
@@ -600,6 +631,7 @@ let state = get(DAY_KEY); if(!state || state.date !== today()) state = newDay();
 if(!state.alloc) state.alloc = {};
 if(!state.allocP) state.allocP = {};
 if(!state.giftSeen) state.giftSeen = {};
+if(!Array.isArray(state.timed)) state.timed = [];
 const save = () => put(DAY_KEY, state);
 let fam = get(FAM_KEY) || { code: "", name: "" };
 let hist = get(HIST_KEY) || { days: {} };
@@ -720,6 +752,7 @@ let tab = autoTab(), lastAuto = tab;
 let gifts = {};          // id -> { kidId, stars, reason, from, date, ts }
 const giftQueue = [];
 const giftStarsOf = k => Object.values(gifts).reduce((a,g) => a + (g.kidId === k.id && g.date === today() ? (+g.stars || 0) : 0), 0);
+const timedStarsOf = k => (state.timed || []).reduce((a,t) => a + (t.kidId === k.id ? (+t.stars || 0) : 0), 0);
 
 /* ---------- logic ---------- */
 const isDone = (k, id) => !!state.done[k.id + ":" + id];
@@ -738,7 +771,7 @@ const doneIn = (k, r) => tasksFor(k, r).filter(t => isDone(k, t.id)).length;
 const allDone = (k, r) => { const n = tasksFor(k, r).length; return n > 0 && doneIn(k, r) === n; };
 const routineOpen = (k, r) => hasReward(r) && tasksFor(k, r).length > 0 && doneIn(k, r) >= needOf(r, k);
 const routineTick = (k, r) => hasReward(r) ? routineOpen(k, r) : allDone(k, r);
-const starsOf = k => allTasks().reduce((s,t) => s + (isDone(k, t.id) ? (+t.stars || 0) : 0), 0) + giftStarsOf(k);
+const starsOf = k => allTasks().reduce((s,t) => s + (isDone(k, t.id) ? (+t.stars || 0) : 0), 0) + giftStarsOf(k) + timedStarsOf(k);
 const allocOf = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (bank.alloc[k.id + ":" + s.id] || 0);
 const todayIn = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (state.allocP[k.id + ":" + s.id] || 0);
 const spentOf = k => cfg.starRewards.reduce((a,s) => a + todayIn(k, s), 0);
@@ -802,6 +835,7 @@ function snapshot(){
     cfg.routines.forEach(r => r.tasks.forEach(t => { if(isDone(k, t.id)) add(CAT_ROUTINE, +t.stars || 0); }));
     cfg.chores.forEach(c => { if(isDone(k, c.id)) add(CAT_CHORES, +c.stars || 0); });
     Object.values(gifts).forEach(g => { if(g.kidId === k.id && g.date === today()) add(g.reason || CAT_NOREASON, +g.stars || 0); });
+    (state.timed || []).forEach(t => { if(t.kidId === k.id) add(t.cat || CAT_TIMED, +t.stars || 0); });
     if(total) d[k.id] = { total, cats };
   });
   const str = JSON.stringify(d);
@@ -873,7 +907,7 @@ function render(){
   document.body.style.setProperty("--sf", ss.f + "px");
   document.body.style.setProperty("--kc", K().color);
   document.body.style.setProperty("--bg", K().bg || "#fff8ef");
-  renderKids(); renderRoutines(); renderJar();
+  renderKids(); renderRoutines(); renderTimer(); renderJar();
 }
 
 function renderKids(){
@@ -888,7 +922,7 @@ function slider(t){
   return `<div class="taskrow"><div class="slider ${d?"done":""}" data-key="${t.id}" data-name="${esc(t.name)}">
     <div class="fill"></div>
     <div class="label"><span>${esc(t.icon)} ${esc(t.name)}</span>${st?`<span class="sub">+${st} ⭐</span>`:""}</div>
-    <div class="knob">${d?"✓":"➜"}</div></div>${cfg.sayButtons ? `<button class="say" data-say="${esc(t.name)}" aria-label="Read aloud">🔊</button>` : ""}</div>`;
+    <div class="knob">${d?"✓":"➜"}</div></div>${K().say ? `<button class="say" data-say="${esc(t.name)}" aria-label="Read aloud">🔊</button>` : ""}</div>`;
 }
 
 function routineHeader(k, r){
@@ -934,15 +968,233 @@ function renderRoutines(){
       return `<button class="tab ${i===tab?"on":""}" data-tab="${i}">${esc(x.icon)} ${esc(x.name)}${routineTick(k,x)?" ✓":""}</button>`; }).join("")}</div>` : ""}
     ${block}
     ${cfg.chores.length?`<h2>💪 Bonus jobs</h2>${cfg.chores.map(slider).join("")}`:""}
-    <button class="jarlink ${avail?"has":""}" data-go="1">${avail?`🫙 You have ${avail} ⭐ to put in jars →`:`🫙 See your star jars →`}</button>
+    <button class="jarlink ${avail?"has":""}" data-go="2">${avail?`🫙 You have ${avail} ⭐ to put in jars →`:`🫙 See your star jars →`}</button>
     <h2>🎁 ${esc(k.name)}'s rewards ready</h2>
     <div class="shelf">${mine.length?mine.map(u=>`<span class="chip">${esc(u.icon)} ${esc(u.name)}${u.together?" 🤝":""}</span>`).join(""):`<span class="empty">Nothing yet. Start sliding!</span>`}</div>
     <div class="foot"><button id="edit">⚙️ Settings</button><button id="reset">Start a fresh day</button>${syncStatus==="on"?`<span class="small">📱 Remote connected</span>`:""}</div>`;
   el.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=+b.dataset.tab; renderRoutines(); });
   el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
-  el.querySelector("#reset").onclick=()=>{ if(confirm("Clear today's ticks and today's jars for everyone? (Stars sent from parents' phones and stars saved in longer-lasting jars stay.)")){ const gs = state.giftSeen; state=newDay(); state.giftSeen = gs; save(); render(); } };
+  el.querySelector("#reset").onclick=()=>{ if(confirm("Clear today's ticks and today's jars for everyone? (Stars sent from parents' phones, timed chore stars, and stars saved in longer-lasting jars stay.)")){ const gs = state.giftSeen, tt = state.timed; state=newDay(); state.giftSeen = gs; state.timed = tt; save(); render(); } };
   el.querySelector("#edit").onclick=openEditor;
   el.querySelectorAll(".slider").forEach(bind);
+}
+
+/* ---------- timed chore ---------- */
+const TIMER_PRESETS = [1,2,3,5,10,15,20,30];
+const RING_C = 2 * Math.PI * 90;
+let tmr = Object.assign({ name: "", icon: "⏱️", mins: 5, stars: 5, decrease: false, minStars: 1, voice: true, phase: "setup" }, get(TIMER_KEY) || {});
+const saveTimer = () => put(TIMER_KEY, tmr);
+let tLastLeft = null, awardMode = "quick", awardAmts = {};
+const tLeftMs = () => tmr.phase === "running" ? Math.max(0, (tmr.endAt || 0) - Date.now()) : tmr.phase === "paused" ? (tmr.leftMs || 0) : 0;
+const fmtClock = s => Math.floor(s/60) + ":" + String(s % 60).padStart(2,"0");
+const tMin = () => clamp(+tmr.minStars || 0, 0, +tmr.stars || 0);
+function worthAt(leftSec){
+  const max = +tmr.stars || 0;
+  if(!tmr.decrease || !tmr.total) return max;
+  const lo = tMin();
+  return Math.ceil(lo + (max - lo) * leftSec / tmr.total);
+}
+const worthText = left => tmr.decrease ? `Worth ${worthAt(left)} ⭐ now` : `Worth ${+tmr.stars || 0} ⭐`;
+function voiceAt(s){
+  if(s >= 1 && s <= 10) return String(s);
+  if(s === 30) return "30 seconds remaining";
+  if(s >= 60 && s % 60 === 0){ const m = s / 60; return m === 1 ? "1 minute remaining" : m + " minutes remaining"; }
+  return "";
+}
+function startTimer(){
+  tmr.mins = clamp(Math.round(+tmr.mins || 1), 1, 120);
+  tmr.total = tmr.mins * 60;
+  tmr.endAt = Date.now() + tmr.total * 1000;
+  tmr.phase = "running"; tLastLeft = tmr.total; saveTimer();
+  unlockAudio(); tone([523,784], .1);
+  if(tmr.voice) speak(`${tmr.name ? tmr.name + ". " : ""}${tmr.mins} minute${tmr.mins === 1 ? "" : "s"}. Ready, set, go!`);
+  renderTimer();
+}
+function pauseTimer(){ tmr.leftMs = tLeftMs(); tmr.phase = "paused"; saveTimer(); if(tmr.voice) speak("Paused"); renderTimer(); }
+function resumeTimer(){
+  tmr.endAt = Date.now() + (tmr.leftMs || 0); tmr.phase = "running";
+  tLastLeft = Math.ceil((tmr.leftMs || 0) / 1000); saveTimer();
+  if(tmr.voice) speak("Go!"); renderTimer();
+}
+function stopTimer(){
+  if(!confirm("Stop the timer? No stars will be given.")) return;
+  tmr.phase = "setup"; saveTimer();
+  try{ speechSynthesis.cancel(); }catch(e){}
+  renderTimer();
+}
+function finishTimer(timeUp){
+  const left = Math.ceil(tLeftMs() / 1000);
+  tmr.earned = timeUp ? (tmr.decrease ? tMin() : (+tmr.stars || 0)) : worthAt(left);
+  tmr.finishLeft = timeUp ? 0 : left; tmr.timeUp = !!timeUp; tmr.phase = "award"; saveTimer();
+  unlockAudio();
+  if(timeUp){ tone([880,660,440], .18); if(tmr.voice) speak("Zero! Time's up!"); }
+  else { tone([523,659,784,1047], .1); if(tmr.voice) speak("Finished! Well done!"); burst(innerWidth/2, innerHeight*.4, 60); }
+  awardMode = "quick"; awardAmts = {};
+  renderTimer(); openAward();
+}
+function updateClock(ms){
+  const left = Math.ceil(ms / 1000);
+  const c = document.getElementById("tclock"); if(c) c.textContent = fmtClock(left);
+  const r = document.getElementById("tring"); if(r) r.style.strokeDashoffset = (RING_C * (1 - ms / (tmr.total * 1000))).toFixed(1);
+  const w = document.getElementById("tworth"); if(w) w.textContent = worthText(left);
+  const box = document.getElementById("tbox"); if(box) box.classList.toggle("hurry", left <= 10);
+  const nb = document.querySelector('.nav [data-go="1"]'); if(nb) nb.textContent = "⏱️ " + fmtClock(left);
+}
+function tickTimer(){
+  if(tmr.phase !== "running") return;
+  const ms = tLeftMs(), left = Math.ceil(ms / 1000);
+  if(tLastLeft == null || left > tLastLeft) tLastLeft = left;
+  if(left < tLastLeft){
+    let ev = "";
+    for(let s = left; s < tLastLeft && s <= left + 2; s++){ if(voiceAt(s)){ ev = voiceAt(s); break; } }
+    tLastLeft = left;
+    if(ev && left > 0 && tmr.voice) speak(ev, ev.length < 3 ? 1.1 : .95);
+  }
+  if(ms <= 0){ finishTimer(true); return; }
+  updateClock(ms);
+}
+
+function renderTimer(){
+  const el = document.getElementById("timerPage"); if(!el) return;
+  const ae = document.activeElement;
+  if(ae && ae.tagName === "INPUT" && el.contains(ae)) return;
+  const nb = document.querySelector('.nav [data-go="1"]');
+  const done = state.timed || [];
+  const kidOf = id => cfg.kids.find(k => k.id === id);
+  const list = done.length ? `<h2>Today's timed chores</h2>${done.slice().reverse().map(t => { const k = kidOf(t.kidId);
+    return `<div class="gi"><span style="font-size:26px">${k ? esc(k.emoji) : "⭐"}</span><div class="txt">+${+t.stars||0} ⭐ to ${k ? esc(k.name) : "?"}<div class="small">${esc(t.cat || CAT_TIMED)} · ${new Date(t.ts).toLocaleTimeString("en-NZ", { hour: "numeric", minute: "2-digit" })}</div></div><button data-tact="undo" data-id="${esc(t.id)}">✕</button></div>`; }).join("")}` : "";
+  let html;
+  if(tmr.phase === "running" || tmr.phase === "paused"){
+    const ms = tLeftMs(), left = Math.ceil(ms / 1000), paused = tmr.phase === "paused";
+    html = `<div class="tbox ${left <= 10 ? "hurry" : ""}" id="tbox">
+      <div class="tname">${esc(tmr.icon)} ${esc(tmr.name || "Timed chore")}</div>
+      <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" class="rbg"/><circle id="tring" cx="100" cy="100" r="90" class="rfg" style="stroke-dasharray:${RING_C.toFixed(1)};stroke-dashoffset:${(RING_C * (1 - ms / (tmr.total * 1000))).toFixed(1)}"/></svg>
+        <div class="tclock" id="tclock">${fmtClock(left)}</div></div>
+      <div class="tworth" id="tworth">${worthText(left)}</div>
+      ${paused ? `<div class="small" style="margin-top:6px">⏸ Paused</div>` : ""}
+      <button class="tdone" data-tact="done">✅ Done!</button>
+      <div class="tbtns"><button data-tact="${paused ? "resume" : "pause"}">${paused ? "▶ Resume" : "⏸ Pause"}</button><button data-tact="stop">✕ Stop</button></div>
+    </div>`;
+    if(nb) nb.textContent = "⏱️ " + fmtClock(left);
+  } else if(tmr.phase === "award"){
+    html = `<div class="tbox"><div class="tname">${esc(tmr.icon)} ${esc(tmr.name || "Timed chore")}</div>
+      <div class="qsent"><div class="big">${tmr.timeUp ? "⏰" : "🏁"}</div><h2>${+tmr.earned || 0} ⭐ earned</h2></div>
+      <button class="tdone" data-tact="award">🎁 Share out the stars</button>
+      <div class="small" style="margin-top:8px">A grown-up decides who gets the stars.</div></div>`;
+    if(nb) nb.textContent = "⏱️ Timer";
+  } else {
+    const max = +tmr.stars || 0, lo = tMin();
+    html = `<h2 style="margin-top:8px">⏱️ Timed chore</h2>
+      <div class="hint">Set a timer for any job. Tap ✅ Done as soon as it's finished.</div>
+      <div class="tcard">
+        <div class="row"><button class="emo" data-tact="icon">${esc(tmr.icon) || "⏱️"}</button><input type="text" class="tinput" id="tnamein" placeholder="What's the job? (optional)" value="${esc(tmr.name)}"></div>
+        <div class="tlbl">How long?</div>
+        <div class="tpre">${TIMER_PRESETS.map(m => `<button class="${+tmr.mins === m ? "on" : ""}" data-tact="mins" data-v="${m}">${m} min</button>`).join("")}</div>
+        <div class="row tcenter"><div class="step"><button data-tact="minsdec">−</button><span>${+tmr.mins || 1}</span><button data-tact="minsinc">+</button></div><span class="of">minutes</span></div>
+        <div class="tlbl">Stars to earn</div>
+        <div class="row tcenter"><div class="step"><button data-tact="stdec">−</button><span>${max}</span><button data-tact="stinc">+</button></div><span class="of">⭐</span></div>
+        <div class="row" style="margin-top:12px"><button class="sch ${tmr.decrease ? "on" : ""}" data-tact="decrease">${tmr.decrease ? "✓ " : ""}📉 Stars go down as time runs out</button></div>
+        ${tmr.decrease ? `<div class="row tcenter"><span class="of">Lowest</span><div class="step"><button data-tact="lodec">−</button><span>${lo}</span><button data-tact="loinc">+</button></div><span class="of">⭐ when time's up</span></div>
+          <div class="hint">Starts at ${max} ⭐ and drops to ${lo} ⭐ by the end. The quicker it's done, the more stars!</div>`
+          : `<div class="hint">Earns ${max} ⭐.</div>`}
+        <div class="row"><button class="sch ${tmr.voice ? "on" : ""}" data-tact="voice">${tmr.voice ? "✓ " : ""}🗣️ Voice countdown</button></div>
+      </div>
+      <button class="tstart" data-tact="start">▶ Start timer</button>`;
+    if(nb) nb.textContent = "⏱️ Timer";
+  }
+  el.innerHTML = html + list;
+}
+
+function bindTimer(){
+  const el = document.getElementById("timerPage");
+  el.addEventListener("input", e => { if(e.target.id === "tnamein"){ tmr.name = e.target.value; saveTimer(); } });
+  el.addEventListener("click", e => {
+    const b = e.target.closest("[data-tact]"); if(!b) return;
+    const ae = document.activeElement; if(ae && ae.blur && ae.tagName === "INPUT") ae.blur();
+    const a = b.dataset.tact;
+    unlockAudio();
+    if(a === "start"){ startTimer(); return; }
+    if(a === "pause"){ pauseTimer(); return; }
+    if(a === "resume"){ resumeTimer(); return; }
+    if(a === "stop"){ stopTimer(); return; }
+    if(a === "done"){ finishTimer(false); return; }
+    if(a === "award"){ openAward(); return; }
+    if(a === "icon"){ openPicker(v => { tmr.icon = v; saveTimer(); renderTimer(); }); return; }
+    if(a === "undo"){
+      if(!confirm("Remove these stars?")) return;
+      state.timed = (state.timed || []).filter(t => t.id !== b.dataset.id); save(); render(); return;
+    }
+    if(a === "mins") tmr.mins = +b.dataset.v;
+    if(a === "minsdec") tmr.mins = clamp((+tmr.mins || 1) - 1, 1, 120);
+    if(a === "minsinc") tmr.mins = clamp((+tmr.mins || 1) + 1, 1, 120);
+    if(a === "stdec") tmr.stars = clamp((+tmr.stars || 0) - 1, 1, 50);
+    if(a === "stinc") tmr.stars = clamp((+tmr.stars || 0) + 1, 1, 50);
+    if(a === "lodec") tmr.minStars = clamp(tMin() - 1, 0, +tmr.stars || 0);
+    if(a === "loinc") tmr.minStars = clamp(tMin() + 1, 0, +tmr.stars || 0);
+    if(a === "decrease") tmr.decrease = !tmr.decrease;
+    if(a === "voice") tmr.voice = !tmr.voice;
+    tmr.minStars = tMin();
+    saveTimer(); renderTimer();
+  });
+}
+
+/* grown-up chooses who gets the timed chore stars */
+function openAward(){
+  const old = document.getElementById("award"); if(old) old.remove();
+  if(tmr.phase !== "award") return;
+  const n = +tmr.earned || 0, kids = cfg.kids;
+  kids.forEach(k => { if(awardAmts[k.id] == null) awardAmts[k.id] = n; });
+  const head = tmr.timeUp ? "⏰ Time's up!" : `🏁 Done with ${fmtClock(tmr.finishLeft || 0)} to spare!`;
+  let body;
+  if(awardMode === "custom"){
+    body = `<h4>Stars for each kid</h4>
+      ${kids.map(k => `<div class="arow"><span>${esc(k.emoji)} ${esc(k.name)}</span><div class="step"><button data-aw="dec" data-k="${esc(k.id)}">−</button><span>${awardAmts[k.id]}</span><button data-aw="inc" data-k="${esc(k.id)}">+</button></div></div>`).join("")}
+      <div class="small">Set 0 for anyone who wasn't there.</div>
+      <button class="sclose" data-aw="givecustom">Give stars</button>
+      <button class="qback" data-aw="quick">← Back</button>`;
+  } else {
+    body = `<h4>Who gets the stars?</h4>
+      <div class="aopts">
+        ${kids.length > 1 ? `<button class="aopt main" data-aw="all">👨‍👩‍👧 Everyone gets ${n} ⭐ each</button>` : ""}
+        ${kids.map(k => `<button class="aopt" data-aw="one" data-k="${esc(k.id)}">${esc(k.emoji)} ${kids.length > 1 ? "Only " : ""}${esc(k.name)}: ${n} ⭐</button>`).join("")}
+        ${kids.length > 1 ? `<button class="aopt" data-aw="custom">✏️ Different amounts for each kid</button>` : ""}
+      </div>
+      <button class="qback" data-aw="none">No stars this time</button>`;
+  }
+  const ov = document.createElement("div"); ov.className = "stats"; ov.id = "award";
+  ov.innerHTML = `<div class="sbox">
+    <h3>${head}</h3>
+    <div class="aearn">${esc(tmr.icon)} ${esc(tmr.name || "Timed chore")} earned <b>${n} ⭐</b>${tmr.decrease && !tmr.timeUp ? ` <span class="small">(out of ${+tmr.stars || 0})</span>` : ""}</div>
+    ${body}
+  </div>`;
+  ov.addEventListener("click", e => {
+    if(e.target === ov){ ov.remove(); return; }
+    const b = e.target.closest("[data-aw]"); if(!b) return;
+    const a = b.dataset.aw, id = b.dataset.k, map = {};
+    if(a === "all"){ kids.forEach(k => map[k.id] = n); giveTimed(map); return; }
+    if(a === "one"){ map[id] = n; giveTimed(map); return; }
+    if(a === "custom"){ awardMode = "custom"; openAward(); return; }
+    if(a === "quick"){ awardMode = "quick"; openAward(); return; }
+    if(a === "dec" || a === "inc"){ awardAmts[id] = clamp((+awardAmts[id] || 0) + (a === "inc" ? 1 : -1), 0, 99); openAward(); return; }
+    if(a === "givecustom"){ giveTimed(awardAmts); return; }
+    if(a === "none"){ if(confirm("Finish without giving any stars?")) giveTimed({}); return; }
+  });
+  document.body.appendChild(ov);
+}
+
+function giveTimed(map){
+  if(state.date !== today()) state = newDay();
+  const cat = tmr.name ? `${tmr.icon || "⏱️"} ${tmr.name}` : CAT_TIMED;
+  const got = [];
+  cfg.kids.forEach(k => {
+    const n = +map[k.id] || 0;
+    if(n > 0){ state.timed.push({ id: uid(), kidId: k.id, stars: n, cat, ts: Date.now() }); got.push({ icon: k.emoji, name: `${k.name} +${n} ⭐` }); }
+  });
+  save();
+  tmr.phase = "setup"; saveTimer();
+  const ov = document.getElementById("award"); if(ov) ov.remove();
+  render();
+  if(got.length) celebrate(got, "⏱️ Stars earned!");
 }
 
 /* the jar picture */
@@ -1022,7 +1274,7 @@ function renderJar(){
   const target = list.find(s => s.id === selJar) || list.find(s => allocOf(k, s) < sNeed(s)) || list[list.length - 1];
   const together = isTogether(target), open = rewardOpen(target, k);
   const { need, segs, cap } = jarParts(target, k);
-  const showing = pageIdx === 1;
+  const showing = pageIdx === 2;
   const newCount = segs.reduce((a,s) => a + s.count - s.from, 0);
   const animate = showing && newCount > 0;
   const mineCount = Math.min(allocOf(k, target), need), mineFull = mineCount >= need;
@@ -1132,7 +1384,7 @@ function setPage(i){
   if(i === pageIdx) return;
   pageIdx = i;
   document.querySelectorAll(".nav [data-go]").forEach(b => b.classList.toggle("on", +b.dataset.go === i));
-  if(i === 1) renderJar();
+  if(i === 2) renderJar();
 }
 function goTo(i){ pager.scrollTo({ left: i * pager.clientWidth, behavior: "smooth" }); }
 pager.addEventListener("scroll", () => { setPage(Math.round(pager.scrollLeft / pager.clientWidth)); }, { passive: true });
@@ -1272,13 +1524,14 @@ function renderEditor(){
     <div class="edhead"><button data-act="cancel">Cancel</button><b>Settings</b><button class="primary" data-act="save">Save</button></div>
     <div class="edbody"><div class="edinner">
       <h3>👧👦 Kids</h3>
-      <div class="hint">Emoji · name · button colour · page colour. Star colours are picked by each kid on the 🫙 Star jars page.</div>
+      <div class="hint">Emoji · name · button colour · page colour · read-aloud. Star colours are picked by each kid on the 🫙 Star jars page.</div>
       ${draft.kids.map((k,i)=>`<div class="card">
         <div class="row">${emo(`kids.${i}.emoji`,k.emoji)}${inp(`kids.${i}.name`,k.name)}<input type="color" data-p="kids.${i}.color" value="${esc(k.color)}">${draft.kids.length>1?del(`kids.${i}`):""}</div>
         <div class="row"><label>Page colour</label><div class="pastels">
           ${PASTELS.map(p=>`<button class="pc ${(k.bg||"").toLowerCase()===p?"on":""}" style="background:${p}" data-act="bg" data-i="${i}" data-v="${p}" aria-label="${p}"></button>`).join("")}
           <input type="color" data-p="kids.${i}.bg" value="${esc(k.bg||"#fff8ef")}" title="Custom colour">
         </div></div>
+        <div class="row"><label>Read aloud</label><button class="sch ${k.say?"on":""}" data-act="kidsay" data-i="${i}">${k.say?"✓ ":""}🔊 Read-aloud button next to each task</button></div>
       </div>`).join("")}
       <button class="add" data-act="addkid">+ Add a kid</button>
 
@@ -1365,7 +1618,6 @@ function renderEditor(){
       <div class="row"><label>Slider size</label><div class="seg">
         ${[["normal","Normal"],["big","Big"],["huge","Huge"]].map(([v,l])=>`<button data-act="slidersize" data-v="${v}" class="${draft.sliderSize===v?"on":""}">${l}</button>`).join("")}
       </div></div>
-      <div class="row"><button class="sch ${draft.sayButtons?"on":""}" data-act="saybtns">${draft.sayButtons?"✓ ":""}🔊 Read-aloud button next to each task</button></div>
       <div class="row"><button class="sch ${draft.fullscreen?"on":""}" data-act="fullscreen">${draft.fullscreen?"✓ ":""}Go full screen when tapped (hides the address bar)</button></div>
       <div class="hint">To leave full screen, swipe in from the top or bottom edge and use the back button.</div>
 
@@ -1454,7 +1706,7 @@ function bindEditor(ed){
       else publishKids();
       render(); return;
     }
-    if(a==="pick"){ openPicker(p); return; }
+    if(a==="pick"){ openPicker(v => { setPath(draft, p, v); renderEditor(); }); return; }
     if(a==="backup"){ try{ makeBackup(); setTimeout(renderEditor, 300); }catch(err){ alert("Couldn't make the backup on this device."); } return; }
     if(a==="restore"){ const f = document.getElementById("restorefile"); if(f) f.click(); return; }
     if(a==="dlicon"){ try{ downloadIcon(b.dataset.kind); }catch(err){ alert("Couldn't make the icon on this device. Try on a computer."); } return; }
@@ -1473,8 +1725,8 @@ function bindEditor(ed){
       const r = draft.routines[+b.dataset.ri], t = r.tasks[+b.dataset.ti];
       t.forKids = toggleWho(t.forKids, r.forKids || allIds, b.dataset.k);
     }
+    if(a==="kidsay"){ const k = draft.kids[+b.dataset.i]; k.say = !k.say; }
     if(a==="fullscreen") draft.fullscreen = !draft.fullscreen;
-    if(a==="saybtns") draft.sayButtons = !draft.sayButtons;
     if(a==="timeonly") draft.timeOnly = !draft.timeOnly;
     if(a==="slidersize") draft.sliderSize = b.dataset.v;
     if(a==="resetday") draft.starRewards[+b.dataset.si].resetDay = +b.dataset.d;
@@ -1500,7 +1752,7 @@ function bindEditor(ed){
       if(j >= 0 && j < R.length){ const tmp = R[i]; R[i] = R[j]; R[j] = tmp; }
     }
     if(a==="del") removeAt(draft, p);
-    if(a==="addkid") draft.kids.push({ id:uid(), name:"New kid", emoji:"🐯", color:"#2bb673", starColor:"#9b5de5", bg:"#d9f5ea" });
+    if(a==="addkid") draft.kids.push({ id:uid(), name:"New kid", emoji:"🐯", color:"#2bb673", starColor:"#9b5de5", bg:"#d9f5ea", say:true });
     if(a==="addroutine") draft.routines.push({ id:uid(), name:"New routine", icon:"⭐", from:"", to:"", days:[...ALL_DAYS], schoolOnly:false, forKids:null, rewardOn:true,
       reward:{ icon:"🎁", name:"Reward" }, need:1, tasks:[{ id:uid(), icon:"⭐", name:"New task", stars:1, forKids:null }] });
     if(a==="addtask"){
@@ -1518,14 +1770,15 @@ function bindEditor(ed){
   });
 }
 
-function openPicker(path){
+/* emoji picker: calls onChoose(emoji) when one is picked */
+function openPicker(onChoose){
   const pk = document.createElement("div"); pk.className = "picker";
   pk.innerHTML = `<div class="pbox">
     <div class="phead"><input type="text" placeholder="Or type / paste your own emoji"><button data-use>Use</button><button data-close>✕</button></div>
     <div class="pbody">${Object.entries(EMOJI).map(([cat, list])=>`<h4>${cat}</h4><div class="pgrid">${
       list.split(" ").filter(Boolean).map(em=>`<button data-emo="${em}">${em}</button>`).join("")}</div>`).join("")}</div>
   </div>`;
-  const choose = v => { if(v){ setPath(draft, path, v); } pk.remove(); renderEditor(); };
+  const choose = v => { pk.remove(); if(v) onChoose(v); };
   pk.addEventListener("click", e=>{
     if(e.target === pk || e.target.closest("[data-close]")){ pk.remove(); return; }
     const b = e.target.closest("[data-emo]"); if(b){ choose(b.dataset.emo); return; }
@@ -1828,6 +2081,7 @@ function loop(){
 if(REMOTE){
   initRemote();
 } else {
+  bindTimer();
   document.addEventListener("visibilitychange", ()=>{
     if(!document.hidden && !document.getElementById("ed")){ tab = autoTab(); lastAuto = tab; render(); }
   });
@@ -1838,8 +2092,10 @@ if(REMOTE){
     if(a !== lastAuto){ lastAuto = a; tab = a; render(); }
     else if(tab >= 0 && !visibleNow(cfg.routines[tab])) render();
   }, 30000);
+  setInterval(tickTimer, 250);
   render();
   connect();
+  if(tmr.phase === "award") setTimeout(openAward, 600);
 }
 </script>
 </body>
