@@ -49,6 +49,10 @@ body{margin:0;overflow:hidden;font-family:ui-rounded,"SF Pro Rounded","Nunito","
 .reward.open .big{filter:none;opacity:1;animation:wiggle 1.4s ease-in-out infinite}
 .bar{height:12px;background:#f1e7da;border-radius:99px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--kc);border-radius:99px;transition:width .4s}
+.taskrow{display:flex;align-items:center;gap:8px}
+.taskrow .slider{flex:1;min-width:0}
+.say{flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;background:#fff;font-size:24px;box-shadow:0 3px 0 rgba(0,0,0,.08);padding:0;transition:transform .1s}
+.say:active{transform:scale(.9)}
 .slider{position:relative;height:var(--sh);border-radius:99px;background:#fff;box-shadow:inset 0 0 0 3px #eee2d2;margin:12px 0;overflow:hidden}
 .slider .fill{position:absolute;top:0;bottom:0;left:0;width:var(--sh);background:var(--kc);opacity:.25;border-radius:99px}
 .slider .label{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--sf);font-weight:800;padding:0 calc(var(--sh) + 4px);text-align:center;pointer-events:none;line-height:1.15}
@@ -177,6 +181,11 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .days{display:flex;gap:4px;flex-wrap:wrap;flex:1}
 .days button{min-width:42px;height:40px;border:2px solid #eee2d2;background:#fff;border-radius:10px;font:inherit;font-weight:800;font-size:14px;color:var(--muted);padding:0 4px}
 .days button.on{background:var(--done);border-color:var(--done);color:#fff}
+.kchips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.kchip{border:2px solid #eee2d2;background:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-weight:800;font-size:14px;color:var(--muted)}
+.kchip.on{background:var(--c,#2bb673);border-color:var(--c,#2bb673);color:#fff}
+.taskwho{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:-2px 0 12px 60px}
+.taskwho .kchip{padding:3px 10px;font-size:13px}
 .presets{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px 80px}
 .presets button{border:none;background:#f1e7da;border-radius:99px;font:inherit;font-weight:800;font-size:13px;padding:7px 12px;color:var(--ink)}
 .sch{flex:1;border:2px solid #eee2d2;background:#fff;border-radius:12px;padding:9px 12px;font:inherit;font-weight:800;font-size:15px;color:var(--muted);text-align:left}
@@ -191,6 +200,7 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .del{border:none;background:#ffe3e3;color:#d33;font-size:17px;width:40px;height:44px;border-radius:12px;flex:0 0 40px}
 .add{border:2px dashed #d9cbb8;background:none;font:inherit;font-weight:800;color:var(--muted);padding:11px;border-radius:12px;width:100%;margin-top:4px}
 .add.big{margin-top:24px;padding:16px;font-size:17px;color:var(--ink);border-color:var(--done)}
+.add.solid{border-style:solid;border-color:var(--done);color:var(--ink);background:#fff}
 .card{background:#fff;border-radius:16px;padding:6px 10px;margin:8px 0}
 .link{display:block;margin:36px auto 0;background:none;border:none;color:#d33;font:inherit;font-weight:700;text-decoration:underline}
 .link.soft{color:var(--ink);margin-top:14px}
@@ -354,6 +364,20 @@ function fmtTime(s){
 }
 const SLIDER_SIZES = { normal: { h: 68, f: 20 }, big: { h: 88, f: 23 }, huge: { h: 112, f: 27 } };
 
+/* ---------- read aloud (uses the device's built-in voice) ---------- */
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)){ return; }
+    const u = new SpeechSynthesisUtterance(text);
+    const vs = speechSynthesis.getVoices() || [];
+    const v = vs.find(x => /en[-_]NZ/i.test(x.lang)) || vs.find(x => /en[-_](AU|GB)/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang));
+    if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-NZ";
+    u.rate = .9; u.pitch = 1.05;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+try{ if("speechSynthesis" in window) speechSynthesis.getVoices(); }catch(e){}
+
 /* ---------- NZ school terms (Ministry of Education) ----------
    Term 1 start and Term 4 end vary by school: these use the latest allowed dates. */
 const NZ_TERMS = [
@@ -457,18 +481,18 @@ const EMOJI = {
 
 /* ---------- starting example setup ---------- */
 function makeDefaults(){
-  const T = list => list.map(([icon,name,stars]) => ({ id: uid(), icon, name, stars: stars == null ? 1 : stars }));
+  const T = list => list.map(([icon,name,stars]) => ({ id: uid(), icon, name, stars: stars == null ? 1 : stars, forKids: null }));
   return {
     kids: [
       { id: uid(), name: "Kid 1", emoji: "🦊", color: "#ff8a3d", starColor: "#ff5fa2", bg: "#ffe8d6" },
       { id: uid(), name: "Kid 2", emoji: "🐼", color: "#4c8dff", starColor: "#ffc300", bg: "#dcefff" }
     ],
     routines: [
-      { id: uid(), name: "Morning", icon: "🌅", from: "06:00", to: "08:30", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "📺", name: "TV time" }, need: 5,
+      { id: uid(), name: "Morning", icon: "🌅", from: "06:00", to: "08:30", days: [...ALL_DAYS], schoolOnly: false, forKids: null, rewardOn: true, reward: { icon: "📺", name: "TV time" }, need: 5,
         tasks: T([["👕","Get dressed"],["🥣","Eat breakfast"],["🪥","Brush teeth"],["👟","Shoes on"],["🎒","Pack bag"]]) },
-      { id: uid(), name: "Afternoon", icon: "☀️", from: "15:00", to: "17:00", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "🧸", name: "Free play" }, need: 4,
+      { id: uid(), name: "Afternoon", icon: "☀️", from: "15:00", to: "17:00", days: [...ALL_DAYS], schoolOnly: false, forKids: null, rewardOn: true, reward: { icon: "🧸", name: "Free play" }, need: 4,
         tasks: T([["🎒","Bag away"],["🍱","Lunchbox on bench"],["🧼","Wash hands"],["📚","Reading",2]]) },
-      { id: uid(), name: "Evening", icon: "🌙", from: "17:00", to: "20:00", days: [...ALL_DAYS], schoolOnly: false, rewardOn: true, reward: { icon: "📖", name: "Extra story" }, need: 5,
+      { id: uid(), name: "Evening", icon: "🌙", from: "17:00", to: "20:00", days: [...ALL_DAYS], schoolOnly: false, forKids: null, rewardOn: true, reward: { icon: "📖", name: "Extra story" }, need: 5,
         tasks: T([["🍽️","Plate to kitchen"],["🛁","Bath / shower"],["🧸","Tidy toys",2],["🪥","Brush teeth"],["🛏️","Into bed"]]) }
     ],
     chores: [
@@ -487,7 +511,8 @@ function makeDefaults(){
     closed: clone(NZ_CLOSED),
     fullscreen: true,
     timeOnly: true,
-    sliderSize: "big"
+    sliderSize: "big",
+    sayButtons: true
   };
 }
 
@@ -499,6 +524,7 @@ function normalize(c){
     if(!k.starColor) k.starColor = fallback[i % fallback.length];
     if(!k.bg) k.bg = tint(k.color);
   });
+  const ids = c.kids.map(k => k.id);
   c.routines = c.routines && c.routines.length ? c.routines : makeDefaults().routines;
   const oldTimes = ["05:00","12:00","17:00"];
   c.routines.forEach((r,i) => {
@@ -508,8 +534,22 @@ function normalize(c){
     r.schoolOnly = !!r.schoolOnly;
     if(r.rewardOn === undefined) r.rewardOn = true;
     r.reward = r.reward || { icon: "🎁", name: "Reward" };
+    /* which kids this routine is for (null = all kids) */
+    if(Array.isArray(r.forKids)){
+      r.forKids = r.forKids.filter(id => ids.includes(id));
+      if(r.forKids.length === ids.length) r.forKids = null;
+    } else r.forKids = null;
+    const rk = r.forKids || ids;
     r.tasks = r.tasks || [];
-    r.tasks.forEach(t => { if(!t.id) t.id = uid(); if(t.stars == null) t.stars = 1; });
+    r.tasks.forEach(t => {
+      if(!t.id) t.id = uid();
+      if(t.stars == null) t.stars = 1;
+      /* which of the routine's kids see this step (null = everyone in the routine) */
+      if(Array.isArray(t.forKids)){
+        t.forKids = t.forKids.filter(id => rk.includes(id));
+        if(t.forKids.length === rk.length) t.forKids = null;
+      } else t.forKids = null;
+    });
     if(r.need == null) r.need = r.tasks.length;
   });
   if(c.routines.some(r => r.to === undefined)){
@@ -540,13 +580,14 @@ function normalize(c){
   c.closed.sort((a,b) => (a.date||"").localeCompare(b.date||""));
   if(c.fullscreen === undefined) c.fullscreen = true;
   if(c.timeOnly === undefined) c.timeOnly = true;
+  if(c.sayButtons === undefined) c.sayButtons = true;
   if(!SLIDER_SIZES[c.sliderSize]) c.sliderSize = "big";
   return c;
 }
 
 /* ---------- storage ---------- */
 const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family",
-      HIST_KEY = "kid-routines-history", JAR_KEY = "kid-routines-jars",
+      HIST_KEY = "kid-routines-history", JAR_KEY = "kid-routines-jars", LASTBK_KEY = "kid-routines-last-backup",
       RKIDS_KEY = "kid-routines-remote-kids", RREASONS_KEY = "kid-routines-remote-reasons", QTIP_KEY = "kid-routines-remote-tip";
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 const newDay = () => ({ date: today(), done: {}, alloc: {}, allocP: {}, giftSeen: {} });
@@ -561,15 +602,44 @@ if(!state.allocP) state.allocP = {};
 if(!state.giftSeen) state.giftSeen = {};
 const save = () => put(DAY_KEY, state);
 let fam = get(FAM_KEY) || { code: "", name: "" };
-/* running star record: { days: { "2026-12-20": { kidId: { total, cats: { reason: stars } } } } } */
 let hist = get(HIST_KEY) || { days: {} };
 if(!hist.days) hist.days = {};
 let lastHistStr = "";
-/* stars kept in jars across days: { alloc: { "kidId:jarId": n }, last: { jarId: "2026-12-20" } } */
 let bank = get(JAR_KEY) || { alloc: {}, last: {} };
 if(!bank.alloc) bank.alloc = {};
 if(!bank.last) bank.last = {};
 const putBank = () => put(JAR_KEY, bank);
+
+/* ---------- backup & restore ---------- */
+function makeBackup(){
+  const data = { app: "kid-routines", version: 1, saved: new Date().toISOString(),
+                 config: cfg, day: state, history: hist, jars: bank, family: fam };
+  const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `routines-backup-${ymd(new Date())}.json`;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  put(LASTBK_KEY, new Date().toISOString());
+}
+function restoreBackup(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    let d = null;
+    try{ d = JSON.parse(fr.result); }catch(e){}
+    if(!d || d.app !== "kid-routines" || !d.config){ alert("That file isn't a backup from this app."); return; }
+    const when = d.saved ? new Date(d.saved).toLocaleString("en-NZ") : "an unknown date";
+    if(!confirm(`Restore the backup from ${when}?\n\nThis replaces everything on this tablet: kids, routines, jars, star records and settings.`)) return;
+    put(CFG_KEY, d.config);
+    if(d.day) put(DAY_KEY, d.day);
+    if(d.history) put(HIST_KEY, d.history);
+    if(d.jars) put(JAR_KEY, d.jars);
+    if(d.family) put(FAM_KEY, d.family);
+    alert("Backup restored. The app will now reload.");
+    location.reload();
+  };
+  fr.readAsText(file);
+}
 
 /* ---------- full screen (hides the browser address bar) ---------- */
 function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -583,6 +653,11 @@ function goFull(){
 document.addEventListener("click", goFull, true);
 document.addEventListener("fullscreenchange", function(){ setTimeout(fitHeight, 200); });
 document.addEventListener("webkitfullscreenchange", function(){ setTimeout(fitHeight, 200); });
+
+/* ---------- who sees what ---------- */
+const routineForKid = (r, k) => !r.forKids || r.forKids.includes(k.id);
+const taskForKid = (t, r, k) => routineForKid(r, k) && (!t.forKids || t.forKids.includes(k.id));
+const tasksFor = (k, r) => r.tasks.filter(t => taskForKid(t, r, k));
 
 /* ---------- which routines show today / right now ---------- */
 function isSchoolDay(d = new Date()){
@@ -602,12 +677,13 @@ function inWindow(r, now = nowMins()){
   const s = a == null ? 0 : a, e = b == null ? 1440 : b;
   return s <= e ? (now >= s && now < e) : (now >= s || now < e);
 }
-const visibleNow = r => activeToday(r) && (!cfg.timeOnly || inWindow(r));
+const forThisKidToday = r => activeToday(r) && routineForKid(r, K());
+const visibleNow = r => forThisKidToday(r) && (!cfg.timeOnly || inWindow(r));
 function autoTab(){
   const now = nowMins();
   let best = -1, bestS = -Infinity;
   cfg.routines.forEach((r,i) => {
-    if(!activeToday(r) || !hasTimes(r) || !inWindow(r, now)) return;
+    if(!forThisKidToday(r) || !hasTimes(r) || !inWindow(r, now)) return;
     let s = tm(r.from); if(s == null) s = 0; if(s > now) s -= 1440;
     if(s > bestS){ best = i; bestS = s; }
   });
@@ -615,7 +691,7 @@ function autoTab(){
   if(!cfg.timeOnly){
     let b2 = -1, s2 = -1, lat = -1, latS = -1;
     cfg.routines.forEach((r,i) => {
-      if(!activeToday(r)) return;
+      if(!forThisKidToday(r)) return;
       const s = tm(r.from); if(s == null) return;
       if(s <= now && s > s2){ b2 = i; s2 = s; }
       if(s > latS){ lat = i; latS = s; }
@@ -628,7 +704,7 @@ function autoTab(){
 function nextRoutine(){
   const now = nowMins(); let best = null, bestS = Infinity;
   cfg.routines.forEach(r => {
-    if(!activeToday(r)) return;
+    if(!forThisKidToday(r)) return;
     const s = tm(r.from); if(s == null || s <= now) return;
     if(s < bestS){ best = r; bestS = s; }
   });
@@ -637,6 +713,7 @@ function nextRoutine(){
 
 let kid = 0, pageIdx = 0, selJar = null, sliding = false;
 const seen = {};
+const K = () => cfg.kids[kid] || cfg.kids[0];
 let tab = autoTab(), lastAuto = tab;
 
 /* ---------- gifts from the star remote ---------- */
@@ -645,18 +722,21 @@ const giftQueue = [];
 const giftStarsOf = k => Object.values(gifts).reduce((a,g) => a + (g.kidId === k.id && g.date === today() ? (+g.stars || 0) : 0), 0);
 
 /* ---------- logic ---------- */
-const K = () => cfg.kids[kid];
 const isDone = (k, id) => !!state.done[k.id + ":" + id];
 const allTasks = () => [...cfg.routines.flatMap(r => r.tasks), ...cfg.chores];
 const findTask = id => allTasks().find(t => t.id === id);
-const needOf = r => r.tasks.length ? clamp(+r.need || r.tasks.length, 1, r.tasks.length) : 0;
+/* how many tasks unlock a routine's reward: for a kid, capped at the number of steps they actually have */
+function needOf(r, k){
+  const n = k ? tasksFor(k, r).length : r.tasks.length;
+  return n ? clamp(+r.need || n, 1, n) : 0;
+}
 const sNeed = s => Math.max(1, +s.need || 1);
 const isTogether = s => s.mode === "together";
 const isDaily = s => (s.keep || "day") === "day";
 const hasReward = r => r.rewardOn !== false;
-const doneIn = (k, r) => r.tasks.filter(t => isDone(k, t.id)).length;
-const allDone = (k, r) => r.tasks.length > 0 && doneIn(k, r) === r.tasks.length;
-const routineOpen = (k, r) => hasReward(r) && r.tasks.length > 0 && doneIn(k, r) >= needOf(r);
+const doneIn = (k, r) => tasksFor(k, r).filter(t => isDone(k, t.id)).length;
+const allDone = (k, r) => { const n = tasksFor(k, r).length; return n > 0 && doneIn(k, r) === n; };
+const routineOpen = (k, r) => hasReward(r) && tasksFor(k, r).length > 0 && doneIn(k, r) >= needOf(r, k);
 const routineTick = (k, r) => hasReward(r) ? routineOpen(k, r) : allDone(k, r);
 const starsOf = k => allTasks().reduce((s,t) => s + (isDone(k, t.id) ? (+t.stars || 0) : 0), 0) + giftStarsOf(k);
 const allocOf = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (bank.alloc[k.id + ":" + s.id] || 0);
@@ -800,20 +880,20 @@ function renderKids(){
   const el = document.getElementById("kids");
   el.innerHTML = cfg.kids.map((x,i)=>`<button class="kid ${i===kid?"on":""}" style="--c:${esc(x.color)}" data-kid="${i}">
     <span class="em">${esc(x.emoji)}</span>${esc(x.name)}<span class="stars">⭐ ${starsOf(x)}</span></button>`).join("");
-  el.querySelectorAll("[data-kid]").forEach(b=>b.onclick=()=>{ kid=+b.dataset.kid; selJar=null; render(); });
+  el.querySelectorAll("[data-kid]").forEach(b=>b.onclick=()=>{ kid=+b.dataset.kid; selJar=null; tab=autoTab(); lastAuto=tab; render(); });
 }
 
 function slider(t){
   const d = isDone(K(), t.id), st = +t.stars || 0;
-  return `<div class="slider ${d?"done":""}" data-key="${t.id}" data-name="${esc(t.name)}">
+  return `<div class="taskrow"><div class="slider ${d?"done":""}" data-key="${t.id}" data-name="${esc(t.name)}">
     <div class="fill"></div>
     <div class="label"><span>${esc(t.icon)} ${esc(t.name)}</span>${st?`<span class="sub">+${st} ⭐</span>`:""}</div>
-    <div class="knob">${d?"✓":"➜"}</div></div>`;
+    <div class="knob">${d?"✓":"➜"}</div></div>${cfg.sayButtons ? `<button class="say" data-say="${esc(t.name)}" aria-label="Read aloud">🔊</button>` : ""}</div>`;
 }
 
 function routineHeader(k, r){
-  const n = doneIn(k, r), total = r.tasks.length;
-  if(!total) return `<div class="empty">No tasks in this routine yet. Add some in ⚙️ Settings.</div>`;
+  const n = doneIn(k, r), total = tasksFor(k, r).length;
+  if(!total) return `<div class="empty">No steps in this routine for ${esc(k.name)} yet. Add some in ⚙️ Settings.</div>`;
   if(!hasReward(r)){
     const all = n === total;
     return `<div class="reward plain ${all?"open":""}">
@@ -823,7 +903,7 @@ function routineHeader(k, r){
         <div class="bar"><i style="width:${Math.min(1,n/total)*100}%"></i></div></div>
     </div>`;
   }
-  const nd = needOf(r), open = routineOpen(k, r);
+  const nd = needOf(r, k), open = routineOpen(k, r);
   return `<div class="reward ${open?"open":""}">
     <div class="big">${open?esc(r.reward.icon):"🔒"}</div>
     <div class="txt">${open?`Unlocked: ${esc(r.reward.name)}!`:`Do ${nd} task${nd===1?"":"s"} to unlock ${esc(r.reward.icon)} ${esc(r.reward.name)}`}
@@ -841,11 +921,11 @@ function renderRoutines(){
   let block;
   if(!r){
     const nx = nextRoutine();
-    block = (cfg.timeOnly && cfg.routines.some(x => activeToday(x)))
+    block = (cfg.timeOnly && cfg.routines.some(x => forThisKidToday(x)))
       ? `<div class="noroutine">🎈 No routine right now<div class="small">Bonus jobs still earn stars.</div>${nx ? `<div class="next">Next up: ${esc(nx.icon)} ${esc(nx.name)} at ${fmtTime(nx.from)}</div>` : ""}</div>`
       : `<div class="noroutine">🎉 No routines today!<div class="small">Bonus jobs still earn stars.</div></div>`;
   } else {
-    block = routineHeader(k, r) + r.tasks.map(slider).join("");
+    block = routineHeader(k, r) + tasksFor(k, r).map(slider).join("");
   }
   const el = document.getElementById("routinesPage");
   el.innerHTML = `
@@ -859,6 +939,7 @@ function renderRoutines(){
     <div class="shelf">${mine.length?mine.map(u=>`<span class="chip">${esc(u.icon)} ${esc(u.name)}${u.together?" 🤝":""}</span>`).join(""):`<span class="empty">Nothing yet. Start sliding!</span>`}</div>
     <div class="foot"><button id="edit">⚙️ Settings</button><button id="reset">Start a fresh day</button>${syncStatus==="on"?`<span class="small">📱 Remote connected</span>`:""}</div>`;
   el.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=+b.dataset.tab; renderRoutines(); });
+  el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
   el.querySelector("#reset").onclick=()=>{ if(confirm("Clear today's ticks and today's jars for everyone? (Stars sent from parents' phones and stars saved in longer-lasting jars stay.)")){ const gs = state.giftSeen; state=newDay(); state.giftSeen = gs; save(); render(); } };
   el.querySelector("#edit").onclick=openEditor;
   el.querySelectorAll(".slider").forEach(bind);
@@ -1160,6 +1241,13 @@ function statusText(){
   return { noconfig: "Firebase not set up yet", nocode: "Not connected (no family code yet)", connecting: "Connecting…",
            on: "✅ Connected", error: "⚠️ Couldn't connect. Check the Firebase setup and internet." }[syncStatus] || "";
 }
+/* toggle a kid in a "who" list (null = everyone in the group) */
+function toggleWho(list, all, id){
+  if(id === "all") return null;
+  let cur = list ? [...list] : [...all];
+  cur = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id];
+  return cur.length === all.length ? null : cur;
+}
 
 function openEditor(){ draft = clone(cfg); famDraftCode = fam.code || ""; renderEditor(); }
 function renderEditor(){
@@ -1171,6 +1259,8 @@ function renderEditor(){
   const termsWarn = (!lastEnd || lastEnd < ymd(new Date()))
     ? `<div class="warn">⚠️ No upcoming school terms. "School days only" routines won't show until you add the next terms.</div>` : "";
   const histDays = Object.keys(hist.days).sort();
+  const lastBk = get(LASTBK_KEY);
+  const multiKid = draft.kids.length > 1;
   let iconsHTML = "";
   try{
     iconsHTML = `<div class="icons">
@@ -1193,16 +1283,23 @@ function renderEditor(){
       <button class="add" data-act="addkid">+ Add a kid</button>
 
       <h4 class="sect">📋 Routines</h4>
-      <div class="hint">Each routine is a tab. The app switches routines automatically as the clock reaches each routine's start time. Use ▲ ▼ to change the tab order. Every task always earns stars; the routine reward is optional.</div>
+      <div class="hint">Each routine is a tab. The app switches routines automatically as the clock reaches each routine's start time. Use ▲ ▼ to change the tab order. Every task always earns stars; the routine reward is optional.${multiKid ? " \"For\" picks which kids get the routine, and \"Who\" under a step lets you hide that step for some kids." : ""}</div>
       <div class="row"><button class="sch ${draft.timeOnly?"on":""}" data-act="timeonly">${draft.timeOnly?"✓ ":""}⏰ Only show each routine during its times</button></div>
       <div class="hint">${draft.timeOnly ? "Outside its times a routine's tab is hidden. Routines set to \"Any time\" always show." : "All of today's routines stay visible as tabs; the app still jumps to the right one when its time starts."}</div>
-      ${draft.routines.map((r,ri)=>`
+      ${draft.routines.map((r,ri)=>{
+        const rkids = draft.kids.filter(k => !r.forKids || r.forKids.includes(k.id));
+        return `
         <div class="rhead"><h3>${esc(r.icon)} ${esc(r.name)}</h3>
           ${ri>0?`<button class="mv" data-act="up" data-i="${ri}">▲</button>`:""}
           ${ri<RL-1?`<button class="mv" data-act="down" data-i="${ri}">▼</button>`:""}
           ${RL>1?del(`routines.${ri}`):""}</div>
         <div class="card">
           <div class="row"><label>Name</label>${emo(`routines.${ri}.icon`,r.icon)}${inp(`routines.${ri}.name`,r.name)}</div>
+          ${multiKid ? `<div class="row"><label>For</label><div class="kchips">
+            <button class="kchip ${!r.forKids?"on":""}" data-act="rkid" data-ri="${ri}" data-k="all">👨‍👩‍👧 All kids</button>
+            ${draft.kids.map(k => `<button class="kchip ${(!r.forKids || r.forKids.includes(k.id))?"on":""}" style="--c:${esc(k.color)}" data-act="rkid" data-ri="${ri}" data-k="${k.id}">${esc(k.emoji)} ${esc(k.name)}</button>`).join("")}
+          </div></div>
+          ${r.forKids && !r.forKids.length ? `<div class="warn">No kids picked, so this routine won't show for anyone.</div>` : ""}` : ""}
           <div class="row"><label>Shows</label><input type="time" data-p="routines.${ri}.from" value="${esc(r.from||"")}"><span class="to">to</span><input type="time" data-p="routines.${ri}.to" value="${esc(r.to||"")}"><button class="mv wide" data-act="anytime" data-ri="${ri}">Any time</button></div>
           ${hasTimes(r) ? "" : `<div class="hint" style="margin-left:80px">Any time: always shown, never switched to automatically.</div>`}
           <div class="row"><label>Days</label><div class="days">${DAYS.map(([d,l])=>`<button data-act="day" data-ri="${ri}" data-d="${d}" class="${r.days.includes(d)?"on":""}">${l}</button>`).join("")}</div></div>
@@ -1216,12 +1313,18 @@ function renderEditor(){
           <div class="row"><label>Reward</label><button class="sch ${r.rewardOn?"on":""}" data-act="rewardon" data-ri="${ri}">${r.rewardOn?"✓ ":""}🎁 Reward for finishing this routine</button></div>
           ${r.rewardOn ? `
             <div class="row"><label>Prize</label>${emo(`routines.${ri}.reward.icon`,r.reward.icon)}${inp(`routines.${ri}.reward.name`,r.reward.name)}</div>
-            <div class="row"><label>Unlocks after</label>${num(`routines.${ri}.need`, needOf(r), r.tasks.length?1:0, r.tasks.length)}<span class="of">of ${r.tasks.length} tasks done</span></div>`
+            <div class="row"><label>Unlocks after</label>${num(`routines.${ri}.need`, needOf(r), r.tasks.length?1:0, r.tasks.length)}<span class="of">of ${r.tasks.length} tasks done</span></div>
+            ${multiKid ? `<div class="hint" style="margin-left:80px">Kids with fewer steps unlock it once all of their steps are done.</div>` : ""}`
           : `<div class="hint" style="margin-left:80px">No routine reward. Tasks still earn ⭐ for the jars.</div>`}
         </div>
         <div class="hint">Tasks · ⭐ each one earns</div>
-        ${r.tasks.map((t,ti)=>`<div class="row">${emo(`routines.${ri}.tasks.${ti}.icon`,t.icon)}${inp(`routines.${ri}.tasks.${ti}.name`,t.name)}<span class="st">⭐</span>${num(`routines.${ri}.tasks.${ti}.stars`,+t.stars||0,0,20)}${del(`routines.${ri}.tasks.${ti}`)}</div>`).join("")}
-        <button class="add" data-act="addtask" data-ri="${ri}">+ Add a task</button>`).join("")}
+        ${r.tasks.map((t,ti)=>`<div class="row">${emo(`routines.${ri}.tasks.${ti}.icon`,t.icon)}${inp(`routines.${ri}.tasks.${ti}.name`,t.name)}<span class="st">⭐</span>${num(`routines.${ri}.tasks.${ti}.stars`,+t.stars||0,0,20)}${del(`routines.${ri}.tasks.${ti}`)}</div>
+          ${rkids.length > 1 ? `<div class="taskwho"><span class="small">Who:</span>
+            <button class="kchip ${!t.forKids?"on":""}" data-act="tkid" data-ri="${ri}" data-ti="${ti}" data-k="all">Everyone</button>
+            ${rkids.map(k => `<button class="kchip ${(!t.forKids || t.forKids.includes(k.id))?"on":""}" style="--c:${esc(k.color)}" data-act="tkid" data-ri="${ri}" data-ti="${ti}" data-k="${k.id}" title="${esc(k.name)}">${esc(k.emoji)}</button>`).join("")}
+            ${t.forKids && !t.forKids.length ? `<span class="small">⚠️ nobody</span>` : ""}
+          </div>` : ""}`).join("")}
+        <button class="add" data-act="addtask" data-ri="${ri}">+ Add a task</button>`; }).join("")}
       <button class="add big" data-act="addroutine">＋ Add a routine</button>
 
       <h4 class="sect">💪 Bonus jobs</h4>
@@ -1262,6 +1365,7 @@ function renderEditor(){
       <div class="row"><label>Slider size</label><div class="seg">
         ${[["normal","Normal"],["big","Big"],["huge","Huge"]].map(([v,l])=>`<button data-act="slidersize" data-v="${v}" class="${draft.sliderSize===v?"on":""}">${l}</button>`).join("")}
       </div></div>
+      <div class="row"><button class="sch ${draft.sayButtons?"on":""}" data-act="saybtns">${draft.sayButtons?"✓ ":""}🔊 Read-aloud button next to each task</button></div>
       <div class="row"><button class="sch ${draft.fullscreen?"on":""}" data-act="fullscreen">${draft.fullscreen?"✓ ":""}Go full screen when tapped (hides the address bar)</button></div>
       <div class="hint">To leave full screen, swipe in from the top or bottom edge and use the back button.</div>
 
@@ -1287,6 +1391,13 @@ function renderEditor(){
       <h4 class="sect">📊 Star records</h4>
       <div class="hint">Each kid's running star totals are kept on this tablet${histDays.length ? `, starting ${new Date(histDays[0] + "T00:00").toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric" })}` : ""}. Open them from the 📊 button at the bottom of each kid's Star jars page.</div>
       <button class="link red" data-act="clearhist">Clear all star records</button>
+
+      <h4 class="sect">💾 Backup &amp; restore</h4>
+      <div class="hint">Saves everything on this tablet (kids, routines, jars, star records, settings and the family code) to one file. Keep it somewhere safe and private, like your email or Google Drive. Save your changes above first, then back up.</div>
+      <div class="hint">Last backup: <b>${lastBk ? new Date(lastBk).toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric" }) : "never"}</b></div>
+      <button class="add solid" data-act="backup">💾 Download backup</button>
+      <button class="add" data-act="restore">📂 Restore from a backup file</button>
+      <input type="file" id="restorefile" accept=".json,application/json" style="display:none">
 
       <button class="link" data-act="defaults">Reset everything to the example setup</button>
     </div></div>`;
@@ -1324,6 +1435,9 @@ function bindEditor(ed){
       setPath(draft, p, clamp(v, +el.dataset.min, +el.dataset.max));
     } else setPath(draft, p, el.value);
   });
+  ed.addEventListener("change", e=>{
+    if(e.target.id === "restorefile" && e.target.files && e.target.files[0]){ restoreBackup(e.target.files[0]); e.target.value = ""; }
+  });
   ed.addEventListener("click", e=>{
     const b = e.target.closest("[data-act]"); if(!b) return;
     const a = b.dataset.act, p = b.dataset.p;
@@ -1341,6 +1455,8 @@ function bindEditor(ed){
       render(); return;
     }
     if(a==="pick"){ openPicker(p); return; }
+    if(a==="backup"){ try{ makeBackup(); setTimeout(renderEditor, 300); }catch(err){ alert("Couldn't make the backup on this device."); } return; }
+    if(a==="restore"){ const f = document.getElementById("restorefile"); if(f) f.click(); return; }
     if(a==="dlicon"){ try{ downloadIcon(b.dataset.kind); }catch(err){ alert("Couldn't make the icon on this device. Try on a computer."); } return; }
     if(a==="copylink"){ try{ navigator.clipboard.writeText(remoteURL()); b.textContent = "✓ Copied"; }catch(err){} return; }
     if(a==="clearhist"){
@@ -1351,7 +1467,14 @@ function bindEditor(ed){
       if(famDraftCode && !confirm("Make a new code? Phones using the old code will need the new one.")) return;
       famDraftCode = genCode();
     }
+    const allIds = draft.kids.map(k => k.id);
+    if(a==="rkid"){ const r = draft.routines[+b.dataset.ri]; r.forKids = toggleWho(r.forKids, allIds, b.dataset.k); }
+    if(a==="tkid"){
+      const r = draft.routines[+b.dataset.ri], t = r.tasks[+b.dataset.ti];
+      t.forKids = toggleWho(t.forKids, r.forKids || allIds, b.dataset.k);
+    }
     if(a==="fullscreen") draft.fullscreen = !draft.fullscreen;
+    if(a==="saybtns") draft.sayButtons = !draft.sayButtons;
     if(a==="timeonly") draft.timeOnly = !draft.timeOnly;
     if(a==="slidersize") draft.sliderSize = b.dataset.v;
     if(a==="resetday") draft.starRewards[+b.dataset.si].resetDay = +b.dataset.d;
@@ -1378,12 +1501,12 @@ function bindEditor(ed){
     }
     if(a==="del") removeAt(draft, p);
     if(a==="addkid") draft.kids.push({ id:uid(), name:"New kid", emoji:"🐯", color:"#2bb673", starColor:"#9b5de5", bg:"#d9f5ea" });
-    if(a==="addroutine") draft.routines.push({ id:uid(), name:"New routine", icon:"⭐", from:"", to:"", days:[...ALL_DAYS], schoolOnly:false, rewardOn:true,
-      reward:{ icon:"🎁", name:"Reward" }, need:1, tasks:[{ id:uid(), icon:"⭐", name:"New task", stars:1 }] });
+    if(a==="addroutine") draft.routines.push({ id:uid(), name:"New routine", icon:"⭐", from:"", to:"", days:[...ALL_DAYS], schoolOnly:false, forKids:null, rewardOn:true,
+      reward:{ icon:"🎁", name:"Reward" }, need:1, tasks:[{ id:uid(), icon:"⭐", name:"New task", stars:1, forKids:null }] });
     if(a==="addtask"){
       const r = draft.routines[+b.dataset.ri];
       if(needOf(r) >= r.tasks.length) r.need = r.tasks.length + 1;
-      r.tasks.push({ id:uid(), icon:"⭐", name:"New task", stars:1 });
+      r.tasks.push({ id:uid(), icon:"⭐", name:"New task", stars:1, forKids:null });
     }
     if(a==="addchore") draft.chores.push({ id:uid(), icon:"🧹", name:"New job", stars:2 });
     if(a==="addstar") draft.starRewards.push({ id:uid(), icon:"🎁", name:"New reward", need:10, mode:"solo", keep:"day", resetDay:1 });
@@ -1496,7 +1619,6 @@ function initRemote(){
   connect();
 }
 
-/* each kid's one-tap button gets its own home screen icon: their emoji on their colour */
 async function setKidIcon(k){
   const sig = k.id + k.emoji + k.color;
   if(iconSetFor === sig) return;
@@ -1632,7 +1754,6 @@ function remoteClick(e){
     if(!name){ toast("Add your name"); return; }
     fam = { code, name }; put(FAM_KEY, fam); rSetup = false; connect(); return;
   }
-  /* one-tap kid button */
   if(t.dataset.qamt){ qAmt = +t.dataset.qamt; qStep = "why"; unlockAudio(); tone([660], .05); remoteRender(); return; }
   if(t.dataset.qrs !== undefined){ quickSend(reasonsList()[+t.dataset.qrs]); return; }
   if(t.dataset.qsend !== undefined){ quickSend(""); return; }
@@ -1640,7 +1761,6 @@ function remoteClick(e){
   if(t.dataset.qundo !== undefined){ if(qLast && qLast.ref) qLast.ref.remove(); qLast = null; qStep = "amt"; toast("Undone"); remoteRender(); return; }
   if(t.dataset.qmore !== undefined){ qLast = null; qStep = "amt"; qAmt = 1; remoteRender(); return; }
   if(t.dataset.qtipx !== undefined){ put(QTIP_KEY, true); remoteRender(); return; }
-  /* full remote */
   if(t.dataset.resetup !== undefined){ rSetup = true; remoteRender(); return; }
   if(t.dataset.rk){ rSel = rSel === t.dataset.rk ? null : t.dataset.rk; remoteRender(); return; }
   if(t.dataset.amt){ rAmt = +t.dataset.amt; remoteRender(); return; }
