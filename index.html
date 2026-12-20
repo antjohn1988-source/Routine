@@ -77,19 +77,6 @@ h2{font-size:21px;margin:28px 0 8px}
 .pauseov .pmsg{font-size:24px;font-weight:800;margin:6px 0;max-width:600px}
 .pauseov .pwho{font-size:18px;font-weight:700;opacity:.8;margin-top:8px}
 .pauseov .pgrown{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:none;border:none;color:rgba(255,255,255,.4);font:inherit;font-size:13px;text-decoration:underline;white-space:nowrap}
-/* christmas elf surprise */
-.xmas{position:fixed;top:0;left:0;right:0;height:var(--apph,100vh);z-index:95;background:rgba(120,0,16,.8);display:flex;align-items:center;justify-content:center;padding:56px 34px 24px;overflow:hidden}
-.xbox{position:relative;border-radius:30px;padding:30px 24px 24px;max-width:560px;width:100%;text-align:center;border:14px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#d6001c 0 16px,#fff 16px 32px) border-box;box-shadow:0 10px 40px rgba(0,0,0,.35);animation:boing .6s cubic-bezier(.3,1.6,.5,1);z-index:1}
-.xtop{font-size:64px;line-height:1}
-.xmsg{font-size:24px;font-weight:800;color:#2b2340;line-height:1.3;margin:14px 0 8px}
-.xsign{font-size:26px;font-weight:900;color:#d6001c;font-style:italic}
-.xstars{display:inline-block;margin-top:16px;background:#0f7a3a;color:#fff;font-weight:900;font-size:21px;padding:10px 18px;border-radius:99px}
-.xkids{font-size:34px;margin-top:8px}
-.xbox button{display:block;width:100%;margin-top:18px;border:none;border-radius:99px;padding:16px;font:inherit;font-weight:900;font-size:22px;color:#fff;background:#d6001c;box-shadow:0 5px 0 #8a0012}
-.cane{position:absolute;width:64px;top:-62px;pointer-events:none}
-.cane.l{left:-34px;transform:rotate(-14deg)}
-.cane.r{right:-34px;transform:scaleX(-1) rotate(-14deg)}
-.flake{position:absolute;top:-40px;color:#fff;opacity:.85;animation:snow linear infinite;pointer-events:none}
 /* timed chore page */
 .tcard{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.06);margin-top:8px}
 .tinput{flex:1;min-width:0;font:inherit;font-size:18px;padding:10px 12px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
@@ -194,7 +181,7 @@ h2{font-size:21px;margin:28px 0 8px}
 .pop p{margin:0 0 18px;font-size:22px;font-weight:800;color:var(--kc)}
 .pop button{border:none;background:var(--kc);color:#fff;font:inherit;font-weight:800;font-size:22px;padding:12px 34px;border-radius:99px}
 .float{position:fixed;z-index:25;font-size:28px;font-weight:900;color:var(--kc);pointer-events:none;animation:rise 1.1s ease-out forwards;text-shadow:0 2px 0 #fff}
-canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99}
+canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:60}
 /* editor */
 .editor{position:fixed;top:0;left:0;right:0;height:var(--apph,100vh);background:var(--bg);z-index:30;display:flex;flex-direction:column}
 .edhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.06)}
@@ -284,14 +271,11 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .gi{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin:6px 0;font-weight:800;text-align:left}
 .gi .txt{flex:1}
 .gi button{border:none;background:#ffe3e3;color:#d33;border-radius:10px;width:38px;height:38px;font-size:16px}
-#remote input[type=text],#remote textarea,#remote input[type=datetime-local]{display:block;width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid #e2d6c6;border-radius:14px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;margin:6px 0 12px}
-#remote textarea{resize:vertical;line-height:1.3}
+#remote input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid #e2d6c6;border-radius:14px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text;margin:6px 0 12px}
 .rrow{display:flex;gap:8px;align-items:center}
 .rrow input{margin:0 !important}
 .rrow button{border:none;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;background:var(--ink);color:#fff}
 .bigbtn{display:block;width:100%;border:none;border-radius:18px;padding:16px;font:inherit;font-weight:900;font-size:19px;background:var(--done);color:#fff;margin-top:6px}
-.bigbtn.xsend{background:#d6001c;margin-top:14px}
-.elfcard{background:#fff;border-radius:18px;padding:12px 14px;border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#d6001c 0 10px,#fff 10px 20px) border-box}
 .pausebox{background:#ffe3e3;border-radius:16px;padding:12px 14px;font-weight:800;margin-bottom:6px}
 .pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pbtns button{border:none;border-radius:16px;padding:14px 6px;font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.07)}
@@ -328,7 +312,6 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 8px #ffd23f)}50%{filter:drop-shadow(0 0 24px #ffd23f)}}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@keyframes snow{to{transform:translateY(115vh) rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -421,14 +404,14 @@ function fmtTime(s){
 const SLIDER_SIZES = { normal: { h: 68, f: 20 }, big: { h: 88, f: 23 }, huge: { h: 112, f: 27 } };
 
 /* ---------- read aloud (uses the device's built-in voice) ---------- */
-function speak(text, rate, pitch){
+function speak(text, rate){
   try{
     if(!("speechSynthesis" in window)){ return; }
     const u = new SpeechSynthesisUtterance(text);
     const vs = speechSynthesis.getVoices() || [];
     const v = vs.find(x => /en[-_]NZ/i.test(x.lang)) || vs.find(x => /en[-_](AU|GB)/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang));
     if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-NZ";
-    u.rate = rate || .9; u.pitch = pitch || 1.05;
+    u.rate = rate || .9; u.pitch = 1.05;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -531,7 +514,6 @@ const EMOJI = {
   "Play & activities": "🧩 🎲 🃏 🎨 🖌️ ✂️ 🧱 🪀 🪁 ⚽ 🏀 🏈 🎾 🏐 🏓 🛝 🚲 🛴 🛹 🏊 🤸 🩰 🎣 🏕️",
   "Treats": "🍦 🍨 🍭 🍬 🍫 🍪 🧁 🍰 🎂 🍩 🥤 🍕 🍔 🍟 🌭 🍉 🍇 🥨 🧇 🥯",
   "Outings & special": "🏞️ 🏖️ 🎡 🎢 🎠 🎳 ⛳ 🏟️ 🛍️ 🏫 🚌 🚂 ✈️ 🏰 🎪 🦁 🎟️ 👫 📞",
-  "Christmas": "🎄 🎅 🤶 🧝 🦌 ⛄ ❄️ 🎁 🔔 🕯️ 🍪 🥛 ⭐ 🌟 🧦",
   "Stars & prizes": "⭐ 🌟 🏆 🥇 🏅 🎖️ 👑 💎 🎁 🎉 🎈 🎊 💰 🪙 🔓 ✅ 💯 🚀 🌈 ❤️ 💪 👍 🤝",
   "Animals (for kids)": "🦊 🐼 🐯 🦁 🐻 🐨 🐸 🐵 🦄 🐲 🦖 🦕 🐙 🦋 🐞 🐬 🦈 🐧 🐥 🐺 🐮 🐷 🦉 🐳 🦒 🐘 🦓 🦔"
 };
@@ -647,10 +629,9 @@ function normalize(c){
 const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family",
       HIST_KEY = "kid-routines-history", JAR_KEY = "kid-routines-jars", LASTBK_KEY = "kid-routines-last-backup",
       TIMER_KEY = "kid-routines-timer", PAUSE_KEY = "kid-routines-pause", PAUSE_OVR_KEY = "kid-routines-pause-override",
-      SURPRISES_KEY = "kid-routines-surprises", SURPRISE_SEEN_KEY = "kid-routines-surprises-seen",
       RKIDS_KEY = "kid-routines-remote-kids", RREASONS_KEY = "kid-routines-remote-reasons", QTIP_KEY = "kid-routines-remote-tip";
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
-const newDay = () => ({ date: today(), done: {}, alloc: {}, allocP: {}, giftSeen: {}, timed: [], extra: [] });
+const newDay = () => ({ date: today(), done: {}, alloc: {}, allocP: {}, giftSeen: {}, timed: [] });
 function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function put(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 let cfg = get(CFG_KEY);
@@ -661,7 +642,6 @@ if(!state.alloc) state.alloc = {};
 if(!state.allocP) state.allocP = {};
 if(!state.giftSeen) state.giftSeen = {};
 if(!Array.isArray(state.timed)) state.timed = [];
-if(!Array.isArray(state.extra)) state.extra = [];
 const save = () => put(DAY_KEY, state);
 let fam = get(FAM_KEY) || { code: "", name: "" };
 let hist = get(HIST_KEY) || { days: {} };
@@ -783,7 +763,6 @@ let gifts = {};          // id -> { kidId, stars, reason, from, date, ts }
 const giftQueue = [];
 const giftStarsOf = k => Object.values(gifts).reduce((a,g) => a + (g.kidId === k.id && g.date === today() ? (+g.stars || 0) : 0), 0);
 const timedStarsOf = k => (state.timed || []).reduce((a,t) => a + (t.kidId === k.id ? (+t.stars || 0) : 0), 0);
-const extraStarsOf = k => (state.extra || []).reduce((a,t) => a + (t.kidId === k.id ? (+t.stars || 0) : 0), 0);
 
 /* ---------- logic ---------- */
 const isDone = (k, id) => !!state.done[k.id + ":" + id];
@@ -802,7 +781,7 @@ const doneIn = (k, r) => tasksFor(k, r).filter(t => isDone(k, t.id)).length;
 const allDone = (k, r) => { const n = tasksFor(k, r).length; return n > 0 && doneIn(k, r) === n; };
 const routineOpen = (k, r) => hasReward(r) && tasksFor(k, r).length > 0 && doneIn(k, r) >= needOf(r, k);
 const routineTick = (k, r) => hasReward(r) ? routineOpen(k, r) : allDone(k, r);
-const starsOf = k => allTasks().reduce((s,t) => s + (isDone(k, t.id) ? (+t.stars || 0) : 0), 0) + giftStarsOf(k) + timedStarsOf(k) + extraStarsOf(k);
+const starsOf = k => allTasks().reduce((s,t) => s + (isDone(k, t.id) ? (+t.stars || 0) : 0), 0) + giftStarsOf(k) + timedStarsOf(k);
 const allocOf = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (bank.alloc[k.id + ":" + s.id] || 0);
 const todayIn = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (state.allocP[k.id + ":" + s.id] || 0);
 const spentOf = k => cfg.starRewards.reduce((a,s) => a + todayIn(k, s), 0);
@@ -867,7 +846,6 @@ function snapshot(){
     cfg.chores.forEach(c => { if(isDone(k, c.id)) add(CAT_CHORES, +c.stars || 0); });
     Object.values(gifts).forEach(g => { if(g.kidId === k.id && g.date === today()) add(g.reason || CAT_NOREASON, +g.stars || 0); });
     (state.timed || []).forEach(t => { if(t.kidId === k.id) add(t.cat || CAT_TIMED, +t.stars || 0); });
-    (state.extra || []).forEach(t => { if(t.kidId === k.id) add(t.cat || "🎁 Surprise", +t.stars || 0); });
     if(total) d[k.id] = { total, cats };
   });
   const str = JSON.stringify(d);
@@ -1006,7 +984,7 @@ function renderRoutines(){
     <div class="foot"><button id="edit">⚙️ Settings</button><button id="reset">Start a fresh day</button>${syncStatus==="on"?`<span class="small">📱 Remote connected</span>`:""}</div>`;
   el.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=+b.dataset.tab; renderRoutines(); });
   el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
-  el.querySelector("#reset").onclick=()=>{ if(confirm("Clear today's ticks and today's jars for everyone? (Stars sent from parents' phones, timed chore stars, surprise stars, and stars saved in longer-lasting jars stay.)")){ const gs = state.giftSeen, tt = state.timed, ex = state.extra; state=newDay(); state.giftSeen = gs; state.timed = tt; state.extra = ex; save(); render(); } };
+  el.querySelector("#reset").onclick=()=>{ if(confirm("Clear today's ticks and today's jars for everyone? (Stars sent from parents' phones, timed chore stars, and stars saved in longer-lasting jars stay.)")){ const gs = state.giftSeen, tt = state.timed; state=newDay(); state.giftSeen = gs; state.timed = tt; save(); render(); } };
   el.querySelector("#edit").onclick=openEditor;
   el.querySelectorAll(".slider").forEach(bind);
 }
@@ -1640,7 +1618,7 @@ function renderEditor(){
 
       <h4 class="sect">📱 Star remote (parents' phones)</h4>
       ${!FB_CFG ? `<div class="warn">Firebase isn't set up yet. Follow the setup steps, then paste your firebaseConfig into index.html where it says "PASTE YOUR firebaseConfig".</div>` : `
-        <div class="hint">Parents' phones can send stars, surprises and pause this app. Use the same family code here and on each phone, and keep it private.</div>
+        <div class="hint">Parents' phones can send stars to the kids and pause this app. Use the same family code here and on each phone, and keep it private.</div>
         <div class="row"><label>Family code</label><input type="text" id="famcode" value="${esc(famDraftCode)}" placeholder="e.g. k7f3-m2qp-9xvd-4hr8"><button class="mv wide" data-act="gencode">New</button></div>
         <div class="hint">Status: ${statusText()}</div>
         <div class="hint">On each parent's phone, open this link, enter the code and your name, then Add to Home Screen:</div>
@@ -1821,7 +1799,7 @@ function openPicker(onChoose){
 }
 
 /* ---------- Firebase connection (shared by tablet and remote) ---------- */
-let syncStatus = "off", famRef = null, giftsQuery = null, kidsRef = null, reasonsRef = null, pauseRef = null, surRef = null;
+let syncStatus = "off", famRef = null, giftsQuery = null, kidsRef = null, reasonsRef = null, pauseRef = null;
 const normCode = s => String(s || "").trim().toLowerCase().replace(/\s+/g, "");
 function genCode(){
   const a = "abcdefghjkmnpqrstuvwxyz23456789", arr = new Uint32Array(16);
@@ -1837,7 +1815,6 @@ async function connect(){
   if(kidsRef){ kidsRef.off(); kidsRef = null; }
   if(reasonsRef){ reasonsRef.off(); reasonsRef = null; }
   if(pauseRef){ pauseRef.off(); pauseRef = null; }
-  if(surRef){ surRef.off(); surRef = null; }
   famRef = null; gifts = {};
   if(!FB_CFG || typeof firebase === "undefined"){ syncStatus = "noconfig"; return refreshUI(); }
   if(!fam.code || fam.code.length < 16){
@@ -1882,8 +1859,6 @@ function attachTablet(){
   }, onSyncError);
   pauseRef = famRef.child("pause");
   pauseRef.on("value", s => { pauseState = s.val(); put(PAUSE_KEY, pauseState); applyPause(); }, onSyncError);
-  surRef = famRef.child("surprises");
-  surRef.on("value", s => { surprises = s.val() || {}; put(SURPRISES_KEY, surprises); checkSurprises(); }, onSyncError);
 }
 
 /* ---------- pause (set from a parent's phone) ---------- */
@@ -1916,7 +1891,6 @@ function applyPause(){
     ov.remove(); lastPauseHTML = "";
     unlockAudio(); tone([523,784,1047], .1);
     render();
-    checkSurprises();
   }
 }
 function grownUnlock(){
@@ -1929,82 +1903,11 @@ function grownUnlock(){
   } else alert("That code doesn't match.");
 }
 
-/* ---------- Christmas elf surprise (sent from a parent's phone) ---------- */
-let surprises = get(SURPRISES_KEY) || {};
-const surpriseQueue = [];
-const XMAS_COLS = ["#d6001c","#ffffff","#0f7a3a","#ffd23f","#ff4d5e"];
-function checkSurprises(){
-  if(REMOTE || isPaused()) return;
-  const now = Date.now(), seenS = get(SURPRISE_SEEN_KEY) || {};
-  const due = Object.entries(surprises).filter(([id, s]) => s && !s.done && !seenS[id] && (+s.at || 0) <= now)
-    .sort((a, b) => (a[1].at || 0) - (b[1].at || 0));
-  if(!due.length) return;
-  if(state.date !== today()) state = newDay();
-  due.forEach(([id, s]) => {
-    seenS[id] = true;
-    const n = clamp(+s.stars || 0, 0, 100);
-    const cat = "🎄 " + (s.from || "Elf") + " surprise";
-    if(n) cfg.kids.forEach(k => state.extra.push({ id: uid(), kidId: k.id, stars: n, cat, ts: now }));
-    if(famRef) famRef.child("surprises/" + id).update({ done: true, shownAt: now }).catch(() => {});
-    surpriseQueue.push(s);
-  });
-  put(SURPRISE_SEEN_KEY, seenS); save(); render();
-  showNextSurprise();
-}
-const caneSVG = cls => `<svg class="cane ${cls}" viewBox="0 0 60 150"><path d="M42 144 L42 40 A16 16 0 0 0 10 40 L10 48" fill="none" stroke="#9e0016" stroke-width="18" stroke-linecap="round"/><path d="M42 144 L42 40 A16 16 0 0 0 10 40 L10 48" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M42 144 L42 40 A16 16 0 0 0 10 40 L10 48" fill="none" stroke="#d6001c" stroke-width="13" stroke-dasharray="9 9"/></svg>`;
-/* Jingle Bells: each note is its own timer, so the tune can be stopped part-way through */
-let jingleTimers = [], jingleLoop = null;
-function jingle(){
-  [[659,0],[659,.25],[659,.5],[659,1],[659,1.25],[659,1.5],[659,2],[784,2.25],[523,2.5],[587,2.75],[659,3]]
-    .forEach(([f, t]) => jingleTimers.push(setTimeout(() => tone([f], .1), t * 1000)));
-}
-function startJingle(){
-  stopJingle();
-  unlockAudio(); jingle();
-  jingleLoop = setInterval(() => {
-    if(!document.getElementById("xmas")){ stopJingle(); return; }
-    jingleTimers = []; jingle();
-  }, 4000);
-}
-function stopJingle(){
-  if(jingleLoop){ clearInterval(jingleLoop); jingleLoop = null; }
-  jingleTimers.forEach(clearTimeout); jingleTimers = [];
-}
-function showNextSurprise(){
-  if(document.getElementById("xmas") || !surpriseQueue.length) return;
-  const s = surpriseQueue.shift(), n = +s.stars || 0, from = s.from || "Elfonzo";
-  let flakes = "";
-  for(let i = 0; i < 36; i++){
-    flakes += `<span class="flake" style="left:${(Math.random()*100).toFixed(1)}%;font-size:${(14 + Math.random()*22).toFixed(0)}px;animation-duration:${(5 + Math.random()*7).toFixed(1)}s;animation-delay:-${(Math.random()*10).toFixed(1)}s">❄</span>`;
-  }
-  const ov = document.createElement("div"); ov.className = "xmas"; ov.id = "xmas";
-  ov.innerHTML = `${flakes}<div class="xbox">${caneSVG("l")}${caneSVG("r")}
-    <div class="xtop">🎄🧝🎄</div>
-    <div class="xmsg">${esc(s.msg || "")}</div>
-    <div class="xsign">Love, ${esc(from)}</div>
-    ${n ? `<div class="xstars">+${n} ⭐ for each of you!</div><div class="xkids">${cfg.kids.map(k => esc(k.emoji)).join(" ")}</div>` : ""}
-    <button data-xclose>Thank you, ${esc(from)}! 🎅</button>
-  </div>`;
-  ov.addEventListener("click", e => {
-    if(!e.target.closest("[data-xclose]")) return;
-    stopJingle();
-    ov.remove();
-    setTimeout(showNextSurprise, 400);
-  });
-  document.body.appendChild(ov);
-  startJingle();
-  for(let i = 0; i < 6; i++) setTimeout(() => burst(Math.random()*innerWidth, innerHeight*.3, 60, XMAS_COLS), i*220);
-  try{ navigator.vibrate && navigator.vibrate([40,60,40,60,40]); }catch(e){}
-}
-
 /* ---------- STAR REMOTE (parents' phones: open the link with ?remote, or ?remote&kid=... for a one-tap kid button) ---------- */
 const toArr = v => Array.isArray(v) ? v.filter(Boolean) : v ? Object.values(v).filter(Boolean) : [];
 let rKids = toArr(get(RKIDS_KEY)), rReasons = get(RREASONS_KEY), rSel = null, rAmt = 1, rEdit = false, rSetup = false;
-let qStep = "amt", qAmt = 1, qLast = null, iconSetFor = "", lastPausedFlag = null, rSurprises = {}, rPending = false;
+let qStep = "amt", qAmt = 1, qLast = null, iconSetFor = "", lastPausedFlag = null;
 const reasonsList = () => rReasons && rReasons.length ? rReasons : DEFAULT_REASONS;
-const elfMsg = n => `I managed to get past the locks! Here are ${n} star${n === 1 ? "" : "s"} each! heheheh`;
-function nextSeven(){ const d = new Date(); d.setHours(7, 0, 0, 0); if(d <= new Date()) d.setDate(d.getDate() + 1); return ymd(d) + "T07:00"; }
-let rElf = { msg: elfMsg(5), from: "Elfonzo", stars: 5, when: "now", at: nextSeven() };
 
 function attachRemote(){
   kidsRef = famRef.child("kids");
@@ -2019,8 +1922,6 @@ function attachRemote(){
   }, onSyncError);
   pauseRef = famRef.child("pause");
   pauseRef.on("value", s => { pauseState = s.val(); lastPausedFlag = isPaused(); remoteRender(); }, onSyncError);
-  surRef = famRef.child("surprises");
-  surRef.on("value", s => { rSurprises = s.val() || {}; remoteRender(); }, onSyncError);
 }
 
 function initRemote(){
@@ -2029,15 +1930,6 @@ function initRemote(){
   const root = document.createElement("div"); root.id = "remote";
   document.body.appendChild(root);
   root.addEventListener("click", remoteClick);
-  const onEdit = e => {
-    const id = e.target.id;
-    if(id === "emsg") rElf.msg = e.target.value;
-    if(id === "efrom") rElf.from = e.target.value;
-    if(id === "eat") rElf.at = e.target.value;
-  };
-  root.addEventListener("input", onEdit);
-  root.addEventListener("change", onEdit);
-  root.addEventListener("focusout", () => { if(rPending){ rPending = false; setTimeout(() => remoteRender(true), 300); } });
   pauseState = null;
   remoteRender();
   connect();
@@ -2102,30 +1994,8 @@ function quickHTML(){
     <a class="qlink" style="margin-top:22px" href="?remote">Open the full Star Remote</a>`;
 }
 
-function elfHTML(){
-  const fmtAt = ms => new Date(ms).toLocaleString("en-NZ", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-  const list = Object.entries(rSurprises).filter(([, s]) => s).sort((a, b) => (a[1].at || 0) - (b[1].at || 0));
-  return `<h2>🎄 Elf surprise</h2>
-    <div class="elfcard">
-      <div class="small">A Christmas pop-up on the tablet that gives every kid stars.</div>
-      <div class="small" style="margin-top:10px">Message</div>
-      <textarea id="emsg" rows="3">${esc(rElf.msg)}</textarea>
-      <div class="small">Signed</div>
-      <input type="text" id="efrom" value="${esc(rElf.from)}">
-      <div class="small">Stars for each kid</div>
-      <div class="amt">${[1,2,3,5,10].map(n => `<button data-estars="${n}" class="${rElf.stars === n ? "on" : ""}">${n} ⭐</button>`).join("")}</div>
-      <div class="small" style="margin-top:12px">When?</div>
-      <div class="amt"><button data-ewhen="now" class="${rElf.when === "now" ? "on" : ""}">Right now</button><button data-ewhen="later" class="${rElf.when === "later" ? "on" : ""}">📅 Pick a time</button></div>
-      ${rElf.when === "later" ? `<input type="datetime-local" id="eat" value="${esc(rElf.at)}">` : ""}
-      <button class="bigbtn xsend" data-esend>🎅 ${rElf.when === "now" ? "Send surprise now" : "Schedule surprise"}</button>
-    </div>
-    ${list.length ? list.map(([id, s]) => `<div class="gi"><span style="font-size:26px">${s.done ? "✅" : "🎁"}</span><div class="txt">${s.done ? "Delivered" : "Coming"} ${esc(fmtAt(s.done && s.shownAt ? s.shownAt : s.at))} · ${+s.stars || 0} ⭐ each<div class="small">${esc(s.msg || "")} · ${esc(s.from || "")}</div></div><button data-edel="${esc(id)}">✕</button></div>`).join("") : ""}`;
-}
-
-function remoteRender(force){
+function remoteRender(){
   const root = document.getElementById("remote"); if(!root) return;
-  const ae = document.activeElement;
-  if(force !== true && ae && root.contains(ae) && (ae.tagName === "TEXTAREA" || ae.tagName === "INPUT")){ rPending = true; return; }
   const nr = root.querySelector("#newreason");
   const keep = nr ? nr.value : "";
   const pm = root.querySelector("#pmsg");
@@ -2157,7 +2027,6 @@ function remoteRender(force){
     html = `
       <div class="rtitle"><b>⭐ Star Remote</b><span class="small">from ${esc(fam.name)} · ${statusText()}</span></div>
       ${pauseHTML}
-      ${elfHTML()}
       <h2>Who's been great?</h2>
       ${rKids.length ? `<div class="rkids">${rKids.map(k => `<button class="rkid ${rSel===k.id?"on":""}" style="--c:${esc(k.color)}" data-rk="${esc(k.id)}">
           <span class="em">${esc(k.emoji)}</span>${esc(k.name)}<span class="small">⭐ ${kidCount(k.id)} from parents today</span></button>`).join("")}</div>`
@@ -2204,24 +2073,6 @@ function quickSend(reason){
   qStep = "sent"; remoteRender();
 }
 
-function sendSurprise(){
-  if(!famRef){ toast("Still connecting… try again in a moment"); return; }
-  const msg = (rElf.msg || "").trim();
-  if(!msg){ toast("Add a message first"); return; }
-  let at = Date.now();
-  if(rElf.when === "later"){
-    const t = new Date(rElf.at).getTime();
-    if(!rElf.at || isNaN(t)){ toast("Pick a date and time"); return; }
-    if(t < Date.now() && !confirm("That time has already passed. Send the surprise now?")) return;
-    at = Math.max(t, Date.now());
-  }
-  famRef.child("surprises").push().set({ at, stars: rElf.stars, msg, from: (rElf.from || "Elfonzo").trim(), by: fam.name, created: Date.now(), done: false })
-    .then(() => toast(rElf.when === "later" ? "📅 Surprise scheduled!" : "🎄 Surprise sent!"))
-    .catch(onSyncError);
-  unlockAudio(); tone([784, 988, 1175], .1);
-  burst(innerWidth/2, innerHeight*.4, 50, XMAS_COLS);
-}
-
 function remoteClick(e){
   const t = e.target.closest("button"); if(!t) return;
   if(t.dataset.connect !== undefined){
@@ -2249,19 +2100,6 @@ function remoteClick(e){
     unlockAudio(); tone([523, 784], .1);
     return;
   }
-  if(t.dataset.estars){
-    const n = +t.dataset.estars;
-    if((rElf.msg || "").trim() === elfMsg(rElf.stars)) rElf.msg = elfMsg(n);
-    rElf.stars = n; remoteRender(true); return;
-  }
-  if(t.dataset.ewhen){ rElf.when = t.dataset.ewhen; if(rElf.when === "later" && !rElf.at) rElf.at = nextSeven(); remoteRender(true); return; }
-  if(t.dataset.esend !== undefined){ sendSurprise(); return; }
-  if(t.dataset.edel){
-    const s = rSurprises[t.dataset.edel];
-    if(!confirm(s && !s.done ? "Cancel this surprise? It won't pop up." : "Remove this from the list?")) return;
-    if(famRef) famRef.child("surprises/" + t.dataset.edel).remove().catch(onSyncError);
-    return;
-  }
   if(t.dataset.qamt){ qAmt = +t.dataset.qamt; qStep = "why"; unlockAudio(); tone([660], .05); remoteRender(); return; }
   if(t.dataset.qrs !== undefined){ quickSend(reasonsList()[+t.dataset.qrs]); return; }
   if(t.dataset.qsend !== undefined){ quickSend(""); return; }
@@ -2269,14 +2107,14 @@ function remoteClick(e){
   if(t.dataset.qundo !== undefined){ if(qLast && qLast.ref) qLast.ref.remove(); qLast = null; qStep = "amt"; toast("Undone"); remoteRender(); return; }
   if(t.dataset.qmore !== undefined){ qLast = null; qStep = "amt"; qAmt = 1; remoteRender(); return; }
   if(t.dataset.qtipx !== undefined){ put(QTIP_KEY, true); remoteRender(); return; }
-  if(t.dataset.resetup !== undefined){ rSetup = true; remoteRender(true); return; }
-  if(t.dataset.rk){ rSel = rSel === t.dataset.rk ? null : t.dataset.rk; remoteRender(true); return; }
-  if(t.dataset.amt){ rAmt = +t.dataset.amt; remoteRender(true); return; }
-  if(t.dataset.editreasons !== undefined){ rEdit = !rEdit; remoteRender(true); return; }
+  if(t.dataset.resetup !== undefined){ rSetup = true; remoteRender(); return; }
+  if(t.dataset.rk){ rSel = rSel === t.dataset.rk ? null : t.dataset.rk; remoteRender(); return; }
+  if(t.dataset.amt){ rAmt = +t.dataset.amt; remoteRender(); return; }
+  if(t.dataset.editreasons !== undefined){ rEdit = !rEdit; remoteRender(); return; }
   if(t.dataset.send !== undefined){ sendGift(""); return; }
   if(t.dataset.rs !== undefined){
     const list = [...reasonsList()], i = +t.dataset.rs;
-    if(rEdit){ list.splice(i, 1); if(famRef) famRef.child("reasons").set(list).catch(onSyncError); rReasons = list; remoteRender(true); }
+    if(rEdit){ list.splice(i, 1); if(famRef) famRef.child("reasons").set(list).catch(onSyncError); rReasons = list; remoteRender(); }
     else sendGift(list[i]);
     return;
   }
@@ -2284,7 +2122,7 @@ function remoteClick(e){
     const v = document.getElementById("newreason").value.trim(); if(!v) return;
     const list = [...reasonsList(), v];
     if(famRef) famRef.child("reasons").set(list).catch(onSyncError);
-    rReasons = list; document.getElementById("newreason").value = ""; remoteRender(true); return;
+    rReasons = list; document.getElementById("newreason").value = ""; remoteRender(); return;
   }
   if(t.dataset.undo){ if(confirm("Remove this star?") && famRef) famRef.child("gifts/" + t.dataset.undo).remove().catch(onSyncError); return; }
 }
@@ -2318,10 +2156,9 @@ const cv=document.getElementById("fx"), cx=cv.getContext("2d"); let parts=[], ru
 function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
 addEventListener("resize", size); size();
 const COLS=["#ff8a3d","#4c8dff","#2bb673","#ffd23f","#ff5d8f","#9b5de5"];
-function burst(x,y,n,cols){
-  const C = cols || COLS;
+function burst(x,y,n){
   for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, s=4+Math.random()*7;
-    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6,spin:Math.random()-.5,w:6+Math.random()*6,c:C[i%C.length],life:70+Math.random()*30}); }
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6,spin:Math.random()-.5,w:6+Math.random()*6,c:COLS[i%COLS.length],life:70+Math.random()*30}); }
   if(!running){ running=true; requestAnimationFrame(loop); }
 }
 function loop(){
@@ -2339,7 +2176,7 @@ if(REMOTE){
 } else {
   bindTimer();
   document.addEventListener("visibilitychange", ()=>{
-    if(!document.hidden && !document.getElementById("ed")){ tab = autoTab(); lastAuto = tab; render(); applyPause(); checkSurprises(); }
+    if(!document.hidden && !document.getElementById("ed")){ tab = autoTab(); lastAuto = tab; render(); applyPause(); }
   });
   setInterval(()=>{
     if(sliding) return;
@@ -2350,11 +2187,9 @@ if(REMOTE){
   }, 30000);
   setInterval(tickTimer, 250);
   setInterval(applyPause, 5000);
-  setInterval(checkSurprises, 5000);
   render();
   applyPause();
   connect();
-  checkSurprises();
   if(tmr.phase === "award") setTimeout(openAward, 600);
 }
 </script>
