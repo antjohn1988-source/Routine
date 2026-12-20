@@ -92,19 +92,22 @@ h2 .small{font-size:14px;margin-left:6px}
 .pauseov .pmsg{font-size:24px;font-weight:800;margin:6px 0;max-width:600px}
 .pauseov .pwho{font-size:18px;font-weight:700;opacity:.8;margin-top:8px;font-variant-numeric:tabular-nums}
 .pauseov .pgrown{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:none;border:none;color:rgba(255,255,255,.4);font:inherit;font-size:13px;text-decoration:underline;white-space:nowrap}
-/* christmas elf surprise */
+/* themed surprise notes */
 .xmas{position:fixed;top:0;left:0;right:0;height:var(--apph,100vh);z-index:95;background:rgba(120,0,16,.8);display:flex;align-items:center;justify-content:center;padding:56px 34px 24px;overflow:hidden}
-.xbox{position:relative;border-radius:30px;padding:30px 24px 24px;max-width:560px;width:100%;text-align:center;border:14px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#d6001c 0 16px,#fff 16px 32px) border-box;box-shadow:0 10px 40px rgba(0,0,0,.35);animation:boing .6s cubic-bezier(.3,1.6,.5,1);z-index:1}
+.xbox{position:relative;border-radius:30px;padding:30px 24px 24px;max-width:560px;width:100%;text-align:center;border:14px solid transparent;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);animation:boing .6s cubic-bezier(.3,1.6,.5,1);z-index:1}
 .xtop{font-size:64px;line-height:1}
-.xmsg{font-size:24px;font-weight:800;color:#2b2340;line-height:1.3;margin:14px 0 8px}
-.xsign{font-size:26px;font-weight:900;color:#d6001c;font-style:italic}
-.xstars{display:inline-block;margin-top:16px;background:#0f7a3a;color:#fff;font-weight:900;font-size:21px;padding:10px 18px;border-radius:99px}
+.xmsg{font-size:24px;font-weight:800;color:#2b2340;line-height:1.3;margin:14px 0 8px;white-space:pre-line}
+.xsign{font-size:26px;font-weight:900;font-style:italic}
+.xstars{display:inline-block;margin-top:16px;color:#fff;font-weight:900;font-size:21px;padding:10px 18px;border-radius:99px}
 .xkids{font-size:34px;margin-top:8px}
-.xbox button{display:block;width:100%;margin-top:18px;border:none;border-radius:99px;padding:16px;font:inherit;font-weight:900;font-size:22px;color:#fff;background:#d6001c;box-shadow:0 5px 0 #8a0012}
+.xbox button{display:block;width:100%;margin-top:18px;border:none;border-radius:99px;padding:16px;font:inherit;font-weight:900;font-size:22px;color:#fff}
 .cane{position:absolute;width:64px;top:-62px;pointer-events:none}
 .cane.l{left:-34px;transform:rotate(-14deg)}
 .cane.r{right:-34px;transform:scaleX(-1) rotate(-14deg)}
-.flake{position:absolute;top:-40px;color:#fff;opacity:.85;animation:snow linear infinite;pointer-events:none}
+.corner{position:absolute;top:-44px;font-size:58px;line-height:1;pointer-events:none}
+.corner.l{left:-28px;transform:rotate(-14deg)}
+.corner.r{right:-28px;transform:rotate(14deg)}
+.flake{position:absolute;top:-40px;opacity:.9;animation:snow linear infinite;pointer-events:none}
 /* timed chore page */
 .tcard{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.06);margin-top:8px}
 .tinput{flex:1;min-width:0;font:inherit;font-size:18px;padding:10px 12px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
@@ -310,8 +313,16 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .rrow input{margin:0 !important}
 .rrow button{border:none;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;background:var(--ink);color:#fff}
 .bigbtn{display:block;width:100%;border:none;border-radius:18px;padding:16px;font:inherit;font-weight:900;font-size:19px;background:var(--done);color:#fff;margin-top:6px}
-.bigbtn.xsend{background:#d6001c;margin-top:14px}
-.elfcard{background:#fff;border-radius:18px;padding:12px 14px;border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#d6001c 0 10px,#fff 10px 20px) border-box}
+.notecard{border-radius:18px;padding:12px 14px;border:5px solid transparent}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.thm{border:3px solid transparent;border-radius:16px;padding:10px 4px 10px;background:#fff;font:inherit;font-weight:800;font-size:13px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:inset 0 -7px 0 var(--a),0 3px 0 rgba(0,0,0,.06);line-height:1.15}
+.thm span{font-size:30px;line-height:1.1}
+.thm.on{border-color:var(--ink);transform:scale(1.04)}
+.nbtns{display:flex;gap:8px;margin-top:14px}
+.nbtns button{flex:1;border:none;border-radius:18px;padding:16px 8px;font:inherit;font-weight:900;font-size:17px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.nbtns .npre{background:#fff;color:var(--ink)}
+.extras{display:block;width:100%;margin-top:26px;border:none;border-radius:16px;padding:12px;font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--muted);box-shadow:0 3px 0 rgba(0,0,0,.07)}
+.nclose{border:none;background:#fff;border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .pausebox{background:#ffe3e3;border-radius:16px;padding:12px 14px;font-weight:800;margin-bottom:6px}
 .pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pbtns button{border:none;border-radius:16px;padding:14px 6px;font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.07)}
@@ -487,6 +498,48 @@ const CAT_ROUTINE = "📋 Following routine", CAT_CHORES = "💪 Bonus jobs", CA
 const KEEPS = ["day","week","redeem"];
 const DEFAULT_BONUS_WINDOWS = [{ from: "09:00", to: "10:30" }, { from: "16:00", to: "18:00" }];
 
+/* ---------- themed surprise notes: looks, sounds and starter words ---------- */
+const TUNES = {
+  jingle:   { len: 4,   notes: [[659,0],[659,.25],[659,.5],[659,1],[659,1.25],[659,1.5],[659,2],[784,2.25],[523,2.5],[587,2.75],[659,3]] },
+  birthday: { len: 3.6, notes: [[392,0],[392,.3],[440,.6],[392,1.2],[523,1.8],[494,2.4]] },
+  fanfare:  { len: 3,   notes: [[523,0],[659,.2],[784,.4],[1047,.7],[784,1.1],[1047,1.4]] },
+  spooky:   { len: 3.6, notes: [[440,0],[415,.45],[392,.9],[370,1.35],[330,1.9],[311,2.4]] },
+  twinkle:  { len: 4.4, notes: [[523,0],[523,.4],[784,.8],[784,1.2],[880,1.6],[880,2],[784,2.4]] },
+  bouncy:   { len: 3.2, notes: [[659,0],[784,.25],[880,.5],[784,.75],[659,1],[523,1.5],[659,1.75],[784,2]] }
+};
+const THEMES = {
+  xmas:      { name: "Christmas", icon: "🎄", top: "🎄🧝🎄", stripe: ["#d6001c","#ffffff"], bg: "rgba(120,0,16,.82)", ink: "#d6001c", btn: "#d6001c", sh: "#8a0012", pill: "#0f7a3a", fall: ["❄"], fc: "#ffffff", corner: "cane", tune: "jingle", thank: "🎅",
+               from: "Elfonzo", msg: "I managed to get past the locks! Here are {stars} each! heheheh" },
+  easter:    { name: "Easter", icon: "🐣", top: "🐣🥚🐰", stripe: ["#ffb3d1","#fff6b3","#b8f0d0"], bg: "rgba(230,120,170,.75)", ink: "#e0559a", btn: "#ff7eb6", sh: "#c94f86", pill: "#5fb35d", fall: ["🌸","🥚"], fc: "#ffffff", corner: "🐰", tune: "bouncy", thank: "🐰",
+               from: "The Easter Bunny", msg: "Hop hop! I hid {stars} for each of you. Happy Easter!" },
+  birthday:  { name: "Birthday", icon: "🎂", top: "🎂🎁🎈", stripe: ["#ff5fa2","#ffd23f","#4c8dff"], bg: "rgba(60,30,110,.78)", ink: "#ff5fa2", btn: "#9b5de5", sh: "#6a35b0", pill: "#ff8a3d", fall: ["🎈","🎉","🎊"], fc: "#ffffff", corner: "🎈", tune: "birthday", thank: "🎉",
+               from: "Mum & Dad", msg: "Happy birthday! Here are {stars} each to celebrate!" },
+  halloween: { name: "Halloween", icon: "🎃", top: "🎃👻🎃", stripe: ["#ff7a00","#1d1d1d"], bg: "rgba(30,10,40,.88)", ink: "#ff7a00", btn: "#ff7a00", sh: "#a64f00", pill: "#6b2fa0", fall: ["🦇","🍬","👻"], fc: "#ffffff", corner: "🎃", tune: "spooky", thank: "👻",
+               from: "The Friendly Ghost", msg: "Boo! I floated in and left {stars} each. Hehehe!" },
+  newyear:   { name: "New Year", icon: "🎆", top: "🎆🥳🎇", stripe: ["#ffd23f","#1b2a5e"], bg: "rgba(10,15,50,.88)", ink: "#c79a00", btn: "#1b2a5e", sh: "#0b1433", pill: "#c79a00", fall: ["✨","🎆","🎇"], fc: "#ffffff", corner: "🎆", tune: "fanfare", thank: "🥳",
+               from: "Mum & Dad", msg: "Happy New Year! Here are {stars} each to start the year!" },
+  matariki:  { name: "Matariki", icon: "✨", top: "✨🌌✨", stripe: ["#1b2a5e","#ffd23f"], bg: "rgba(5,10,40,.92)", ink: "#1b2a5e", btn: "#1b2a5e", sh: "#0b1433", pill: "#c79a00", fall: ["✨","⭐"], fc: "#ffffff", corner: "✨", tune: "twinkle", thank: "✨",
+               from: "Mum & Dad", msg: "Mānawatia a Matariki! The sky sent you {stars} each!" },
+  love:      { name: "Love", icon: "💖", top: "💌💖💌", stripe: ["#ff5fa2","#ffffff"], bg: "rgba(150,20,80,.72)", ink: "#e0337a", btn: "#ff5fa2", sh: "#c23b7c", pill: "#e0337a", fall: ["💖","💕"], fc: "#ffffff", corner: "💌", tune: "twinkle", thank: "💖",
+               from: "Mum & Dad", msg: "Just because we love you! Here are {stars} each." },
+  space:     { name: "Space", icon: "🚀", top: "🚀🪐👽", stripe: ["#3a2a8c","#0b0b2e"], bg: "rgba(5,5,30,.92)", ink: "#5a3fd1", btn: "#5a3fd1", sh: "#33207f", pill: "#17bebb", fall: ["⭐","✨","☄️"], fc: "#ffffff", corner: "🪐", tune: "fanfare", thank: "🚀",
+               from: "Captain Cosmo", msg: "Greetings, Earthlings! My rocket dropped off {stars} each!" },
+  ocean:     { name: "Under the sea", icon: "🐠", top: "🐠🐙🐬", stripe: ["#17bebb","#dcf7ff"], bg: "rgba(0,60,110,.82)", ink: "#0a7ea4", btn: "#17a2c2", sh: "#0b6f86", pill: "#ff8a3d", fall: ["🫧","🐟"], fc: "#ffffff", corner: "🐚", tune: "bouncy", thank: "🐬",
+               from: "Mermaid Marina", msg: "Splash! I swam all the way here with {stars} each!" },
+  unicorn:   { name: "Rainbow unicorn", icon: "🦄", top: "🦄🌈✨", stripe: ["#ef3b4f","#ff8a3d","#ffc300","#2bb673","#4c8dff","#9b5de5"], bg: "rgba(120,80,180,.75)", ink: "#9b5de5", btn: "#ff5fa2", sh: "#c23b7c", pill: "#9b5de5", fall: ["🌈","✨","💖"], fc: "#ffffff", corner: "🦄", tune: "twinkle", thank: "🦄",
+               from: "Sparkle the Unicorn", msg: "Neigh! I sprinkled {stars} on each of you!" },
+  dino:      { name: "Dinosaur", icon: "🦖", top: "🦖🌋🦕", stripe: ["#5aa832","#c9e8a8"], bg: "rgba(30,60,20,.82)", ink: "#3f7f1f", btn: "#5aa832", sh: "#3a6e1f", pill: "#b5651d", fall: ["🍃","🌿"], fc: "#ffffff", corner: "🦕", tune: "fanfare", thank: "🦖",
+               from: "Rex the Dinosaur", msg: "RAWR! I stomped over with {stars} each!" },
+  tooth:     { name: "Tooth fairy", icon: "🧚", top: "🧚🦷✨", stripe: ["#c7a4ff","#ffffff"], bg: "rgba(80,50,140,.78)", ink: "#8a5bd6", btn: "#9b5de5", sh: "#6a35b0", pill: "#ff8a3d", fall: ["✨","⭐"], fc: "#ffffff", corner: "🧚", tune: "twinkle", thank: "🧚",
+               from: "The Tooth Fairy", msg: "What a brave smile! Here are {stars} each!" },
+  superstar: { name: "Superstar", icon: "🌟", top: "🌟⭐🌟", stripe: ["#ffc300","#ffffff"], bg: "rgba(90,60,0,.75)", ink: "#c79a00", btn: "#ff8a3d", sh: "#c26520", pill: "#2bb673", fall: ["⭐","🌟"], fc: "#ffffff", corner: "🏆", tune: "fanfare", thank: "🌟",
+               from: "Mum & Dad", msg: "You're all superstars! Here are {stars} each!" }
+};
+const themeOf = id => THEMES[id] || THEMES.xmas;
+const themeMsg = (id, n) => themeOf(id).msg.replace("{stars}", `${n} star${n === 1 ? "" : "s"}`);
+const stripeCSS = (arr, w) => arr.map((c, i) => `${c} ${i*w}px ${(i+1)*w}px`).join(",");
+const themeCols = th => th.stripe.concat([th.pill, "#ffd23f"]);
+
 /* ---------- star colours kids can pick ---------- */
 const STAR_COLOURS = [
   { name: "Pink", v: "#ff5fa2" }, { name: "Light pink", v: "#ffa3cf" },
@@ -552,7 +605,7 @@ const EMOJI = {
   "Play & activities": "🧩 🎲 🃏 🎨 🖌️ ✂️ 🧱 🪀 🪁 ⚽ 🏀 🏈 🎾 🏐 🏓 🛝 🚲 🛴 🛹 🏊 🤸 🩰 🎣 🏕️",
   "Treats": "🍦 🍨 🍭 🍬 🍫 🍪 🧁 🍰 🎂 🍩 🥤 🍕 🍔 🍟 🌭 🍉 🍇 🥨 🧇 🥯",
   "Outings & special": "🏞️ 🏖️ 🎡 🎢 🎠 🎳 ⛳ 🏟️ 🛍️ 🏫 🚌 🚂 ✈️ 🏰 🎪 🦁 🎟️ 👫 📞",
-  "Christmas": "🎄 🎅 🤶 🧝 🦌 ⛄ ❄️ 🎁 🔔 🕯️ 🍪 🥛 ⭐ 🌟 🧦",
+  "Celebrations": "🎄 🎅 🧝 🦌 ⛄ ❄️ 🎁 🔔 🐣 🐰 🥚 🎂 🎈 🎃 👻 🎆 🎇 ✨ 💖",
   "Stars & prizes": "⭐ 🌟 🏆 🥇 🏅 🎖️ 👑 💎 🎁 🎉 🎈 🎊 💰 🪙 🔓 ✅ 💯 🚀 🌈 ❤️ 💪 👍 🤝",
   "Animals (for kids)": "🦊 🐼 🐯 🦁 🐻 🐨 🐸 🐵 🦄 🐲 🦖 🦕 🐙 🦋 🐞 🐬 🦈 🐧 🐥 🐺 🐮 🐷 🦉 🐳 🦒 🐘 🦓 🦔"
 };
@@ -1801,7 +1854,7 @@ function renderEditor(){
 
       <h4 class="sect">📱 Star remote (parents' phones)</h4>
       ${!FB_CFG ? `<div class="warn">Firebase isn't set up yet. Follow the setup steps, then paste your firebaseConfig into index.html where it says "PASTE YOUR firebaseConfig".</div>` : `
-        <div class="hint">Parents' phones can send stars and surprises, approve bonus jobs and pause this app. Use the same family code here and on each phone, and keep it private.</div>
+        <div class="hint">Parents' phones can send stars, approve bonus jobs and pause this app. Use the same family code here and on each phone, and keep it private.</div>
         <div class="row"><label>Family code</label><input type="text" id="famcode" value="${esc(famDraftCode)}" placeholder="e.g. k7f3-m2qp-9xvd-4hr8"><button class="mv wide" data-act="gencode">New</button></div>
         <div class="hint">Status: ${statusText()}</div>
         <div class="hint">On each parent's phone, open this link, enter the code and your name, then Add to Home Screen:</div>
@@ -2197,10 +2250,9 @@ function settleTick(){
   }
 }
 
-/* ---------- Christmas elf surprise (sent from a parent's phone) ---------- */
+/* ---------- themed surprise notes (scheduled from a parent's phone) ---------- */
 let surprises = get(SURPRISES_KEY) || {};
 const surpriseQueue = [];
-const XMAS_COLS = ["#d6001c","#ffffff","#0f7a3a","#ffd23f","#ff4d5e"];
 function checkSurprises(){
   if(REMOTE || isPaused()) return;
   const now = Date.now(), seenS = get(SURPRISE_SEEN_KEY) || {};
@@ -2210,8 +2262,8 @@ function checkSurprises(){
   if(state.date !== today()) state = newDay();
   due.forEach(([id, s]) => {
     seenS[id] = true;
-    const n = clamp(+s.stars || 0, 0, 100);
-    const cat = "🎄 " + (s.from || "Elf") + " surprise";
+    const th = themeOf(s.theme), n = clamp(+s.stars || 0, 0, 100);
+    const cat = th.icon + " " + (s.from || th.from) + " surprise";
     if(n) cfg.kids.forEach(k => state.extra.push({ id: uid(), kidId: k.id, stars: n, cat, ts: now }));
     if(famRef) famRef.child("surprises/" + id).update({ done: true, shownAt: now }).catch(() => {});
     surpriseQueue.push(s);
@@ -2220,60 +2272,66 @@ function checkSurprises(){
   showNextSurprise();
 }
 const caneSVG = cls => `<svg class="cane ${cls}" viewBox="0 0 60 150"><path d="M42 144 L42 40 A16 16 0 0 0 10 40 L10 48" fill="none" stroke="#9e0016" stroke-width="18" stroke-linecap="round"/><path d="M42 144 L42 40 A16 16 0 0 0 10 40 L10 48" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M42 144 L42 40 A16 16 0 0 0 10 40 L10 48" fill="none" stroke="#d6001c" stroke-width="13" stroke-dasharray="9 9"/></svg>`;
-/* Jingle Bells: each note is its own timer, so the tune can be stopped part-way through */
-let jingleTimers = [], jingleLoop = null;
-function jingle(){
-  [[659,0],[659,.25],[659,.5],[659,1],[659,1.25],[659,1.5],[659,2],[784,2.25],[523,2.5],[587,2.75],[659,3]]
-    .forEach(([f, t]) => jingleTimers.push(setTimeout(() => tone([f], .1), t * 1000)));
+/* each theme's tune loops until the note is closed; every note is its own timer so it stops straight away */
+let tuneTimers = [], tuneLoop = null;
+function playTune(tu){ tu.notes.forEach(([f, t]) => tuneTimers.push(setTimeout(() => tone([f], .1), t * 1000))); }
+function startTune(name){
+  stopTune();
+  const tu = TUNES[name] || TUNES.jingle;
+  unlockAudio(); playTune(tu);
+  tuneLoop = setInterval(() => {
+    if(!document.getElementById("xmas")){ stopTune(); return; }
+    tuneTimers = []; playTune(tu);
+  }, tu.len * 1000);
 }
-function startJingle(){
-  stopJingle();
-  unlockAudio(); jingle();
-  jingleLoop = setInterval(() => {
-    if(!document.getElementById("xmas")){ stopJingle(); return; }
-    jingleTimers = []; jingle();
-  }, 4000);
+function stopTune(){
+  if(tuneLoop){ clearInterval(tuneLoop); tuneLoop = null; }
+  tuneTimers.forEach(clearTimeout); tuneTimers = [];
 }
-function stopJingle(){
-  if(jingleLoop){ clearInterval(jingleLoop); jingleLoop = null; }
-  jingleTimers.forEach(clearTimeout); jingleTimers = [];
-}
-function showNextSurprise(){
-  if(document.getElementById("xmas") || !surpriseQueue.length) return;
-  const s = surpriseQueue.shift(), n = +s.stars || 0, from = s.from || "Elfonzo";
+function showSurprisePopup(s, opts){
+  opts = opts || {};
+  const old = document.getElementById("xmas"); if(old){ stopTune(); old.remove(); }
+  const th = themeOf(s.theme), n = +s.stars || 0, from = s.from || th.from;
+  const kids = opts.kids || cfg.kids;
   let flakes = "";
   for(let i = 0; i < 36; i++){
-    flakes += `<span class="flake" style="left:${(Math.random()*100).toFixed(1)}%;font-size:${(14 + Math.random()*22).toFixed(0)}px;animation-duration:${(5 + Math.random()*7).toFixed(1)}s;animation-delay:-${(Math.random()*10).toFixed(1)}s">❄</span>`;
+    const ch = th.fall[i % th.fall.length];
+    flakes += `<span class="flake" style="left:${(Math.random()*100).toFixed(1)}%;font-size:${(14 + Math.random()*22).toFixed(0)}px;color:${th.fc};animation-duration:${(5 + Math.random()*7).toFixed(1)}s;animation-delay:-${(Math.random()*10).toFixed(1)}s">${ch}</span>`;
   }
+  const corners = th.corner === "cane" ? caneSVG("l") + caneSVG("r") : `<span class="corner l">${th.corner}</span><span class="corner r">${th.corner}</span>`;
   const ov = document.createElement("div"); ov.className = "xmas"; ov.id = "xmas";
-  ov.innerHTML = `${flakes}<div class="xbox">${caneSVG("l")}${caneSVG("r")}
-    <div class="xtop">🎄🧝🎄</div>
+  ov.style.background = th.bg;
+  ov.innerHTML = `${flakes}<div class="xbox" style="background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,${stripeCSS(th.stripe, 16)}) border-box">${corners}
+    <div class="xtop">${th.top}</div>
     <div class="xmsg">${esc(s.msg || "")}</div>
-    <div class="xsign">Love, ${esc(from)}</div>
-    ${n ? `<div class="xstars">+${n} ⭐ for each of you!</div><div class="xkids">${cfg.kids.map(k => esc(k.emoji)).join(" ")}</div>` : ""}
-    <button data-xclose>Thank you, ${esc(from)}! 🎅</button>
+    <div class="xsign" style="color:${th.ink}">Love, ${esc(from)}</div>
+    ${n ? `<div class="xstars" style="background:${th.pill}">+${n} ⭐ for each of you!</div><div class="xkids">${kids.map(k => esc(k.emoji)).join(" ")}</div>` : ""}
+    <button data-xclose style="background:${th.btn};box-shadow:0 5px 0 ${th.sh}">${opts.preview ? "Close preview" : `Thank you, ${esc(from)}! ${th.thank}`}</button>
   </div>`;
   ov.addEventListener("click", e => {
     if(!e.target.closest("[data-xclose]")) return;
-    stopJingle();
+    stopTune();
     ov.remove();
-    setTimeout(showNextSurprise, 400);
+    if(opts.onClose) opts.onClose();
   });
   document.body.appendChild(ov);
-  startJingle();
-  for(let i = 0; i < 6; i++) setTimeout(() => burst(Math.random()*innerWidth, innerHeight*.3, 60, XMAS_COLS), i*220);
+  startTune(th.tune);
+  for(let i = 0; i < 6; i++) setTimeout(() => burst(Math.random()*innerWidth, innerHeight*.3, 60, themeCols(th)), i*220);
   try{ navigator.vibrate && navigator.vibrate([40,60,40,60,40]); }catch(e){}
+}
+function showNextSurprise(){
+  if(document.getElementById("xmas") || !surpriseQueue.length) return;
+  showSurprisePopup(surpriseQueue.shift(), { onClose: () => setTimeout(showNextSurprise, 400) });
 }
 
 /* ---------- STAR REMOTE (parents' phones: open the link with ?remote, or ?remote&kid=... for a one-tap kid button) ---------- */
 const toArr = v => Array.isArray(v) ? v.filter(Boolean) : v ? Object.values(v).filter(Boolean) : [];
 let rKids = toArr(get(RKIDS_KEY)), rReasons = get(RREASONS_KEY), rSel = null, rAmt = 1, rEdit = false, rSetup = false;
 let qStep = "amt", qAmt = 1, qLast = null, iconSetFor = "", lastPausedFlag = null, rSurprises = {}, rPending = false;
-let rApprovals = {}, lastPend = null;
+let rApprovals = {}, lastPend = null, rNotesOpen = false;
 const reasonsList = () => rReasons && rReasons.length ? rReasons : DEFAULT_REASONS;
-const elfMsg = n => `I managed to get past the locks! Here are ${n} star${n === 1 ? "" : "s"} each! heheheh`;
 function nextSeven(){ const d = new Date(); d.setHours(7, 0, 0, 0); if(d <= new Date()) d.setDate(d.getDate() + 1); return ymd(d) + "T07:00"; }
-let rElf = { msg: elfMsg(5), from: "Elfonzo", stars: 5, when: "now", at: nextSeven() };
+let rNote = { theme: "xmas", msg: themeMsg("xmas", 5), from: THEMES.xmas.from, stars: 5, when: "now", at: nextSeven() };
 const pendingList = () => Object.entries(rApprovals).filter(([, a]) => a && a.status === "pending" && a.date === today()).sort((x, y) => (x[1].ts || 0) - (y[1].ts || 0));
 function aprRow([id, a]){
   const k = rKids.find(x => x.id === a.kidId);
@@ -2316,9 +2374,9 @@ function initRemote(){
   root.addEventListener("click", remoteClick);
   const onEdit = e => {
     const id = e.target.id;
-    if(id === "emsg") rElf.msg = e.target.value;
-    if(id === "efrom") rElf.from = e.target.value;
-    if(id === "eat") rElf.at = e.target.value;
+    if(id === "emsg") rNote.msg = e.target.value;
+    if(id === "efrom") rNote.from = e.target.value;
+    if(id === "eat") rNote.at = e.target.value;
   };
   root.addEventListener("input", onEdit);
   root.addEventListener("change", onEdit);
@@ -2389,24 +2447,35 @@ function quickHTML(){
     <a class="qlink" style="margin-top:22px" href="?remote">Open the full Star Remote</a>`;
 }
 
-function elfHTML(){
+/* the hidden notes screen (opened from the ⚙️ Extras button) */
+function notesHTML(){
+  const th = themeOf(rNote.theme);
   const fmtAt = ms => new Date(ms).toLocaleString("en-NZ", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
   const list = Object.entries(rSurprises).filter(([, s]) => s).sort((a, b) => (a[1].at || 0) - (b[1].at || 0));
-  return `<h2>🎄 Elf surprise</h2>
-    <div class="elfcard">
-      <div class="small">A Christmas pop-up on the tablet that gives every kid stars.</div>
-      <div class="small" style="margin-top:10px">Message</div>
-      <textarea id="emsg" rows="3">${esc(rElf.msg)}</textarea>
+  return `<div class="rtitle"><b>✉️ Notes & surprises</b><button class="nclose" data-nclose>✕ Close</button></div>
+    <div class="small">Write a themed note that pops up on the tablet and gives every kid stars. Schedule it for later if you like.</div>
+    <h2>Theme</h2>
+    <div class="themes">${Object.entries(THEMES).map(([id, t]) => `<button class="thm ${id === rNote.theme ? "on" : ""}" data-theme="${id}" style="--a:${t.stripe[0]}"><span>${t.icon}</span>${esc(t.name)}</button>`).join("")}</div>
+    <h2>${th.icon} Your note</h2>
+    <div class="notecard" style="background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,${stripeCSS(th.stripe, 10)}) border-box">
+      <div class="small">Message</div>
+      <textarea id="emsg" rows="3">${esc(rNote.msg)}</textarea>
       <div class="small">Signed</div>
-      <input type="text" id="efrom" value="${esc(rElf.from)}">
+      <input type="text" id="efrom" value="${esc(rNote.from)}">
       <div class="small">Stars for each kid</div>
-      <div class="amt">${[1,2,3,5,10].map(n => `<button data-estars="${n}" class="${rElf.stars === n ? "on" : ""}">${n} ⭐</button>`).join("")}</div>
+      <div class="amt">${[0,1,2,3,5,10].map(n => `<button data-estars="${n}" class="${rNote.stars === n ? "on" : ""}">${n ? n + " ⭐" : "None"}</button>`).join("")}</div>
       <div class="small" style="margin-top:12px">When?</div>
-      <div class="amt"><button data-ewhen="now" class="${rElf.when === "now" ? "on" : ""}">Right now</button><button data-ewhen="later" class="${rElf.when === "later" ? "on" : ""}">📅 Pick a time</button></div>
-      ${rElf.when === "later" ? `<input type="datetime-local" id="eat" value="${esc(rElf.at)}">` : ""}
-      <button class="bigbtn xsend" data-esend>🎅 ${rElf.when === "now" ? "Send surprise now" : "Schedule surprise"}</button>
+      <div class="amt"><button data-ewhen="now" class="${rNote.when === "now" ? "on" : ""}">Right now</button><button data-ewhen="later" class="${rNote.when === "later" ? "on" : ""}">📅 Pick a time</button></div>
+      ${rNote.when === "later" ? `<input type="datetime-local" id="eat" value="${esc(rNote.at)}">` : ""}
+      <div class="nbtns">
+        <button class="npre" data-npreview>👀 Preview</button>
+        <button data-esend style="background:${th.btn}">${rNote.when === "now" ? "📨 Send now" : "📅 Schedule"}</button>
+      </div>
     </div>
-    ${list.length ? list.map(([id, s]) => `<div class="gi"><span style="font-size:26px">${s.done ? "✅" : "🎁"}</span><div class="txt">${s.done ? "Delivered" : "Coming"} ${esc(fmtAt(s.done && s.shownAt ? s.shownAt : s.at))} · ${+s.stars || 0} ⭐ each<div class="small">${esc(s.msg || "")} · ${esc(s.from || "")}</div></div><button data-edel="${esc(id)}">✕</button></div>`).join("") : ""}`;
+    <h2>Scheduled & sent</h2>
+    ${list.length ? list.map(([id, s]) => { const t = themeOf(s.theme); return `<div class="gi"><span style="font-size:26px">${s.done ? "✅" : t.icon}</span><div class="txt">${s.done ? "Delivered" : "Coming"} ${esc(fmtAt(s.done && s.shownAt ? s.shownAt : s.at))} · ${+s.stars || 0} ⭐ each<div class="small">${esc(t.name)} · ${esc(s.msg || "")} · ${esc(s.from || "")}</div></div><button data-edel="${esc(id)}">✕</button></div>`; }).join("")
+      : `<div class="small">Nothing scheduled yet.</div>`}
+    <button class="link soft" data-nclose>← Back to the Star Remote</button>`;
 }
 
 function remoteRender(force){
@@ -2432,6 +2501,8 @@ function remoteRender(force){
       <button class="bigbtn" data-connect>Connect</button>`;
   } else if(QUICK_KID){
     html = quickHTML();
+  } else if(rNotesOpen){
+    html = notesHTML();
   } else {
     const todays = Object.entries(gifts).sort((a,b) => (b[1].ts||0) - (a[1].ts||0));
     const kidCount = id => todays.reduce((a,[,g]) => a + (g.kidId === id ? (+g.stars||0) : 0), 0);
@@ -2447,7 +2518,6 @@ function remoteRender(force){
       <div class="rtitle"><b>⭐ Star Remote</b><span class="small">from ${esc(fam.name)} · ${statusText()}</span></div>
       ${apHTML}
       ${pauseHTML}
-      ${elfHTML()}
       <h2>Who's been great?</h2>
       ${rKids.length ? `<div class="rkids">${rKids.map(k => `<button class="rkid ${rSel===k.id?"on":""}" style="--c:${esc(k.color)}" data-rk="${esc(k.id)}">
           <span class="em">${esc(k.emoji)}</span>${esc(k.name)}<span class="small">⭐ ${kidCount(k.id)} from parents today</span></button>`).join("")}</div>`
@@ -2465,6 +2535,7 @@ function remoteRender(force){
       ${rKids.length ? `<h2>📲 One-tap buttons</h2>
         <div class="small" style="margin-bottom:8px">Open a kid's button, then use Add to Home Screen. Do this on each parent's phone.</div>
         <div class="qlinks">${rKids.map(k => `<a class="qlink" href="?remote&kid=${encodeURIComponent(k.id)}">${esc(k.emoji)} ${esc(k.name)}'s button</a>`).join("")}</div>` : ""}
+      <button class="extras" data-nopen>⚙️ Extras</button>
       <button class="link soft" data-resetup>Change family code or name</button>`;
   }
   root.innerHTML = `<div class="in">${html}</div>`;
@@ -2496,20 +2567,21 @@ function quickSend(reason){
 
 function sendSurprise(){
   if(!famRef){ toast("Still connecting… try again in a moment"); return; }
-  const msg = (rElf.msg || "").trim();
+  const msg = (rNote.msg || "").trim();
   if(!msg){ toast("Add a message first"); return; }
   let at = Date.now();
-  if(rElf.when === "later"){
-    const t = new Date(rElf.at).getTime();
-    if(!rElf.at || isNaN(t)){ toast("Pick a date and time"); return; }
-    if(t < Date.now() && !confirm("That time has already passed. Send the surprise now?")) return;
+  if(rNote.when === "later"){
+    const t = new Date(rNote.at).getTime();
+    if(!rNote.at || isNaN(t)){ toast("Pick a date and time"); return; }
+    if(t < Date.now() && !confirm("That time has already passed. Send the note now?")) return;
     at = Math.max(t, Date.now());
   }
-  famRef.child("surprises").push().set({ at, stars: rElf.stars, msg, from: (rElf.from || "Elfonzo").trim(), by: fam.name, created: Date.now(), done: false })
-    .then(() => toast(rElf.when === "later" ? "📅 Surprise scheduled!" : "🎄 Surprise sent!"))
+  const th = themeOf(rNote.theme);
+  famRef.child("surprises").push().set({ at, theme: rNote.theme, stars: rNote.stars, msg, from: (rNote.from || th.from).trim(), by: fam.name, created: Date.now(), done: false })
+    .then(() => toast(rNote.when === "later" ? "📅 Note scheduled!" : "📨 Note sent!"))
     .catch(onSyncError);
   unlockAudio(); tone([784, 988, 1175], .1);
-  burst(innerWidth/2, innerHeight*.4, 50, XMAS_COLS);
+  burst(innerWidth/2, innerHeight*.4, 50, themeCols(th));
 }
 
 function remoteClick(e){
@@ -2548,16 +2620,28 @@ function remoteClick(e){
     unlockAudio(); tone([523, 784], .1);
     return;
   }
-  if(t.dataset.estars){
-    const n = +t.dataset.estars;
-    if((rElf.msg || "").trim() === elfMsg(rElf.stars)) rElf.msg = elfMsg(n);
-    rElf.stars = n; remoteRender(true); return;
+  if(t.dataset.nopen !== undefined){ rNotesOpen = true; remoteRender(true); const r = document.getElementById("remote"); if(r) r.scrollTop = 0; return; }
+  if(t.dataset.nclose !== undefined){ rNotesOpen = false; remoteRender(true); const r = document.getElementById("remote"); if(r) r.scrollTop = 0; return; }
+  if(t.dataset.theme){
+    const oldT = themeOf(rNote.theme), id = t.dataset.theme, newT = themeOf(id);
+    if((rNote.msg || "").trim() === themeMsg(rNote.theme, rNote.stars)) rNote.msg = themeMsg(id, rNote.stars);
+    if((rNote.from || "").trim() === oldT.from || !(rNote.from || "").trim()) rNote.from = newT.from;
+    rNote.theme = id; remoteRender(true); return;
   }
-  if(t.dataset.ewhen){ rElf.when = t.dataset.ewhen; if(rElf.when === "later" && !rElf.at) rElf.at = nextSeven(); remoteRender(true); return; }
+  if(t.dataset.estars !== undefined){
+    const n = +t.dataset.estars;
+    if((rNote.msg || "").trim() === themeMsg(rNote.theme, rNote.stars)) rNote.msg = themeMsg(rNote.theme, n);
+    rNote.stars = n; remoteRender(true); return;
+  }
+  if(t.dataset.ewhen){ rNote.when = t.dataset.ewhen; if(rNote.when === "later" && !rNote.at) rNote.at = nextSeven(); remoteRender(true); return; }
+  if(t.dataset.npreview !== undefined){
+    showSurprisePopup({ theme: rNote.theme, msg: rNote.msg, from: rNote.from, stars: rNote.stars }, { preview: true, kids: rKids });
+    return;
+  }
   if(t.dataset.esend !== undefined){ sendSurprise(); return; }
   if(t.dataset.edel){
     const s = rSurprises[t.dataset.edel];
-    if(!confirm(s && !s.done ? "Cancel this surprise? It won't pop up." : "Remove this from the list?")) return;
+    if(!confirm(s && !s.done ? "Cancel this note? It won't pop up." : "Remove this from the list?")) return;
     if(famRef) famRef.child("surprises/" + t.dataset.edel).remove().catch(onSyncError);
     return;
   }
