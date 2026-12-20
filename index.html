@@ -1973,14 +1973,12 @@ function showNextSurprise(){
   ov.addEventListener("click", e => {
     if(!e.target.closest("[data-xclose]")) return;
     ov.remove();
-    try{ speechSynthesis.cancel(); }catch(err){}
     setTimeout(showNextSurprise, 400);
   });
   document.body.appendChild(ov);
   unlockAudio(); jingle();
   for(let i = 0; i < 6; i++) setTimeout(() => burst(Math.random()*innerWidth, innerHeight*.3, 60, XMAS_COLS), i*220);
   try{ navigator.vibrate && navigator.vibrate([40,60,40,60,40]); }catch(e){}
-  setTimeout(() => speak(`${s.msg || ""} Love, ${from}`, .95, 1.6), 3600);
 }
 
 /* ---------- STAR REMOTE (parents' phones: open the link with ?remote, or ?remote&kid=... for a one-tap kid button) ---------- */
