@@ -70,6 +70,13 @@ h2{font-size:21px;margin:28px 0 8px}
 .empty{color:var(--muted);font-weight:700}
 .foot{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
 .foot button{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;font-size:15px;text-decoration:underline}
+/* pause (break) screen on the tablet */
+.pauseov{position:fixed;top:0;left:0;right:0;height:var(--apph,100vh);z-index:90;background:rgba(43,35,64,.95);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;touch-action:none}
+.pauseov .pbig{font-size:120px;line-height:1;animation:float 2.6s ease-in-out infinite}
+.pauseov h2{font-size:36px;margin:18px 0 6px}
+.pauseov .pmsg{font-size:24px;font-weight:800;margin:6px 0;max-width:600px}
+.pauseov .pwho{font-size:18px;font-weight:700;opacity:.8;margin-top:8px}
+.pauseov .pgrown{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:none;border:none;color:rgba(255,255,255,.4);font:inherit;font-size:13px;text-decoration:underline;white-space:nowrap}
 /* timed chore page */
 .tcard{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.06);margin-top:8px}
 .tinput{flex:1;min-width:0;font:inherit;font-size:18px;padding:10px 12px;border:2px solid #eee2d2;border-radius:12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
@@ -269,6 +276,9 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .rrow input{margin:0 !important}
 .rrow button{border:none;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;background:var(--ink);color:#fff}
 .bigbtn{display:block;width:100%;border:none;border-radius:18px;padding:16px;font:inherit;font-weight:900;font-size:19px;background:var(--done);color:#fff;margin-top:6px}
+.pausebox{background:#ffe3e3;border-radius:16px;padding:12px 14px;font-weight:800;margin-bottom:6px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbtns button{border:none;border-radius:16px;padding:14px 6px;font:inherit;font-weight:800;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.07)}
 /* one-tap kid buttons */
 .qhead{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 2px}
 .qem{font-size:64px;line-height:1}
@@ -618,7 +628,7 @@ function normalize(c){
 /* ---------- storage ---------- */
 const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family",
       HIST_KEY = "kid-routines-history", JAR_KEY = "kid-routines-jars", LASTBK_KEY = "kid-routines-last-backup",
-      TIMER_KEY = "kid-routines-timer",
+      TIMER_KEY = "kid-routines-timer", PAUSE_KEY = "kid-routines-pause", PAUSE_OVR_KEY = "kid-routines-pause-override",
       RKIDS_KEY = "kid-routines-remote-kids", RREASONS_KEY = "kid-routines-remote-reasons", QTIP_KEY = "kid-routines-remote-tip";
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 const newDay = () => ({ date: today(), done: {}, alloc: {}, allocP: {}, giftSeen: {}, timed: [] });
@@ -1427,6 +1437,7 @@ function bind(el){
 }
 
 function complete(key, knob){
+  if(isPaused()) return;
   const k = K();
   const before = new Set(unlocked(k).map(u => u.key));
   const r = cfg.routines.find(x => x.tasks.some(t => t.id === key));
@@ -1607,7 +1618,7 @@ function renderEditor(){
 
       <h4 class="sect">📱 Star remote (parents' phones)</h4>
       ${!FB_CFG ? `<div class="warn">Firebase isn't set up yet. Follow the setup steps, then paste your firebaseConfig into index.html where it says "PASTE YOUR firebaseConfig".</div>` : `
-        <div class="hint">Parents' phones can send stars to the kids. Use the same family code here and on each phone, and keep it private.</div>
+        <div class="hint">Parents' phones can send stars to the kids and pause this app. Use the same family code here and on each phone, and keep it private.</div>
         <div class="row"><label>Family code</label><input type="text" id="famcode" value="${esc(famDraftCode)}" placeholder="e.g. k7f3-m2qp-9xvd-4hr8"><button class="mv wide" data-act="gencode">New</button></div>
         <div class="hint">Status: ${statusText()}</div>
         <div class="hint">On each parent's phone, open this link, enter the code and your name, then Add to Home Screen:</div>
@@ -1788,7 +1799,7 @@ function openPicker(onChoose){
 }
 
 /* ---------- Firebase connection (shared by tablet and remote) ---------- */
-let syncStatus = "off", famRef = null, giftsQuery = null, kidsRef = null, reasonsRef = null;
+let syncStatus = "off", famRef = null, giftsQuery = null, kidsRef = null, reasonsRef = null, pauseRef = null;
 const normCode = s => String(s || "").trim().toLowerCase().replace(/\s+/g, "");
 function genCode(){
   const a = "abcdefghjkmnpqrstuvwxyz23456789", arr = new Uint32Array(16);
@@ -1803,9 +1814,14 @@ async function connect(){
   if(giftsQuery){ giftsQuery.off(); giftsQuery = null; }
   if(kidsRef){ kidsRef.off(); kidsRef = null; }
   if(reasonsRef){ reasonsRef.off(); reasonsRef = null; }
+  if(pauseRef){ pauseRef.off(); pauseRef = null; }
   famRef = null; gifts = {};
   if(!FB_CFG || typeof firebase === "undefined"){ syncStatus = "noconfig"; return refreshUI(); }
-  if(!fam.code || fam.code.length < 16){ syncStatus = "nocode"; return refreshUI(); }
+  if(!fam.code || fam.code.length < 16){
+    syncStatus = "nocode";
+    if(!REMOTE){ pauseState = null; put(PAUSE_KEY, null); applyPause(); }
+    return refreshUI();
+  }
   syncStatus = "connecting"; refreshUI();
   try{
     if(!firebase.apps.length) firebase.initializeApp(FB_CFG);
@@ -1841,12 +1857,56 @@ function attachTablet(){
     fresh.forEach(([, g]) => giftQueue.push(g));
     showNextGift();
   }, onSyncError);
+  pauseRef = famRef.child("pause");
+  pauseRef.on("value", s => { pauseState = s.val(); put(PAUSE_KEY, pauseState); applyPause(); }, onSyncError);
+}
+
+/* ---------- pause (set from a parent's phone) ---------- */
+let pauseState = get(PAUSE_KEY), lastPauseHTML = "";
+function isPaused(){
+  const p = pauseState;
+  return !!(p && p.on && (!p.until || Date.now() < p.until) && get(PAUSE_OVR_KEY) !== p.ts);
+}
+function pauseUntilText(p){
+  return p && p.until ? "until " + new Date(p.until).toLocaleTimeString("en-NZ", { hour: "numeric", minute: "2-digit" }) : "until a grown-up turns it back on";
+}
+function applyPause(){
+  if(REMOTE) return;
+  let ov = document.getElementById("pauseov");
+  if(isPaused()){
+    const p = pauseState;
+    if(!ov){
+      ov = document.createElement("div"); ov.id = "pauseov"; ov.className = "pauseov";
+      ov.addEventListener("click", e => { if(e.target.closest("[data-pgrown]")) grownUnlock(); });
+      document.body.appendChild(ov); lastPauseHTML = "";
+      try{ speechSynthesis.cancel(); }catch(e){}
+      if(tmr.phase === "running") pauseTimer();
+    }
+    const html = `<div class="pbig">⏸️</div><h2>Time for a break!</h2>
+      ${p.msg ? `<p class="pmsg">${esc(p.msg)}</p>` : ""}
+      <div class="pwho">Paused by ${esc(p.by || "a grown-up")} ${esc(pauseUntilText(p))}</div>
+      <button class="pgrown" data-pgrown>Grown-ups: no phone handy?</button>`;
+    if(html !== lastPauseHTML){ ov.innerHTML = html; lastPauseHTML = html; }
+  } else if(ov){
+    ov.remove(); lastPauseHTML = "";
+    unlockAudio(); tone([523,784,1047], .1);
+    render();
+  }
+}
+function grownUnlock(){
+  const v = prompt("Grown-ups: enter the family code to unpause this tablet.\n(Find it on your phone: Star Remote → Change family code or name.)");
+  if(v == null) return;
+  if(fam.code && normCode(v) === fam.code){
+    put(PAUSE_OVR_KEY, pauseState ? pauseState.ts : null);
+    if(famRef) famRef.child("pause").remove().catch(() => {});
+    applyPause();
+  } else alert("That code doesn't match.");
 }
 
 /* ---------- STAR REMOTE (parents' phones: open the link with ?remote, or ?remote&kid=... for a one-tap kid button) ---------- */
 const toArr = v => Array.isArray(v) ? v.filter(Boolean) : v ? Object.values(v).filter(Boolean) : [];
 let rKids = toArr(get(RKIDS_KEY)), rReasons = get(RREASONS_KEY), rSel = null, rAmt = 1, rEdit = false, rSetup = false;
-let qStep = "amt", qAmt = 1, qLast = null, iconSetFor = "";
+let qStep = "amt", qAmt = 1, qLast = null, iconSetFor = "", lastPausedFlag = null;
 const reasonsList = () => rReasons && rReasons.length ? rReasons : DEFAULT_REASONS;
 
 function attachRemote(){
@@ -1860,6 +1920,8 @@ function attachRemote(){
     Object.entries(val).forEach(([id, g]) => { if(g && g.date === today()) gifts[id] = g; });
     remoteRender();
   }, onSyncError);
+  pauseRef = famRef.child("pause");
+  pauseRef.on("value", s => { pauseState = s.val(); lastPausedFlag = isPaused(); remoteRender(); }, onSyncError);
 }
 
 function initRemote(){
@@ -1868,8 +1930,10 @@ function initRemote(){
   const root = document.createElement("div"); root.id = "remote";
   document.body.appendChild(root);
   root.addEventListener("click", remoteClick);
+  pauseState = null;
   remoteRender();
   connect();
+  setInterval(() => { const f = isPaused(); if(f !== lastPausedFlag){ lastPausedFlag = f; remoteRender(); } }, 10000);
 }
 
 async function setKidIcon(k){
@@ -1925,6 +1989,7 @@ function quickHTML(){
     `<div class="qtip"><span>📲 Add this page to your home screen for a one-tap ${esc(k.name)} button.</span><button data-qtipx>✕</button></div>`;
   return `<div class="qhead"><span class="qem">${esc(k.emoji)}</span><b>${esc(k.name)}</b></div>
     <div class="small" style="text-align:center">${statusText()} · ⭐ ${sentToday} from parents today</div>
+    ${isPaused() ? `<div class="warn" style="margin-top:10px;text-align:center">⏸ The kids' app is paused ${esc(pauseUntilText(pauseState))}</div>` : ""}
     ${body}${tip}
     <a class="qlink" style="margin-top:22px" href="?remote">Open the full Star Remote</a>`;
 }
@@ -1933,6 +1998,8 @@ function remoteRender(){
   const root = document.getElementById("remote"); if(!root) return;
   const nr = root.querySelector("#newreason");
   const keep = nr ? nr.value : "";
+  const pm = root.querySelector("#pmsg");
+  const keepMsg = pm ? pm.value : "";
   document.body.style.setProperty("--bg", "#f3e3ff");
   const selKid = rKids.find(k => k.id === rSel);
   document.body.style.setProperty("--kc", selKid ? selKid.color : "#9b5de5");
@@ -1943,7 +2010,7 @@ function remoteRender(){
   } else if(!fam.code || !fam.name || rSetup){
     html = `<div class="rtitle"><b>⭐ Star Remote</b></div>
       <p class="small">Enter the family code from the kids' tablet (⚙️ Settings → Star remote) and the name the kids will see.</p>
-      <div class="small">Family code</div><input type="text" id="rcode" value="${esc(fam.code)}" placeholder="xxxx-xxxx-xxxx-xxxx" autocapitalize="off" autocomplete="off">
+      <div class="small">Family code</div><input type="text" id="rcode" value="${esc(fam.name ? fam.code : "")}" placeholder="xxxx-xxxx-xxxx-xxxx" autocapitalize="off" autocomplete="off">
       <div class="small">Your name</div><input type="text" id="rname" value="${esc(fam.name)}" placeholder="e.g. Mum, Dad">
       <button class="bigbtn" data-connect>Connect</button>`;
   } else if(QUICK_KID){
@@ -1951,8 +2018,15 @@ function remoteRender(){
   } else {
     const todays = Object.entries(gifts).sort((a,b) => (b[1].ts||0) - (a[1].ts||0));
     const kidCount = id => todays.reduce((a,[,g]) => a + (g.kidId === id ? (+g.stars||0) : 0), 0);
+    const pauseHTML = `<h2>⏸ Pause the kids' app</h2>` + (isPaused()
+      ? `<div class="pausebox">⏸ Paused by ${esc(pauseState.by || "?")} ${esc(pauseUntilText(pauseState))}${pauseState.msg ? `<div class="small">"${esc(pauseState.msg)}"</div>` : ""}</div>
+         <button class="bigbtn" data-unpause>▶ Unpause now</button>`
+      : `<div class="small" style="margin-bottom:4px">Stops all earning on the tablet. It shows a break screen that only a parent's phone can take away.</div>
+         <input type="text" id="pmsg" placeholder="Message for the kids (optional)" value="${esc(keepMsg)}">
+         <div class="pbtns">${[["30","30 min"],["60","1 hour"],["today","Rest of today"],["manual","Until I unpause"]].map(([v,l]) => `<button data-pause="${v}">${l}</button>`).join("")}</div>`);
     html = `
       <div class="rtitle"><b>⭐ Star Remote</b><span class="small">from ${esc(fam.name)} · ${statusText()}</span></div>
+      ${pauseHTML}
       <h2>Who's been great?</h2>
       ${rKids.length ? `<div class="rkids">${rKids.map(k => `<button class="rkid ${rSel===k.id?"on":""}" style="--c:${esc(k.color)}" data-rk="${esc(k.id)}">
           <span class="em">${esc(k.emoji)}</span>${esc(k.name)}<span class="small">⭐ ${kidCount(k.id)} from parents today</span></button>`).join("")}</div>`
@@ -2006,6 +2080,25 @@ function remoteClick(e){
     if(code.length < 16){ toast("That code looks too short"); return; }
     if(!name){ toast("Add your name"); return; }
     fam = { code, name }; put(FAM_KEY, fam); rSetup = false; connect(); return;
+  }
+  if(t.dataset.pause){
+    if(!famRef){ toast("Still connecting… try again in a moment"); return; }
+    const v = t.dataset.pause, now = Date.now();
+    let until = 0;
+    if(v === "today"){ const d = new Date(); d.setHours(24, 0, 0, 0); until = d.getTime(); }
+    else if(v !== "manual") until = now + (+v) * 60000;
+    const pmEl = document.getElementById("pmsg");
+    const msg = pmEl ? pmEl.value.trim() : "";
+    famRef.child("pause").set({ on: true, by: fam.name, ts: now, until, msg })
+      .then(() => toast("⏸ Kids' app paused")).catch(onSyncError);
+    unlockAudio(); tone([660, 440], .1);
+    return;
+  }
+  if(t.dataset.unpause !== undefined){
+    if(!famRef){ toast("Still connecting… try again in a moment"); return; }
+    famRef.child("pause").remove().then(() => toast("▶ Kids' app is back on")).catch(onSyncError);
+    unlockAudio(); tone([523, 784], .1);
+    return;
   }
   if(t.dataset.qamt){ qAmt = +t.dataset.qamt; qStep = "why"; unlockAudio(); tone([660], .05); remoteRender(); return; }
   if(t.dataset.qrs !== undefined){ quickSend(reasonsList()[+t.dataset.qrs]); return; }
@@ -2083,7 +2176,7 @@ if(REMOTE){
 } else {
   bindTimer();
   document.addEventListener("visibilitychange", ()=>{
-    if(!document.hidden && !document.getElementById("ed")){ tab = autoTab(); lastAuto = tab; render(); }
+    if(!document.hidden && !document.getElementById("ed")){ tab = autoTab(); lastAuto = tab; render(); applyPause(); }
   });
   setInterval(()=>{
     if(sliding) return;
@@ -2093,7 +2186,9 @@ if(REMOTE){
     else if(tab >= 0 && !visibleNow(cfg.routines[tab])) render();
   }, 30000);
   setInterval(tickTimer, 250);
+  setInterval(applyPause, 5000);
   render();
+  applyPause();
   connect();
   if(tmr.phase === "award") setTimeout(openAward, 600);
 }
