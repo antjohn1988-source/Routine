@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fff8ef">
 <title>Our Routines</title>
-<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff8a3d'/%3E%3Cpath d='M50 20L58.8 41.9L82.3 43.5L64.3 58.6L70 81.5L50 69L30 81.5L35.7 58.6L17.7 43.5L41.2 41.9Z' fill='%23fff' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff8a3d'/%3E%3Cpath d='M50 20L58.8 41.9L82.3 43.5L64.3 58.6L70 81.5L50 69L30 81.5L35.7 58.6L17.7 43.5L41.2 41.9Z' fill='%23fff' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link id="icon192" rel="icon" sizes="192x192" href="routines-icon.png">
 <link id="touchicon" rel="apple-touch-icon" href="routines-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,6 +220,7 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .amt button.on{border-color:var(--kc);background:#fff8d6}
 .reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .reason{border:none;border-radius:16px;padding:14px 10px;font:inherit;font-weight:800;font-size:16px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.07);color:var(--ink);text-align:left}
+.reasons.bigr .reason{font-size:18px;padding:18px 12px}
 .reason.editing{background:#ffe3e3}
 .sendplain{display:block;width:100%;margin-top:12px;border:none;border-radius:18px;padding:16px;font:inherit;font-weight:900;font-size:18px;background:var(--kc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .gi{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin:6px 0;font-weight:800}
@@ -230,6 +231,27 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .rrow input{margin:0 !important}
 .rrow button{border:none;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;background:var(--ink);color:#fff}
 .bigbtn{display:block;width:100%;border:none;border-radius:18px;padding:16px;font:inherit;font-weight:900;font-size:19px;background:var(--done);color:#fff;margin-top:6px}
+/* one-tap kid buttons */
+.qhead{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 2px}
+.qem{font-size:64px;line-height:1}
+.qhead b{font-size:34px}
+.qq{text-align:center;font-size:26px;margin:22px 0 12px}
+.qamt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qamt button{border:none;border-radius:24px;padding:20px 8px;font:inherit;font-weight:900;font-size:44px;background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.1)}
+.qamt button small{display:block;font-size:18px;margin-top:2px}
+.qback{border:none;background:none;font:inherit;font-weight:800;color:var(--muted);font-size:16px;margin:14px auto 0;display:block;text-decoration:underline}
+.qsent{text-align:center;margin-top:24px}
+.qsent .big{font-size:96px;line-height:1;animation:boing .5s cubic-bezier(.3,1.6,.5,1)}
+.qsent h2{font-size:28px;margin:10px 0 4px}
+.qbtns{display:flex;gap:10px;margin-top:22px}
+.qbtns button{flex:1;border:none;border-radius:18px;padding:16px;font:inherit;font-weight:900;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.qundo{background:#fff;color:var(--ink)}
+.qmore{background:var(--kc);color:#fff}
+.qtip{margin-top:26px;background:rgba(255,255,255,.75);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;color:var(--muted);display:flex;gap:8px;align-items:center}
+.qtip span{flex:1}
+.qtip button{border:none;background:none;font-size:18px;color:var(--muted)}
+.qlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.qlink{display:block;text-decoration:none;text-align:center;background:#fff;border-radius:16px;padding:12px;font-weight:800;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.07)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:12px 14px 12px 20px;font-weight:800;z-index:70;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:slideup .25s ease-out;max-width:92vw}
 .toast button{background:#fff;color:var(--ink);border:none;border-radius:99px;padding:8px 14px;font:inherit;font-weight:900}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.08)}75%{transform:rotate(10deg) scale(1.08)}}
@@ -258,12 +280,19 @@ function fitHeight(){ document.documentElement.style.setProperty("--apph", windo
 fitHeight();
 window.addEventListener("resize", fitHeight);
 window.addEventListener("orientationchange", function(){ setTimeout(fitHeight, 300); });
-/* the Star Remote gets its own tab icon (set early so bookmarks pick it up) */
+/* the Star Remote (and each kid's one-tap button) gets its own name and icon, set early so home screen shortcuts pick it up */
 if(location.search.indexOf("remote") !== -1){
   document.getElementById("favicon").href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%239b5de5'/%3E%3Cpath d='M50 20L58.8 41.9L82.3 43.5L64.3 58.6L70 81.5L50 69L30 81.5L35.7 58.6L17.7 43.5L41.2 41.9Z' fill='%23ffd23f' stroke='%23ffd23f' stroke-width='6' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fff'/%3E%3Ccircle cx='82' cy='22' r='4' fill='%23fff'/%3E%3Ccircle cx='84' cy='80' r='4' fill='%23fff'/%3E%3C/svg%3E";
   document.getElementById("icon192").href = "remote-icon.png";
   document.getElementById("touchicon").href = "remote-icon.png";
   document.title = "Star Remote";
+  try{
+    var qk = new URLSearchParams(location.search).get("kid");
+    if(qk){
+      var cached = JSON.parse(localStorage.getItem("kid-routines-remote-kids") || "[]");
+      for(var i = 0; i < cached.length; i++){ if(cached[i] && cached[i].id === qk){ document.title = "⭐ " + cached[i].name; } }
+    }
+  }catch(e){}
 }
 </script>
 
@@ -299,7 +328,10 @@ const firebaseConfig = {
 
 <script>
 const FB_CFG = (typeof firebaseConfig !== "undefined") ? firebaseConfig : null;
-const REMOTE = new URLSearchParams(location.search).has("remote");
+const QS = new URLSearchParams(location.search);
+const REMOTE = QS.has("remote");
+const QUICK_KID = REMOTE ? QS.get("kid") : null;
+const STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -514,7 +546,8 @@ function normalize(c){
 
 /* ---------- storage ---------- */
 const CFG_KEY = "kid-routines-config-v2", DAY_KEY = "kid-routines-day-v2", FAM_KEY = "kid-routines-family",
-      HIST_KEY = "kid-routines-history", JAR_KEY = "kid-routines-jars";
+      HIST_KEY = "kid-routines-history", JAR_KEY = "kid-routines-jars",
+      RKIDS_KEY = "kid-routines-remote-kids", RREASONS_KEY = "kid-routines-remote-reasons", QTIP_KEY = "kid-routines-remote-tip";
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 const newDay = () => ({ date: today(), done: {}, alloc: {}, allocP: {}, giftSeen: {} });
 function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
@@ -626,9 +659,7 @@ const allDone = (k, r) => r.tasks.length > 0 && doneIn(k, r) === r.tasks.length;
 const routineOpen = (k, r) => hasReward(r) && r.tasks.length > 0 && doneIn(k, r) >= needOf(r);
 const routineTick = (k, r) => hasReward(r) ? routineOpen(k, r) : allDone(k, r);
 const starsOf = k => allTasks().reduce((s,t) => s + (isDone(k, t.id) ? (+t.stars || 0) : 0), 0) + giftStarsOf(k);
-/* stars currently in a jar (daily jars: today; other jars: kept across days) */
 const allocOf = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (bank.alloc[k.id + ":" + s.id] || 0);
-/* stars this kid put into a jar today (only these can be taken back out) */
 const todayIn = (k, s) => isDaily(s) ? (state.alloc[k.id + ":" + s.id] || 0) : (state.allocP[k.id + ":" + s.id] || 0);
 const spentOf = k => cfg.starRewards.reduce((a,s) => a + todayIn(k, s), 0);
 const availOf = k => Math.max(0, starsOf(k) - spentOf(k));
@@ -639,7 +670,6 @@ function unlocked(k){
   cfg.starRewards.forEach(s => { if(rewardOpen(s, k)) out.push({ key: "s"+s.id, icon: s.icon, name: s.name, together: isTogether(s) }); });
   return out;
 }
-/* if a task gets undone, pull today's stars back out of jars (unfinished jars first) */
 function reconcile(k){
   let excess = spentOf(k) - starsOf(k); if(excess <= 0) return false;
   const order = [...cfg.starRewards].sort((a,b) => (rewardOpen(a,k)?1:0) - (rewardOpen(b,k)?1:0));
@@ -656,7 +686,6 @@ function reconcile(k){
   if(bankChanged) putBank();
   return true;
 }
-/* empty "until a set day" jars on the chosen morning */
 function checkResets(){
   const d = new Date(), td = ymd(d); let changed = false;
   cfg.starRewards.forEach(s => {
@@ -1264,7 +1293,6 @@ function renderEditor(){
   ed.querySelector(".edbody").scrollTop = scroll;
 }
 
-/* when a jar's "stars stay" setting changes, move any stars across so nothing is lost */
 function migrateJarKeeps(oldCfg, newCfg){
   const oldKeep = {}; oldCfg.starRewards.forEach(s => oldKeep[s.id] = s.keep || "day");
   newCfg.starRewards.forEach(s => {
@@ -1439,16 +1467,17 @@ function attachTablet(){
   }, onSyncError);
 }
 
-/* ---------- STAR REMOTE (parents' phones: open the link with ?remote) ---------- */
-let rKids = [], rReasons = null, rSel = null, rAmt = 1, rEdit = false, rSetup = false;
+/* ---------- STAR REMOTE (parents' phones: open the link with ?remote, or ?remote&kid=... for a one-tap kid button) ---------- */
 const toArr = v => Array.isArray(v) ? v.filter(Boolean) : v ? Object.values(v).filter(Boolean) : [];
+let rKids = toArr(get(RKIDS_KEY)), rReasons = get(RREASONS_KEY), rSel = null, rAmt = 1, rEdit = false, rSetup = false;
+let qStep = "amt", qAmt = 1, qLast = null, iconSetFor = "";
 const reasonsList = () => rReasons && rReasons.length ? rReasons : DEFAULT_REASONS;
 
 function attachRemote(){
   kidsRef = famRef.child("kids");
-  kidsRef.on("value", s => { rKids = toArr(s.val()); remoteRender(); }, onSyncError);
+  kidsRef.on("value", s => { rKids = toArr(s.val()); put(RKIDS_KEY, rKids); remoteRender(); }, onSyncError);
   reasonsRef = famRef.child("reasons");
-  reasonsRef.on("value", s => { rReasons = toArr(s.val()); remoteRender(); }, onSyncError);
+  reasonsRef.on("value", s => { rReasons = toArr(s.val()); put(RREASONS_KEY, rReasons); remoteRender(); }, onSyncError);
   giftsQuery = famRef.child("gifts").limitToLast(300);
   giftsQuery.on("value", s => {
     const val = s.val() || {}; gifts = {};
@@ -1458,10 +1487,8 @@ function attachRemote(){
 }
 
 function initRemote(){
-  document.title = "Star Remote";
+  if(!QUICK_KID) document.title = "Star Remote";
   document.getElementById("app").style.display = "none";
-  document.body.style.setProperty("--bg", "#f3e3ff");
-  document.body.style.setProperty("--kc", "#9b5de5");
   const root = document.createElement("div"); root.id = "remote";
   document.body.appendChild(root);
   root.addEventListener("click", remoteClick);
@@ -1469,12 +1496,71 @@ function initRemote(){
   connect();
 }
 
+/* each kid's one-tap button gets its own home screen icon: their emoji on their colour */
+async function setKidIcon(k){
+  const sig = k.id + k.emoji + k.color;
+  if(iconSetFor === sig) return;
+  iconSetFor = sig;
+  try{ if(document.fonts && document.fonts.load) await document.fonts.load('300px "Noto Color Emoji"', k.emoji); }catch(e){}
+  try{
+    const c = document.createElement("canvas"); c.width = c.height = 512;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 512, 512);
+    g.addColorStop(0, tint(k.color, .25)); g.addColorStop(1, k.color);
+    x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = '300px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+    x.fillText(k.emoji, 256, 280);
+    const st = new Path2D(starD(420, 410, 70));
+    x.lineJoin = "round"; x.lineWidth = 16; x.fillStyle = x.strokeStyle = "#ffd23f";
+    x.fill(st); x.stroke(st);
+    const url = c.toDataURL("image/png");
+    ["favicon", "icon192", "touchicon"].forEach(id => { const l = document.getElementById(id); if(l){ l.removeAttribute("type"); l.href = url; } });
+  }catch(e){}
+}
+
+function quickHTML(){
+  const k = rKids.find(x => x.id === QUICK_KID);
+  if(!k){
+    return `<div class="rtitle"><b>⭐ Star Remote</b></div>
+      <div class="warn" style="margin-top:16px">${syncStatus === "connecting" || syncStatus === "off" ? "Loading…" : "Can't find this kid. They may have been removed or renamed on the tablet."}</div>
+      <a class="qlink" href="?remote">Open the full Star Remote</a>`;
+  }
+  document.body.style.setProperty("--kc", k.color);
+  document.body.style.setProperty("--bg", tint(k.color, .86));
+  document.title = "⭐ " + k.name;
+  setKidIcon(k);
+  const sentToday = Object.values(gifts).reduce((a,g) => a + (g.kidId === k.id ? (+g.stars||0) : 0), 0);
+  let body;
+  if(qStep === "sent" && qLast){
+    body = `<div class="qsent"><div class="big">🌟</div>
+      <h2>Sent ${qLast.amt} ⭐ to ${esc(k.name)}!</h2>
+      <div class="small">${esc(qLast.reason || "No reason")}</div>
+      <div class="qbtns"><button class="qundo" data-qundo>↩ Undo</button><button class="qmore" data-qmore>Send more</button></div></div>`;
+  } else if(qStep === "why"){
+    body = `<h2 class="qq">${qAmt} ⭐ for what?</h2>
+      <div class="reasons bigr">${reasonsList().map((r,i) => `<button class="reason" data-qrs="${i}">${esc(r)}</button>`).join("")}</div>
+      <button class="sendplain" data-qsend>Send without a reason</button>
+      <button class="qback" data-qback>← Change number</button>`;
+  } else {
+    body = `<h2 class="qq">How many stars?</h2>
+      <div class="qamt">${[1,2,3,5].map(n => `<button data-qamt="${n}">${n}<small>${"⭐".repeat(n)}</small></button>`).join("")}</div>`;
+  }
+  const tip = (STANDALONE || get(QTIP_KEY)) ? "" :
+    `<div class="qtip"><span>📲 Add this page to your home screen for a one-tap ${esc(k.name)} button.</span><button data-qtipx>✕</button></div>`;
+  return `<div class="qhead"><span class="qem">${esc(k.emoji)}</span><b>${esc(k.name)}</b></div>
+    <div class="small" style="text-align:center">${statusText()} · ⭐ ${sentToday} from parents today</div>
+    ${body}${tip}
+    <a class="qlink" style="margin-top:22px" href="?remote">Open the full Star Remote</a>`;
+}
+
 function remoteRender(){
   const root = document.getElementById("remote"); if(!root) return;
   const nr = root.querySelector("#newreason");
   const keep = nr ? nr.value : "";
+  document.body.style.setProperty("--bg", "#f3e3ff");
   const selKid = rKids.find(k => k.id === rSel);
-  if(selKid) document.body.style.setProperty("--kc", selKid.color); else document.body.style.setProperty("--kc", "#9b5de5");
+  document.body.style.setProperty("--kc", selKid ? selKid.color : "#9b5de5");
   let html;
   if(!FB_CFG){
     html = `<div class="rtitle"><b>⭐ Star Remote</b></div>
@@ -1485,6 +1571,8 @@ function remoteRender(){
       <div class="small">Family code</div><input type="text" id="rcode" value="${esc(fam.code)}" placeholder="xxxx-xxxx-xxxx-xxxx" autocapitalize="off" autocomplete="off">
       <div class="small">Your name</div><input type="text" id="rname" value="${esc(fam.name)}" placeholder="e.g. Mum, Dad">
       <button class="bigbtn" data-connect>Connect</button>`;
+  } else if(QUICK_KID){
+    html = quickHTML();
   } else {
     const todays = Object.entries(gifts).sort((a,b) => (b[1].ts||0) - (a[1].ts||0));
     const kidCount = id => todays.reduce((a,[,g]) => a + (g.kidId === id ? (+g.stars||0) : 0), 0);
@@ -1504,22 +1592,36 @@ function remoteRender(){
       ${todays.length ? todays.map(([id,g]) => { const k = rKids.find(x => x.id === g.kidId);
         return `<div class="gi"><span style="font-size:26px">${k ? esc(k.emoji) : "⭐"}</span><div class="txt">+${+g.stars||1} ⭐ to ${k ? esc(k.name) : "?"}<div class="small">${esc(g.reason || "No reason")} · ${esc(g.from || "")}</div></div><button data-undo="${esc(id)}">✕</button></div>`; }).join("")
         : `<div class="small">No stars sent yet today.</div>`}
+      ${rKids.length ? `<h2>📲 One-tap buttons</h2>
+        <div class="small" style="margin-bottom:8px">Open a kid's button, then use Add to Home Screen. Do this on each parent's phone.</div>
+        <div class="qlinks">${rKids.map(k => `<a class="qlink" href="?remote&kid=${encodeURIComponent(k.id)}">${esc(k.emoji)} ${esc(k.name)}'s button</a>`).join("")}</div>` : ""}
       <button class="link soft" data-resetup>Change family code or name</button>`;
   }
   root.innerHTML = `<div class="in">${html}</div>`;
 }
 
-function sendGift(reason){
-  if(!famRef){ toast("Not connected yet"); return; }
-  if(!rSel){ toast("Tap a kid first ☝️"); return; }
-  const k = rKids.find(x => x.id === rSel);
+function sendGiftTo(kidId, amt, reason){
+  if(!famRef){ toast("Still connecting… try again in a moment"); return null; }
   const ref = famRef.child("gifts").push();
-  ref.set({ kidId: rSel, stars: rAmt, reason: reason || "", from: fam.name, date: today(), ts: firebase.database.ServerValue.TIMESTAMP }).catch(onSyncError);
+  ref.set({ kidId, stars: amt, reason: reason || "", from: fam.name, date: today(), ts: firebase.database.ServerValue.TIMESTAMP }).catch(onSyncError);
   unlockAudio(); tone([784,1175], .08);
   try{ navigator.vibrate && navigator.vibrate(40); }catch(e){}
   burst(innerWidth/2, innerHeight*.4, 50);
+  return ref;
+}
+
+function sendGift(reason){
+  if(!rSel){ toast("Tap a kid first ☝️"); return; }
+  const k = rKids.find(x => x.id === rSel);
+  const ref = sendGiftTo(rSel, rAmt, reason); if(!ref) return;
   toast(`Sent ${rAmt} ⭐ to ${k ? k.name : "kid"}`, () => ref.remove());
   rAmt = 1; remoteRender();
+}
+
+function quickSend(reason){
+  const ref = sendGiftTo(QUICK_KID, qAmt, reason); if(!ref) return;
+  qLast = { ref, amt: qAmt, reason: reason || "" };
+  qStep = "sent"; remoteRender();
 }
 
 function remoteClick(e){
@@ -1530,6 +1632,15 @@ function remoteClick(e){
     if(!name){ toast("Add your name"); return; }
     fam = { code, name }; put(FAM_KEY, fam); rSetup = false; connect(); return;
   }
+  /* one-tap kid button */
+  if(t.dataset.qamt){ qAmt = +t.dataset.qamt; qStep = "why"; unlockAudio(); tone([660], .05); remoteRender(); return; }
+  if(t.dataset.qrs !== undefined){ quickSend(reasonsList()[+t.dataset.qrs]); return; }
+  if(t.dataset.qsend !== undefined){ quickSend(""); return; }
+  if(t.dataset.qback !== undefined){ qStep = "amt"; remoteRender(); return; }
+  if(t.dataset.qundo !== undefined){ if(qLast && qLast.ref) qLast.ref.remove(); qLast = null; qStep = "amt"; toast("Undone"); remoteRender(); return; }
+  if(t.dataset.qmore !== undefined){ qLast = null; qStep = "amt"; qAmt = 1; remoteRender(); return; }
+  if(t.dataset.qtipx !== undefined){ put(QTIP_KEY, true); remoteRender(); return; }
+  /* full remote */
   if(t.dataset.resetup !== undefined){ rSetup = true; remoteRender(); return; }
   if(t.dataset.rk){ rSel = rSel === t.dataset.rk ? null : t.dataset.rk; remoteRender(); return; }
   if(t.dataset.amt){ rAmt = +t.dataset.amt; remoteRender(); return; }
