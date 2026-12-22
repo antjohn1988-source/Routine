@@ -1083,6 +1083,7 @@ function render(){
   syncApprovals();
   let changed = false; cfg.kids.forEach(x => { if(reconcile(x)) changed = true; }); if(changed) save();
   snapshot();
+  publishEarned();
   const ss = SLIDER_SIZES[cfg.sliderSize] || SLIDER_SIZES.big;
   document.body.style.setProperty("--sh", ss.h + "px");
   document.body.style.setProperty("--sf", ss.f + "px");
@@ -1859,7 +1860,8 @@ function renderEditor(){
         <div class="hint">Status: ${statusText()}</div>
         <div class="hint">On each parent's phone, open this link, enter the code and your name, then Add to Home Screen:</div>
         <div class="card"><div class="sel" style="font-weight:800;padding:6px 2px">${esc(remoteURL())}</div></div>
-        <button class="add" data-act="copylink">📋 Copy link</button>`}
+        <button class="add" data-act="copylink">📋 Copy link</button>
+        <div class="hint" style="margin-top:12px">🥝 Starwi: ${earnedStatus === "ok" ? `✅ sharing stars. Bedtime ${fmtTime(starwiTimes().sleep)}, awake at ${fmtTime(starwiTimes().wake)}` : earnedStatus === "no" ? "⚠️ Firebase didn't allow the stars to be shared. The database rules need a small change." : "not sharing yet"}</div>`}
 
       <h4 class="sect">📺 Screen</h4>
       <div class="row"><label>Slider size</label><div class="seg">
@@ -2059,7 +2061,7 @@ async function connect(){
   if(pauseRef){ pauseRef.off(); pauseRef = null; }
   if(surRef){ surRef.off(); surRef = null; }
   if(apQuery){ apQuery.off(); apQuery = null; }
-  famRef = null; gifts = {};
+  famRef = null; gifts = {}; earnedReady = false; lastEarnedStr = ""; earnedStatus = "";
   if(!FB_CFG || typeof firebase === "undefined"){ syncStatus = "noconfig"; return refreshUI(); }
   if(!fam.code || fam.code.length < 16){
     syncStatus = "nocode";
@@ -2082,6 +2084,37 @@ function publishKids(){
   famRef.child("kids").set(cfg.kids.map(({ id, name, emoji, color }) => ({ id, name, emoji, color }))).catch(onSyncError);
 }
 
+/* ---------- Starwi (the kiwi on the little round screen) ----------
+   Shares each kid's stars per day, so Starwi has something to eat. Today counts only stars that have settled.
+   Also shares bedtime (when the last evening routine ends) and morning (when the first routine starts). */
+let earnedReady = false, lastEarnedStr = "", earnedStatus = "";
+function starwiTimes(){
+  const hhmm = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m % 60).padStart(2,"0");
+  let bed = -1, up = 1440;
+  cfg.routines.forEach(r => {
+    const a = tm(r.from), b = tm(r.to);
+    if(b != null && b >= 1020 && (a == null || a < b)) bed = Math.max(bed, b);
+    if(a != null && a < 600) up = Math.min(up, a);
+  });
+  return { sleep: hhmm(bed < 0 ? 1200 : clamp(bed, 1080, 1290)), wake: hhmm(up === 1440 ? 360 : clamp(up, 300, 540)) };
+}
+function publishEarned(){
+  if(!famRef || REMOTE || !earnedReady) return;
+  const days = {}, now = new Date();
+  for(let i = 1; i <= 14; i++){
+    const x = new Date(now); x.setDate(now.getDate() - i);
+    const key = ymd(x), h = hist.days[key];
+    if(h) cfg.kids.forEach(k => { const n = h[k.id] ? (+h[k.id].total || 0) : 0; if(n){ days[key] = days[key] || {}; days[key][k.id] = n; } });
+  }
+  const t = days[ymd(now)] = {};
+  cfg.kids.forEach(k => { t[k.id] = Math.max(0, starsOf(k) - settlingOf(k).n); });
+  const data = Object.assign({ days }, starwiTimes()), str = JSON.stringify(data);
+  if(str === lastEarnedStr) return;
+  lastEarnedStr = str;
+  /* if this can't be saved, only Starwi misses out: the rest of the app carries on as normal */
+  famRef.child("earned").set(data).then(() => { earnedStatus = "ok"; }).catch(e => { console.error(e); earnedStatus = "no"; });
+}
+
 function attachTablet(){
   publishKids();
   giftsQuery = famRef.child("gifts").limitToLast(300);
@@ -2097,6 +2130,7 @@ function attachTablet(){
     const fresh = Object.entries(gifts).filter(([id]) => !state.giftSeen[id]).sort((a,b) => (a[1].ts||0) - (b[1].ts||0));
     fresh.forEach(([id]) => state.giftSeen[id] = true);
     if(fresh.length) save();
+    earnedReady = true;
     render();
     fresh.forEach(([, g]) => giftQueue.push(g));
     showNextGift();
