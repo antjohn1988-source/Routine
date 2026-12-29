@@ -351,6 +351,9 @@ canvas#fx{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none
 .toast button{background:#fff;color:var(--ink);border:none;border-radius:99px;padding:8px 14px;font:inherit;font-weight:900}
 /* Starwi page */
 .wrap{padding-bottom:124px}
+/* small button back to the family home page */
+.homefab{position:fixed;left:12px;bottom:12px;z-index:9;width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;opacity:.75;box-shadow:0 2px 8px rgba(43,35,64,.25)}
+.pauseov a.pgrown{bottom:46px;font-size:15px;color:rgba(255,255,255,.6);padding:8px}
 .swfab{position:fixed;right:16px;bottom:16px;z-index:9;width:88px;height:88px;border-radius:50%;border:5px solid #fff;background:#ddf0e4;padding:0;box-shadow:0 5px 16px rgba(43,35,64,.32);transition:transform .15s}
 .swfab:active{transform:scale(.92)}
 .swfab.night{background:#232b57}
@@ -458,6 +461,7 @@ if(location.search.indexOf("remote") !== -1){
   </div>
   <button class="swfab" id="swfab" data-go="3" style="display:none"></button>
 </div>
+<a class="homefab" href="../family/" aria-label="Family home">🏠</a>
 <canvas id="fx"></canvas>
 
 <script>
@@ -2529,6 +2533,9 @@ function attachTablet(){
 
 /* ---------- pause (set from a parent's phone) ---------- */
 let pauseState = get(PAUSE_KEY), lastPauseHTML = "";
+/* the medicine record is its own page behind a parent PIN; this only checks whether it is set up on this tablet */
+const medOn = () => { const m = get("family-medicine-me"); return !!(m && m.tablet); };
+const medLink = () => medOn() ? `<a class="pgrown" href="../family/medicine.html">💊 Medicine (grown-ups)</a>` : "";
 function isPaused(){
   const p = pauseState;
   return !!(p && p.on && (!p.until || Date.now() < p.until) && get(PAUSE_OVR_KEY) !== p.ts);
@@ -2551,7 +2558,7 @@ function applyPause(){
     const html = `<div class="pbig">⏸️</div><h2>Time for a break!</h2>
       ${p.msg ? `<p class="pmsg">${esc(p.msg)}</p>` : ""}
       <div class="pwho">Paused by ${esc(p.by || "a grown-up")} ${esc(pauseUntilText(p))}</div>
-      <button class="pgrown" data-pgrown>Grown-ups: no phone handy?</button>`;
+      ${medLink()}<button class="pgrown" data-pgrown>Grown-ups: no phone handy?</button>`;
     if(html !== lastPauseHTML){ ov.innerHTML = html; lastPauseHTML = html; }
   } else if(ov){
     ov.remove(); lastPauseHTML = "";
@@ -2616,7 +2623,7 @@ function applySwipeLock(){
       ov.innerHTML = `<div class="pbig">🌀</div><h2>${swipeLock.long ? "Too much swiping!" : "Whoa, slow down!"}</h2>
         <p class="pmsg">${swipeLock.long ? "The app needs a 5 minute rest." : "Let's take a little breather."}</p>
         <div class="pwho" id="swipeleft"></div>
-        ${fam.code ? `<button class="pgrown" data-sgrown>Grown-ups: unlock</button>` : ""}`;
+        ${medLink()}${fam.code ? `<button class="pgrown" data-sgrown>Grown-ups: unlock</button>` : ""}`;
       ov.addEventListener("click", e => { if(e.target.closest("[data-sgrown]")) swipeGrownUnlock(); });
       document.body.appendChild(ov);
     }
